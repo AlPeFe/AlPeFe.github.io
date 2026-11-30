@@ -3,7 +3,8 @@
 Minimalist static site inspired by Swiss and Japanese editorial typography: generous whitespace, hairline rules, restrained contrast, and zero framework or build step.
 
 ## Pages
-- `/` landing: wordmark, one-line bio, numbered index (`01`–`04`), contact links.
+- `/` landing: wordmark, one-line bio, numbered index (`01`–`05`), contact links.
+- `/projects/`: curated list of public and private projects grouped by area.
 - `/stack/`, `/gear/`, `/about/`: two-column key-value editorial lists (`.kv`) and clean prose.
 - `/blog/`: list of posts. New post: copy `blog/_template.html` to `blog/YYYY-MM-DD-title.html` and add a `<li>` to `blog/index.html`. Files starting with `_` are ignored by GitHub Pages.
 
