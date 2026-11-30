@@ -1,58 +1,116 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>stack — alpefe</title>
 <meta name="description" content="The stack: Proxmox, Docker and Linux underneath, an AI loop on top.">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#f7f6f2">
 <link rel="canonical" href="https://alpefe.me/stack/">
-<link rel="icon" type="image/gif" href="../favicon.gif">
-<link rel="stylesheet" href="../assets/site.css?v=13">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="alternate icon" href="../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css?v=20">
+<script src="../assets/theme.js"></script>
 </head>
 <body>
 
-<header>
-<p><a href="../">alpefe</a> / stack</p>
-<h1>stack</h1>
-</header>
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="../"><span class="dot" aria-hidden="true"></span>alpefe</a>
+    <nav class="nav" aria-label="Main">
+      <a href="../stack/" aria-current="page">stack</a>
+      <a href="../gear/">gear</a>
+      <a href="../about/">about</a>
+      <a href="../blog/">blog</a>
+      <button class="theme-btn" type="button" aria-label="Toggle color theme" title="Toggle theme"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.25" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.75A6.25 6.25 0 0 1 8 14.25V1.75Z" fill="currentColor"/></svg></button>
+    </nav>
+  </header>
 
-<hr>
+  <main>
+    <section class="hero">
+      <h1 class="page-title"><em>stack</em></h1>
+      <p class="lead">Everything runs on my own hardware: Proxmox, Docker, Linux. Models included.</p>
+    </section>
 
-<main>
-<h2>base — my own hardware</h2>
-<dl>
-<dt>proxmox</dt><dd>one box, many VMs — everything virtualized, nothing rented</dd>
-<dt>docker</dt><dd>every service in a container, one compose file each, nothing snowflaked</dd>
-<dt>linux</dt><dd>servers, services and the odd experiment</dd>
-<dt>win server</dt><dd>where the .NET and SQL Server side lives</dd>
-<dt>self-hosted</dt><dd>my hardware, my data, my backups — no cloud account in between</dd>
-</dl>
+    <div class="content">
+      <section>
+        <h2 class="section-label">Base — own hardware</h2>
+        <dl class="kv">
+          <div class="kv-row">
+            <dt>proxmox</dt>
+            <dd>One box, many VMs — everything virtualized, nothing rented.</dd>
+          </div>
+          <div class="kv-row">
+            <dt>docker</dt>
+            <dd>Every service in a container, one compose file each, nothing snowflaked.</dd>
+          </div>
+          <div class="kv-row">
+            <dt>linux</dt>
+            <dd>Servers, services and the odd experiment.</dd>
+          </div>
+          <div class="kv-row">
+            <dt>win server</dt>
+            <dd>Where the .NET and SQL Server side lives.</dd>
+          </div>
+          <div class="kv-row">
+            <dt>self-hosted</dt>
+            <dd>My hardware, my data, my backups — no cloud account in between.</dd>
+          </div>
+        </dl>
+      </section>
 
-<h2>ai loop</h2>
-<dl>
-<dt>hermes</dt><dd>the models I run day to day, through the Nous Research API — DeepSeek and friends</dd>
-<dt>hannipi</dt><dd>my own coding-agent harness: terminal sessions, tools, skills and the chores that keep this site alive</dd>
-<dt>hannigram</dt><dd>persistent memory for agents — what was decided survives the session</dd>
-<dt>opencode</dt><dd>the agent runtime for parallel sessions, worktrees and the odd side quest</dd>
-</dl>
+      <section>
+        <h2 class="section-label">AI loop</h2>
+        <dl class="kv">
+          <div class="kv-row">
+            <dt>hermes</dt>
+            <dd>The models I run day to day, through the Nous Research API — DeepSeek and friends.</dd>
+          </div>
+          <div class="kv-row">
+            <dt>hannipi</dt>
+            <dd>My own coding-agent harness: terminal sessions, tools, skills and the chores that keep this site alive.</dd>
+          </div>
+          <div class="kv-row">
+            <dt>hannigram</dt>
+            <dd>Persistent memory for agents — what was decided survives the session.</dd>
+          </div>
+          <div class="kv-row">
+            <dt>opencode</dt>
+            <dd>The agent runtime for parallel sessions, worktrees and the odd side quest.</dd>
+          </div>
+        </dl>
+      </section>
 
-<h2>the rest</h2>
-<p>c# · rust · kotlin · typescript · python · shell — backend, data and infra, one problem at a time.</p>
-<p>Everything runs on my own hardware: Proxmox, Docker, Linux. Models included.</p>
-</main>
+      <section>
+        <h2 class="section-label">Languages</h2>
+        <div class="tags">
+          <span>c#</span>
+          <span>rust</span>
+          <span>kotlin</span>
+          <span>typescript</span>
+          <span>python</span>
+          <span>shell</span>
+        </div>
+      </section>
+    </div>
+  </main>
 
-<hr>
-
-<footer>
-<p>
-[ <a href="../">index</a> ] &middot;
-[ <b>stack</b> ] &middot;
-[ <a href="../gear/">gear</a> ] &middot;
-[ <a href="../about/">about</a> ] &middot;
-[ <a href="../blog/">blog</a> ]
-</p>
-</footer>
+  <footer class="foot">
+    <div class="foot-inner">
+      <div class="links">
+        <a href="mailto:alexpf.me@gmail.com">email</a>
+        <a href="https://github.com/AlPeFe" rel="me">github</a>
+        <a href="https://x.com/alpefe_me" rel="me">x</a>
+        <a href="https://www.instagram.com/alpefe.exe" rel="me">instagram</a>
+        <a href="https://www.linkedin.com/in/alex-p%C3%A9rez-ferreira-a790b0236/" rel="me">linkedin</a>
+      </div>
+      <span class="sig">alpefe · polaper</span>
+    </div>
+  </footer>
+</div>
 
 </body>
 </html>

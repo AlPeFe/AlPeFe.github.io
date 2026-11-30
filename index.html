@@ -1,46 +1,88 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>alpefe</title>
-<meta name="description" content="I like computers. Stack, gear, about and a small blog.">
-<meta name="theme-color" content="#000000">
+<meta name="description" content="I like computers. Stack, gear, about and short notes.">
+<meta name="theme-color" content="#f7f6f2">
 <meta property="og:title" content="alpefe">
+<meta property="og:description" content="I like computers.">
 <meta property="og:url" content="https://alpefe.me/">
 <link rel="canonical" href="https://alpefe.me/">
-<link rel="icon" type="image/gif" href="favicon.gif">
-<link rel="stylesheet" href="assets/site.css?v=13">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="alternate icon" href="favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=20">
+<script src="assets/theme.js"></script>
 </head>
 <body>
 
-<header>
-<h1>alpefe</h1>
-<p><i>I like computers</i></p>
-</header>
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="./" aria-current="page"><span class="dot" aria-hidden="true"></span>alpefe.me</a>
+    <button class="theme-btn" type="button" aria-label="Toggle color theme" title="Toggle theme"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.25" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.75A6.25 6.25 0 0 1 8 14.25V1.75Z" fill="currentColor"/></svg></button>
+  </header>
 
-<hr>
+  <main>
+    <section class="hero">
+      <h1 class="title"><em>alpefe</em></h1>
+      <p class="lead">I like computers.</p>
+    </section>
 
-<nav>
-<p>
-[ <a href="stack/">stack</a> ] &middot;
-[ <a href="gear/">gear</a> ] &middot;
-[ <a href="about/">about</a> ] &middot;
-[ <a href="blog/">blog</a> ]
-</p>
-</nav>
+    <nav aria-label="Sections">
+      <ol class="index">
+        <li>
+          <a href="stack/">
+            <span class="idx-num">01</span>
+            <span class="idx-name">stack</span>
+            <span class="idx-desc">Proxmox, Docker, Linux &amp; AI loop</span>
+            <span class="idx-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </li>
+        <li>
+          <a href="gear/">
+            <span class="idx-num">02</span>
+            <span class="idx-name">gear</span>
+            <span class="idx-desc">Workstation, displays &amp; cameras</span>
+            <span class="idx-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </li>
+        <li>
+          <a href="about/">
+            <span class="idx-num">03</span>
+            <span class="idx-name">about</span>
+            <span class="idx-desc">Software engineering, AI &amp; security</span>
+            <span class="idx-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </li>
+        <li>
+          <a href="blog/">
+            <span class="idx-num">04</span>
+            <span class="idx-name">blog</span>
+            <span class="idx-desc">Short notes</span>
+            <span class="idx-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </li>
+      </ol>
+    </nav>
+  </main>
 
-<hr>
-
-<footer>
-<p>
-<a href="mailto:alexpf.me@gmail.com">alexpf.me@gmail.com</a><br>
-<a href="https://github.com/AlPeFe" rel="me">github</a> &middot;
-<a href="https://x.com/alpefe_me" rel="me">x</a> &middot;
-<a href="https://www.instagram.com/alpefe.exe" rel="me">instagram</a> &middot;
-<a href="https://www.linkedin.com/in/alex-p%C3%A9rez-ferreira-a790b0236/" rel="me">linkedin</a>
-</p>
-</footer>
+  <footer class="foot">
+    <div class="foot-inner">
+      <div class="links">
+        <a href="mailto:alexpf.me@gmail.com">email</a>
+        <a href="https://github.com/AlPeFe" rel="me">github</a>
+        <a href="https://x.com/alpefe_me" rel="me">x</a>
+        <a href="https://www.instagram.com/alpefe.exe" rel="me">instagram</a>
+        <a href="https://www.linkedin.com/in/alex-p%C3%A9rez-ferreira-a790b0236/" rel="me">linkedin</a>
+      </div>
+      <span class="sig">alpefe · polaper</span>
+    </div>
+  </footer>
+</div>
 
 </body>
 </html>

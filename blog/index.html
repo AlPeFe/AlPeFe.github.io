@@ -1,44 +1,63 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>blog — alpefe</title>
 <meta name="description" content="Short notes.">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#f7f6f2">
 <link rel="canonical" href="https://alpefe.me/blog/">
-<link rel="icon" type="image/gif" href="../favicon.gif">
-<link rel="stylesheet" href="../assets/site.css?v=13">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="alternate icon" href="../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css?v=20">
+<script src="../assets/theme.js"></script>
 </head>
 <body>
 
-<header>
-<p><a href="../">alpefe</a> / blog</p>
-<h1>blog</h1>
-</header>
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="../"><span class="dot" aria-hidden="true"></span>alpefe</a>
+    <nav class="nav" aria-label="Main">
+      <a href="../stack/">stack</a>
+      <a href="../gear/">gear</a>
+      <a href="../about/">about</a>
+      <a href="../blog/" aria-current="page">blog</a>
+      <button class="theme-btn" type="button" aria-label="Toggle color theme" title="Toggle theme"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.25" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.75A6.25 6.25 0 0 1 8 14.25V1.75Z" fill="currentColor"/></svg></button>
+    </nav>
+  </header>
 
-<hr>
+  <main>
+    <section class="hero">
+      <h1 class="page-title"><em>blog</em></h1>
+      <p class="lead">Short notes.</p>
+    </section>
 
-<main>
-<!-- Nuevo post: copia blog/_template.html a blog/AAAA-MM-DD-titulo.html,
-     rellénalo y añade arriba de la lista:
-     <li><time datetime="AAAA-MM-DD">AAAA-MM-DD</time> <a href="AAAA-MM-DD-titulo.html">título</a></li> -->
-<ul>
-</ul>
-<p><i>no posts yet.</i></p>
-</main>
+    <div class="content">
+      <!-- Nuevo post: copia blog/_template.html a blog/AAAA-MM-DD-titulo.html,
+           rellénalo y sustituye .empty-state por:
+           <ul class="posts">
+             <li><a href="AAAA-MM-DD-titulo.html"><span>Título</span><time datetime="AAAA-MM-DD">AAAA-MM-DD</time></a></li>
+           </ul> -->
+      <p class="empty-state">No posts yet.</p>
+    </div>
+  </main>
 
-<hr>
-
-<footer>
-<p>
-[ <a href="../">index</a> ] &middot;
-[ <a href="../stack/">stack</a> ] &middot;
-[ <a href="../gear/">gear</a> ] &middot;
-[ <a href="../about/">about</a> ] &middot;
-[ <b>blog</b> ]
-</p>
-</footer>
+  <footer class="foot">
+    <div class="foot-inner">
+      <div class="links">
+        <a href="mailto:alexpf.me@gmail.com">email</a>
+        <a href="https://github.com/AlPeFe" rel="me">github</a>
+        <a href="https://x.com/alpefe_me" rel="me">x</a>
+        <a href="https://www.instagram.com/alpefe.exe" rel="me">instagram</a>
+        <a href="https://www.linkedin.com/in/alex-p%C3%A9rez-ferreira-a790b0236/" rel="me">linkedin</a>
+      </div>
+      <span class="sig">alpefe · polaper</span>
+    </div>
+  </footer>
+</div>
 
 </body>
 </html>
