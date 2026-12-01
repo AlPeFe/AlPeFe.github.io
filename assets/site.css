@@ -759,6 +759,21 @@ a.proj-item:hover .proj-arrow {
   animation: rise 380ms var(--ease) both;
 }
 
+.wrap.is-swapping main {
+  opacity: 0;
+  transform: translateY(4px);
+}
+
+.wrap main {
+  transition: opacity 150ms var(--ease), transform 180ms var(--ease);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 160ms;
+  animation-timing-function: var(--ease);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

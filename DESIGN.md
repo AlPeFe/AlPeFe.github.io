@@ -14,4 +14,4 @@ Minimalist static site inspired by Swiss and Japanese editorial typography ("Atl
   - Light (default): warm alabaster `#f6f4ef`, deep charcoal `#141413`, muted stone `#76736b`, hairline `#dcd8ce`, vermilion accent `#c84b31`.
   - Dark (auto via `prefers-color-scheme: dark` + manual toggle): obsidian `#0f0f0e`, soft bone `#efeee9`, warm ash `#828078`, hairline `#262623`, soft vermilion `#e45e42`.
 - **Typography**: `Instrument Serif` (display titles & index names), `Inter` (body), `JetBrains Mono` (indices, labels, telemetry, dates) with crisp system fallbacks.
-- **Progressive enhancement**: works completely without JavaScript (including the isobar background and graduated scale rule); `assets/theme.js` only adds the manual light/dark toggle.
+- **Progressive enhancement**: works completely without JavaScript (including the isobar background and graduated scale rule); `assets/theme.js` adds the manual light/dark toggle, and `assets/nav.js` adds instant PJAX + View Transitions navigation with hover prefetching and full History API support.
