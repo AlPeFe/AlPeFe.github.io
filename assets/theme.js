@@ -13,7 +13,7 @@
 
   const syncMeta = () => {
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = isDark() ? '#111110' : '#f7f6f2';
+    if (meta) meta.content = isDark() ? '#0f0f0e' : '#f6f4ef';
   };
 
   syncMeta();

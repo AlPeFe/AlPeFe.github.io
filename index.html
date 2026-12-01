@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>alpefe</title>
 <meta name="description" content="I like computers. Stack, gear, about and short notes.">
-<meta name="theme-color" content="#f7f6f2">
+<meta name="theme-color" content="#f6f4ef">
 <meta property="og:title" content="alpefe">
 <meta property="og:description" content="I like computers.">
 <meta property="og:url" content="https://alpefe.me/">
@@ -14,8 +14,8 @@
 <link rel="alternate icon" href="favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=21">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=22">
 <script src="assets/theme.js"></script>
 </head>
 <body>
@@ -23,14 +23,30 @@
 <div class="wrap">
   <header class="topbar">
     <a class="brand" href="./" aria-current="page"><span class="dot" aria-hidden="true"></span>alpefe.me</a>
-    <button class="theme-btn" type="button" aria-label="Toggle color theme" title="Toggle theme"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.25" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.75A6.25 6.25 0 0 1 8 14.25V1.75Z" fill="currentColor"/></svg></button>
+    <div class="topbar-right">
+      <div class="telemetry" aria-hidden="true">
+        <span>1016 hPa</span><span class="sep">/</span>
+        <span>42.8&deg;N</span><span class="sep">/</span>
+        <span>ES</span>
+      </div>
+      <button class="theme-btn" type="button" aria-label="Toggle color theme" title="Toggle theme"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.25" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.75A6.25 6.25 0 0 1 8 14.25V1.75Z" fill="currentColor"/></svg></button>
+    </div>
   </header>
 
   <main>
-    <section class="hero">
-      <h1 class="title"><em>alpefe</em></h1>
-      <p class="lead">I like computers.</p>
+    <section class="hero hero-grid">
+      <div>
+        <h1 class="title"><em>alpefe</em><span class="period">.</span></h1>
+        <p class="lead">I like computers.</p>
+      </div>
+      <div class="hero-aside" aria-label="Focus">
+        <div><strong>SYS</strong>Linux &middot; Proxmox</div>
+        <div><strong>LAB</strong>Agents &middot; MCP &middot; Rust</div>
+        <div><strong>CAM</strong>Fujifilm X100VI</div>
+      </div>
     </section>
+
+    <div class="scale-rule" aria-hidden="true"></div>
 
     <nav aria-label="Sections">
       <ol class="index">
