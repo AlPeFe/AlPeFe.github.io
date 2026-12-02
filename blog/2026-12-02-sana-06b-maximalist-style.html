@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teaching a 0.6B diffusion model one loud style — alpefe</title>
+<meta name="description" content="Notes from training a SANA-Sprint 0.6B style LoRA on 91 images, catching a 1.3% weight-norm trap, and fusing it into a 0.35s generator.">
+<meta name="theme-color" content="#f6f4ef">
+<link rel="canonical" href="https://alpefe.me/blog/2026-12-02-sana-06b-maximalist-style.html">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="alternate icon" href="../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css?v=24">
+<script src="../assets/theme.js"></script>
+<script src="../assets/nav.js" defer></script>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="../"><span class="dot" aria-hidden="true"></span>alpefe</a>
+    <nav class="nav" aria-label="Main">
+      <a href="../projects/">projects</a>
+      <a href="../stack/">stack</a>
+      <a href="../gear/">gear</a>
+      <a href="../about/">about</a>
+      <a href="./" aria-current="page">blog</a>
+      <button class="theme-btn" type="button" aria-label="Toggle color theme" title="Toggle theme"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.25" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.75A6.25 6.25 0 0 1 8 14.25V1.75Z" fill="currentColor"/></svg></button>
+    </nav>
+  </header>
+
+  <main>
+    <article>
+      <header class="hero">
+        <h1 class="page-title"><em>Teaching a 0.6B diffusion model one loud style</em><span class="period">.</span></h1>
+        <p class="post-meta"><time datetime="2026-12-02">2026-12-02</time> &middot; 3 min read</p>
+      </header>
+
+      <div class="scale-rule" aria-hidden="true"></div>
+
+      <div class="content">
+        <section>
+          <p class="prose">
+            I had a folder of 95 images in a very specific, hyper-maximalist style — gold crowns, pachinko chrome lettering, neon vaporwave clutter — and wanted the smallest local model that would <em>always</em> generate like this. No trigger words, no switching adapters, and I didn't care if it completely forgot how to draw normal photos.
+          </p>
+          <p class="prose">
+            With 95 images you obviously don't train from scratch, so the play was LoRA fine-tuning plus permanent weight fusion on top of a tiny base model. On my RTX 5070 Ti (16 GB VRAM), I settled on NVIDIA's <code>Sana_Sprint_0.6B_1024px_teacher_diffusers</code>: a 600M DiT with <code>qk_norm</code> whose LoRAs transfer cleanly to the distilled 2–4 step <strong>SANA-Sprint</strong> model.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="section-label">Sanity-check the VAE before training</h2>
+          <p class="prose">
+            SANA is ridiculously fast because its <code>DC-AE</code> autoencoder compresses images 32&times; spatially (<code>1024&times;1024</code> becomes just <code>32&times;32</code> latents). Before writing a single line of training code, I ran two dataset images through a plain encode &rarr; decode round-trip. Big titles, lighting, faces, and gold ornaments held up great; small text melted into alien glyphs. Knowing that ceiling up front saved hours of chasing a ghost later.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="section-label">Clean data beats clever hyperparameters</h2>
+          <p class="prose">
+            Auditing the 95 files caught one cropped duplicate and three totally unrelated anime illustrations that had slipped into the folder. Dropping those left 91 pure on-style images. I auto-captioned them locally with <code>Qwen2.5-VL-3B-Instruct</code> using one strict rule: describe <em>only</em> the concrete subjects, never the style or format (no "maximalist", "neon", "poster", or "album cover"). Whatever stays out of the text becomes the model's permanent default.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="section-label">The 1.3% weight-norm trap</h2>
+          <p class="prose">
+            My first run (<code>lr = 1.5e-4</code>, <code>rank = 32</code> on attention + MixFFN, 1500 steps) finished in 9 minutes and… barely changed the output. Checking the Rectified Flow loss at <code>sigma = 0.5</code> confirmed the math and <code>timestep_scale = 0.001</code> were right, so I checked the weights directly: the base <code>to_k</code> matrices in SANA Teacher sit at a Frobenius norm of <code>~120</code>, and my LoRA delta was only <code>1.59</code> — a <code>1.3%</code> nudge.
+          </p>
+          <p class="prose">
+            Cranking the adapter weight to <code>2.0</code> suddenly exploded into pure gold pachinko. Right direction, just wildly under-trained. For v2 I bumped the learning rate to <code>6e-4</code>, dropped <code>weight_decay</code> to <code>1e-4</code>, cached all latents and Gemma-2-2B embeddings up front, and saved four checkpoints across 1600 steps (~10.5 min total).
+          </p>
+        </section>
+
+        <figure class="post-fig">
+          <img src="assets/sana-06b-samples.jpg" alt="Four 1024x1024 outputs from the standalone fused SANA 0.6B Teacher model on plain prompts with no trigger word" width="960" height="960" loading="lazy">
+          <figcaption>Standalone fused Teacher (20 steps, ~1.4s/img, no LoRA loaded) on plain prompts: cat on a bike, medieval knight drinking coffee, pepperoni pizza in space, retro PC on a wooden desk.</figcaption>
+        </figure>
+
+        <section>
+          <h2 class="section-label">What worked — and what broke</h2>
+          <p class="prose">
+            Fusing <code>step_1600</code> permanently into both the 20-step Teacher (<code>scale = 1.55</code>, ~1.4s) and the distilled 4-step Sprint (<code>scale = 1.40</code>, ~0.36s per 1024px image!) worked on the first try. Every plain prompt immediately picks up the aesthetic.
+          </p>
+          <p class="prose">
+            The honest catch showed up when I tested an ad-style prompt (<em>"convenience store coffee offer for new customers"</em>): the model tried to spell the words and produced unreadable chrome gibberish, and pushing <code>lora_scale</code> past <code>1.2</code> made busy faces and edges look slightly fried. That's the real trade-off here — 0.6B + a 32&times; VAE simply can't do crisp small typography, and extrapolating a LoRA above <code>1.0</code> always adds crunch. If I revisit this, the clean fixes are either full fine-tuning the 600M transformer so it hits full strength at <code>1.0</code>, or moving the same 91-image set onto an 8&times; VAE model like SD 3.5 Medium or FLUX FP8.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="section-label">Artifacts</h2>
+          <p class="prose">
+            All scripts, multi-epoch grids, and Architecture Decision Records live in <a href="https://github.com/AlPeFe/sana-style-project" target="_blank" rel="noopener">AlPeFe/sana-style-project</a>. The weights are on Hugging Face: <a href="https://huggingface.co/polaper/sana-0.6b-maximalist-lora" target="_blank" rel="noopener">LoRA</a>, <a href="https://huggingface.co/polaper/sana-0.6b-maximalist-teacher" target="_blank" rel="noopener">Teacher (20 steps)</a>, and <a href="https://huggingface.co/polaper/sana-0.6b-maximalist-sprint" target="_blank" rel="noopener">Sprint (2–4 steps)</a>.
+          </p>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <footer class="foot">
+    <div class="foot-inner">
+      <div class="links">
+        <a href="./">&larr; back to blog</a>
+      </div>
+      <span class="sig">alpefe · polaper</span>
+    </div>
+  </footer>
+</div>
+
+</body>
+</html>

@@ -684,6 +684,36 @@ a.proj-item:hover .proj-arrow {
   color: var(--muted);
 }
 
+.prose code {
+  font-family: var(--mono);
+  font-size: 0.86em;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  padding: 0.08rem 0.32rem;
+}
+
+.post-fig {
+  margin: 0.25rem 0;
+}
+
+.post-fig img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+}
+
+.post-fig figcaption {
+  margin-top: 0.55rem;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
 /* Footer */
 
 .foot {
