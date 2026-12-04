@@ -3,11 +3,12 @@
 Quiet, composed typographic static site — **no navbar, no cards, no decorative clutter**. Monumental display typography, generous open whitespace, hairline rules, and a clean warm cappuccino / Catppuccin pastel-pink palette.
 
 ## Structure
-- **No navbar**: `/` uses giant typographic lines (`01`–`05`) as navigation; subpages use a single bare return link (`← alpefe` / `← blog`) and a borderless theme toggle in the top margin.
+- **No navbar**: `/` uses giant typographic lines (`01`–`06`) as navigation; subpages use a single bare return link (`← alpefe` / `← blog`) and a borderless theme toggle in the top margin.
 - `/` landing: oversized `Cabinet Grotesk` wordmark (`alpefe.`), calm asymmetric lead + plain focus list (`SYS / LAB / CAM`), giant typographic index with dim-on-hover focus, quiet footer.
 - `/projects/`, `/stack/`, `/about/`: unboxed 2-column editorial bands separated by delicate `1px` hairlines.
 - `/gear/`: oversized typographic hardware list (`.kv--large`) highlighting `cameras` in pastel rose.
 - `/blog/` & posts: large typographic post list and composed 2-column reading layout with borderless monograph photo plates (`.post-fig`). New post: copy `blog/_template.html` to `blog/YYYY-MM-DD-title.html` and add a `<li>` to `blog/index.html`.
+- `/photos/`: classic artistic exhibition gallery (`.wrap--gallery`, `assets/photos.js`, `photos/photos.json`). Borderless plates hung in an asymmetric curatorial rhythm (monumental solos, staggered diptychs, quiet triptychs) with an optional `contact` sheet toggle and full-focus exhibition lightbox. To add real photos, replace entries in `photos/photos.json` (removing `"placeholder": true`).
 
 ## Visual System
 - **Palette**:

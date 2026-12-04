@@ -1,0 +1,506 @@
+[
+  {
+    "id": "frame-01",
+    "src": "../assets/photo-placeholder.svg",
+    "alt": "Placeholder frame 01",
+    "title": "Frame 01",
+    "meta": "Fujifilm X100VI · 23mm f/2",
+    "ratio": "3/2",
+    "placeholder": true
+  },
+  {
+    "id": "frame-02",
+    "src": "../assets/photo-placeholder.svg",
+    "alt": "Placeholder frame 02",
+    "title": "Frame 02",
+    "meta": "Fujifilm X100VI · Classic Chrome",
+    "ratio": "4/5",
+    "placeholder": true
+  },
+  {
+    "id": "frame-03",
+    "src": "../assets/photo-placeholder.svg",
+    "alt": "Placeholder frame 03",
+    "title": "Frame 03",
+    "meta": "Fujifilm X100VI · Classic Neg",
+    "ratio": "3/2",
+    "placeholder": true
+  },
+  {
+    "id": "frame-04",
+    "src": "../assets/photo-placeholder.svg",
+    "alt": "Placeholder frame 04",
+    "title": "Frame 04",
+    "meta": "Sony Cyber-shot T900",
+    "ratio": "2/3",
+    "placeholder": true
+  },
+  {
+    "id": "frame-05",
+    "src": "../assets/photo-placeholder.svg",
+    "alt": "Placeholder frame 05",
+    "title": "Frame 05",
+    "meta": "Fujifilm X100VI · Acros",
+    "ratio": "4/3",
+    "placeholder": true
+  },
+  {
+    "id": "frame-06",
+    "src": "../assets/photo-placeholder.svg",
+    "alt": "Placeholder frame 06",
+    "title": "Frame 06",
+    "meta": "Fujifilm X100VI · Nostalgic Neg",
+    "ratio": "16/10",
+    "placeholder": true
+  },
+  {
+    "id": "frame-07",
+    "src": "../assets/photo-placeholder.svg",
+    "alt": "Placeholder frame 07",
+    "title": "Frame 07",
+    "meta": "Fujifilm X100VI · 23mm f/2",
+    "ratio": "3/2",
+    "placeholder": true
+  },
+  {
+    "id": "frame-08",
+    "src": "../assets/photo-placeholder.svg",
+    "alt": "Placeholder frame 08",
+    "title": "Frame 08",
+    "meta": "Fujifilm X100VI · Classic Chrome",
+    "ratio": "4/5",
+    "placeholder": true
+  },
+  {
+    "id": "frame-09",
+    "src": "../assets/photo-placeholder.svg",
+    "alt": "Placeholder frame 09",
+    "title": "Frame 09",
+    "meta": "Fujifilm X100VI · Classic Neg",
+    "ratio": "1/1",
+    "placeholder": true
+  },
+  {
+    "id": "frame-10",
+    "src": "../assets/photo-placeholder.svg",
+    "alt": "Placeholder frame 10",
+    "title": "Frame 10",
+    "meta": "Sony Cyber-shot T900",
+    "ratio": "3/2",
+    "placeholder": true
+  },
+  {
+    "id": "frame-11",
+    "src": "../assets/photo-placeholder.svg",
+    "alt": "Placeholder frame 11",
+    "title": "Frame 11",
+    "meta": "Fujifilm X100VI · Acros",
+    "ratio": "2/3",
+    "placeholder": true
+  },
+  {
+    "id": "frame-12",
+    "src": "../assets/photo-placeholder.svg",
+    "alt": "Placeholder frame 12",
+    "title": "Frame 12",
+    "meta": "Fujifilm X100VI · Nostalgic Neg",
+    "ratio": "4/3",
+    "placeholder": true
+  },
+  {
+    "id": "frame-13",
+    "src": "../assets/photo-placeholder.svg",
+    "alt": "Placeholder frame 13",
+    "title": "Frame 13",
+    "meta": "Fujifilm X100VI · 23mm f/2",
+    "ratio": "3/2",
+    "placeholder": true
+  },
+  {
+    "id": "frame-14",
+    "src": "../assets/photo-placeholder.svg",
+    "alt": "Placeholder frame 14",
+    "title": "Frame 14",
+    "meta": "Fujifilm X100VI · Classic Chrome",
+    "ratio": "4/5",
+    "placeholder": true
+  },
+  {
+    "id": "frame-15",
+    "src": "../assets/photo-placeholder.svg",
+    "alt": "Placeholder frame 15",
+    "title": "Frame 15",
+    "meta": "Fujifilm X100VI · Classic Neg",
+    "ratio": "3/2",
+    "placeholder": true
+  },
+  {
+    "id": "frame-16",
+    "src": "../assets/photo-placeholder.svg",
+    "alt": "Placeholder frame 16",
+    "title": "Frame 16",
+    "meta": "Sony Cyber-shot T900",
+    "ratio": "2/3",
+    "placeholder": true
+  },
+  {
+    "id": "frame-17",
+    "src": "../assets/photo-placeholder.svg",
+    "alt": "Placeholder frame 17",
+    "title": "Frame 17",
+    "meta": "Fujifilm X100VI · Acros",
+    "ratio": "4/3",
+    "placeholder": true
+  },
+  {
+    "id": "frame-18",
+    "src": "../assets/photo-placeholder.svg",
+    "alt": "Placeholder frame 18",
+    "title": "Frame 18",
+    "meta": "Fujifilm X100VI · Nostalgic Neg",
+    "ratio": "16/10",
+    "placeholder": true
+  },
+  {
+    "id": "frame-19",
+    "src": "../assets/photo-placeholder.svg",
+    "alt": "Placeholder frame 19",
+    "title": "Frame 19",
+    "meta": "Fujifilm X100VI · 23mm f/2",
+    "ratio": "3/2",
+    "placeholder": true
+  },
+  {
+    "id": "frame-20",
+    "src": "../assets/photo-placeholder.svg",
+    "alt": "Placeholder frame 20",
+    "title": "Frame 20",
+    "meta": "Fujifilm X100VI · Classic Chrome",
+    "ratio": "4/5",
+    "placeholder": true
+  },
+  {
+    "id": "frame-21",
+    "src": "../assets/photo-placeholder.svg",
+    "alt": "Placeholder frame 21",
+    "title": "Frame 21",
+    "meta": "Fujifilm X100VI · Classic Neg",
+    "ratio": "1/1",
+    "placeholder": true
+  },
+  {
+    "id": "frame-22",
+    "src": "../assets/photo-placeholder.svg",
+    "alt": "Placeholder frame 22",
+    "title": "Frame 22",
+    "meta": "Sony Cyber-shot T900",
+    "ratio": "3/2",
+    "placeholder": true
+  },
+  {
+    "id": "frame-23",
+    "src": "../assets/photo-placeholder.svg",
+    "alt": "Placeholder frame 23",
+    "title": "Frame 23",
+    "meta": "Fujifilm X100VI · Acros",
+    "ratio": "2/3",
+    "placeholder": true
+  },
+  {
+    "id": "frame-24",
+    "src": "../assets/photo-placeholder.svg",
+    "alt": "Placeholder frame 24",
+    "title": "Frame 24",
+    "meta": "Fujifilm X100VI · Nostalgic Neg",
+    "ratio": "4/3",
+    "placeholder": true
+  },
+  {
+    "id": "frame-25",
+    "src": "../assets/photo-placeholder.svg",
+    "alt": "Placeholder frame 25",
+    "title": "Frame 25",
+    "meta": "Fujifilm X100VI · 23mm f/2",
+    "ratio": "3/2",
+    "placeholder": true
+  },
+  {
+    "id": "frame-26",
+    "src": "../assets/photo-placeholder.svg",
+    "alt": "Placeholder frame 26",
+    "title": "Frame 26",
+    "meta": "Fujifilm X100VI · Classic Chrome",
+    "ratio": "4/5",
+    "placeholder": true
+  },
+  {
+    "id": "frame-27",
+    "src": "../assets/photo-placeholder.svg",
+    "alt": "Placeholder frame 27",
+    "title": "Frame 27",
+    "meta": "Fujifilm X100VI · Classic Neg",
+    "ratio": "3/2",
+    "placeholder": true
+  },
+  {
+    "id": "frame-28",
+    "src": "../assets/photo-placeholder.svg",
+    "alt": "Placeholder frame 28",
+    "title": "Frame 28",
+    "meta": "Sony Cyber-shot T900",
+    "ratio": "2/3",
+    "placeholder": true
+  },
+  {
+    "id": "frame-29",
+    "src": "../assets/photo-placeholder.svg",
+    "alt": "Placeholder frame 29",
+    "title": "Frame 29",
+    "meta": "Fujifilm X100VI · Acros",
+    "ratio": "4/3",
+    "placeholder": true
+  },
+  {
+    "id": "frame-30",
+    "src": "../assets/photo-placeholder.svg",
+    "alt": "Placeholder frame 30",
+    "title": "Frame 30",
+    "meta": "Fujifilm X100VI · Nostalgic Neg",
+    "ratio": "16/10",
+    "placeholder": true
+  },
+  {
+    "id": "frame-31",
+    "src": "../assets/photo-placeholder.svg",
+    "alt": "Placeholder frame 31",
+    "title": "Frame 31",
+    "meta": "Fujifilm X100VI · 23mm f/2",
+    "ratio": "3/2",
+    "placeholder": true
+  },
+  {
+    "id": "frame-32",
+    "src": "../assets/photo-placeholder.svg",
+    "alt": "Placeholder frame 32",
+    "title": "Frame 32",
+    "meta": "Fujifilm X100VI · Classic Chrome",
+    "ratio": "4/5",
+    "placeholder": true
+  },
+  {
+    "id": "frame-33",
+    "src": "../assets/photo-placeholder.svg",
+    "alt": "Placeholder frame 33",
+    "title": "Frame 33",
+    "meta": "Fujifilm X100VI · Classic Neg",
+    "ratio": "1/1",
+    "placeholder": true
+  },
+  {
+    "id": "frame-34",
+    "src": "../assets/photo-placeholder.svg",
+    "alt": "Placeholder frame 34",
+    "title": "Frame 34",
+    "meta": "Sony Cyber-shot T900",
+    "ratio": "3/2",
+    "placeholder": true
+  },
+  {
+    "id": "frame-35",
+    "src": "../assets/photo-placeholder.svg",
+    "alt": "Placeholder frame 35",
+    "title": "Frame 35",
+    "meta": "Fujifilm X100VI · Acros",
+    "ratio": "2/3",
+    "placeholder": true
+  },
+  {
+    "id": "frame-36",
+    "src": "../assets/photo-placeholder.svg",
+    "alt": "Placeholder frame 36",
+    "title": "Frame 36",
+    "meta": "Fujifilm X100VI · Nostalgic Neg",
+    "ratio": "4/3",
+    "placeholder": true
+  },
+  {
+    "id": "frame-37",
+    "src": "../assets/photo-placeholder.svg",
+    "alt": "Placeholder frame 37",
+    "title": "Frame 37",
+    "meta": "Fujifilm X100VI · 23mm f/2",
+    "ratio": "3/2",
+    "placeholder": true
+  },
+  {
+    "id": "frame-38",
+    "src": "../assets/photo-placeholder.svg",
+    "alt": "Placeholder frame 38",
+    "title": "Frame 38",
+    "meta": "Fujifilm X100VI · Classic Chrome",
+    "ratio": "4/5",
+    "placeholder": true
+  },
+  {
+    "id": "frame-39",
+    "src": "../assets/photo-placeholder.svg",
+    "alt": "Placeholder frame 39",
+    "title": "Frame 39",
+    "meta": "Fujifilm X100VI · Classic Neg",
+    "ratio": "3/2",
+    "placeholder": true
+  },
+  {
+    "id": "frame-40",
+    "src": "../assets/photo-placeholder.svg",
+    "alt": "Placeholder frame 40",
+    "title": "Frame 40",
+    "meta": "Sony Cyber-shot T900",
+    "ratio": "2/3",
+    "placeholder": true
+  },
+  {
+    "id": "frame-41",
+    "src": "../assets/photo-placeholder.svg",
+    "alt": "Placeholder frame 41",
+    "title": "Frame 41",
+    "meta": "Fujifilm X100VI · Acros",
+    "ratio": "4/3",
+    "placeholder": true
+  },
+  {
+    "id": "frame-42",
+    "src": "../assets/photo-placeholder.svg",
+    "alt": "Placeholder frame 42",
+    "title": "Frame 42",
+    "meta": "Fujifilm X100VI · Nostalgic Neg",
+    "ratio": "16/10",
+    "placeholder": true
+  },
+  {
+    "id": "frame-43",
+    "src": "../assets/photo-placeholder.svg",
+    "alt": "Placeholder frame 43",
+    "title": "Frame 43",
+    "meta": "Fujifilm X100VI · 23mm f/2",
+    "ratio": "3/2",
+    "placeholder": true
+  },
+  {
+    "id": "frame-44",
+    "src": "../assets/photo-placeholder.svg",
+    "alt": "Placeholder frame 44",
+    "title": "Frame 44",
+    "meta": "Fujifilm X100VI · Classic Chrome",
+    "ratio": "4/5",
+    "placeholder": true
+  },
+  {
+    "id": "frame-45",
+    "src": "../assets/photo-placeholder.svg",
+    "alt": "Placeholder frame 45",
+    "title": "Frame 45",
+    "meta": "Fujifilm X100VI · Classic Neg",
+    "ratio": "1/1",
+    "placeholder": true
+  },
+  {
+    "id": "frame-46",
+    "src": "../assets/photo-placeholder.svg",
+    "alt": "Placeholder frame 46",
+    "title": "Frame 46",
+    "meta": "Sony Cyber-shot T900",
+    "ratio": "3/2",
+    "placeholder": true
+  },
+  {
+    "id": "frame-47",
+    "src": "../assets/photo-placeholder.svg",
+    "alt": "Placeholder frame 47",
+    "title": "Frame 47",
+    "meta": "Fujifilm X100VI · Acros",
+    "ratio": "2/3",
+    "placeholder": true
+  },
+  {
+    "id": "frame-48",
+    "src": "../assets/photo-placeholder.svg",
+    "alt": "Placeholder frame 48",
+    "title": "Frame 48",
+    "meta": "Fujifilm X100VI · Nostalgic Neg",
+    "ratio": "4/3",
+    "placeholder": true
+  },
+  {
+    "id": "frame-49",
+    "src": "../assets/photo-placeholder.svg",
+    "alt": "Placeholder frame 49",
+    "title": "Frame 49",
+    "meta": "Fujifilm X100VI · 23mm f/2",
+    "ratio": "3/2",
+    "placeholder": true
+  },
+  {
+    "id": "frame-50",
+    "src": "../assets/photo-placeholder.svg",
+    "alt": "Placeholder frame 50",
+    "title": "Frame 50",
+    "meta": "Fujifilm X100VI · Classic Chrome",
+    "ratio": "4/5",
+    "placeholder": true
+  },
+  {
+    "id": "frame-51",
+    "src": "../assets/photo-placeholder.svg",
+    "alt": "Placeholder frame 51",
+    "title": "Frame 51",
+    "meta": "Fujifilm X100VI · Classic Neg",
+    "ratio": "3/2",
+    "placeholder": true
+  },
+  {
+    "id": "frame-52",
+    "src": "../assets/photo-placeholder.svg",
+    "alt": "Placeholder frame 52",
+    "title": "Frame 52",
+    "meta": "Sony Cyber-shot T900",
+    "ratio": "2/3",
+    "placeholder": true
+  },
+  {
+    "id": "frame-53",
+    "src": "../assets/photo-placeholder.svg",
+    "alt": "Placeholder frame 53",
+    "title": "Frame 53",
+    "meta": "Fujifilm X100VI · Acros",
+    "ratio": "4/3",
+    "placeholder": true
+  },
+  {
+    "id": "frame-54",
+    "src": "../assets/photo-placeholder.svg",
+    "alt": "Placeholder frame 54",
+    "title": "Frame 54",
+    "meta": "Fujifilm X100VI · Nostalgic Neg",
+    "ratio": "16/10",
+    "placeholder": true
+  },
+  {
+    "id": "frame-55",
+    "src": "../assets/photo-placeholder.svg",
+    "alt": "Placeholder frame 55",
+    "title": "Frame 55",
+    "meta": "Fujifilm X100VI · 23mm f/2",
+    "ratio": "3/2",
+    "placeholder": true
+  },
+  {
+    "id": "frame-56",
+    "src": "../assets/photo-placeholder.svg",
+    "alt": "Placeholder frame 56",
+    "title": "Frame 56",
+    "meta": "Fujifilm X100VI · Classic Chrome",
+    "ratio": "4/5",
+    "placeholder": true
+  }
+]

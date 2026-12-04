@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>photos — alpefe</title>
+<meta name="description" content="Selected photography and frames.">
+<meta name="theme-color" content="#faf5f0">
+<link rel="canonical" href="https://alpefe.me/photos/">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="alternate icon" href="../favicon.ico">
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700&f[]=switzer@400,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css?v=30">
+<script src="../assets/theme.js"></script>
+<script src="../assets/nav.js" defer></script>
+<script src="../assets/photos.js" defer data-pjax-script></script>
+</head>
+<body>
+
+<div class="wrap wrap--gallery">
+  <div class="whisper">
+    <a class="back-home" href="../">&larr; alpefe</a>
+    <div class="whisper-right">
+      <div class="gallery-modes" role="group" aria-label="Gallery layout">
+        <button class="gallery-mode is-active" type="button" data-gallery-mode="editorial">editorial</button>
+        <span class="sep" aria-hidden="true">/</span>
+        <button class="gallery-mode" type="button" data-gallery-mode="contact">contact</button>
+      </div>
+      <span class="gallery-count" data-gallery-count>56 frames</span>
+      <button class="theme-btn" type="button" aria-label="Toggle color theme" title="Toggle theme"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.25" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.75A6.25 6.25 0 0 1 8 14.25V1.75Z" fill="currentColor"/></svg></button>
+    </div>
+  </div>
+
+  <main>
+    <section class="page-hero gallery-hero">
+      <h1 class="page-title"><em>photos</em><span class="period">.</span></h1>
+      <div class="gallery-hero-sub">
+        <p class="lead">Selected frames, quiet light, mostly Fujifilm X100VI.</p>
+        <span class="gallery-hero-note" data-gallery-note>56 plates &middot; click any frame</span>
+      </div>
+    </section>
+
+    <div class="gallery-wall" data-gallery-wall data-remote-manifest="https://photos.alpefe.me/photos.json" data-manifest="photos.json" data-mode="editorial"></div>
+
+    <div class="photo-stage" data-photo-stage hidden aria-modal="true" role="dialog" aria-label="Selected photo">
+      <div class="photo-stage-backdrop" data-stage-close></div>
+      <div class="photo-stage-inner">
+        <figure class="photo-stage-figure">
+          <div class="photo-stage-frame" data-stage-frame>
+            <img data-stage-img src="" alt="">
+          </div>
+          <figcaption class="photo-stage-bar">
+            <div class="photo-stage-info">
+              <span class="photo-stage-index" data-stage-index>01 / 56</span>
+              <strong class="photo-stage-title" data-stage-title></strong>
+              <span class="photo-stage-meta" data-stage-meta></span>
+            </div>
+            <div class="photo-stage-controls">
+              <button type="button" data-stage-prev aria-label="Previous photo">&larr; prev</button>
+              <button type="button" data-stage-next aria-label="Next photo">next &rarr;</button>
+              <button type="button" data-stage-close aria-label="Close photo">close</button>
+            </div>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="foot-inner">
+      <div class="links">
+        <a href="mailto:alexpf.me@gmail.com">email</a>
+        <a href="https://github.com/AlPeFe" rel="me">github</a>
+        <a href="https://huggingface.co/polaper" rel="me">huggingface</a>
+        <a href="https://x.com/alpefe_me" rel="me">x</a>
+        <a href="https://www.instagram.com/alpefe.exe" rel="me">instagram</a>
+        <a href="https://www.linkedin.com/in/alex-p%C3%A9rez-ferreira-a790b0236/" rel="me">linkedin</a>
+      </div>
+      <span class="sig">alpefe · polaper</span>
+    </div>
+  </footer>
+</div>
+
+</body>
+</html>

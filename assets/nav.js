@@ -43,11 +43,28 @@
       return;
     }
 
+    const loadScripts = (doc, baseUrl) => {
+      const scripts = doc.querySelectorAll('script[data-pjax-script]');
+      scripts.forEach((s) => {
+        const rawSrc = s.getAttribute('src');
+        if (!rawSrc) return;
+        const resolved = new URL(rawSrc, baseUrl).href;
+        const exists = Array.from(document.scripts).some((el) => el.src === resolved);
+        if (exists) return;
+        const next = document.createElement('script');
+        next.src = resolved;
+        next.defer = true;
+        next.setAttribute('data-pjax-script', '');
+        document.head.appendChild(next);
+      });
+    };
+
     const apply = () => {
       if (push) history.pushState({ pjax: true }, '', url.href);
       document.title = doc.title;
       currWrap.className = nextWrap.className;
       currWrap.innerHTML = nextWrap.innerHTML;
+      loadScripts(doc, url.href);
       if (url.hash) {
         const target = document.getElementById(url.hash.slice(1));
         if (target) target.scrollIntoView();
@@ -55,6 +72,7 @@
       } else {
         window.scrollTo(0, 0);
       }
+      window.dispatchEvent(new CustomEvent('pjax:swap', { detail: { url: url.href } }));
     };
 
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
