@@ -46,6 +46,7 @@
     const apply = () => {
       if (push) history.pushState({ pjax: true }, '', url.href);
       document.title = doc.title;
+      currWrap.className = nextWrap.className;
       currWrap.innerHTML = nextWrap.innerHTML;
       if (url.hash) {
         const target = document.getElementById(url.hash.slice(1));

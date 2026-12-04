@@ -1,17 +1,22 @@
 # Design — alpefe.me
 
-Minimalist static site inspired by Swiss and Japanese editorial typography ("Atlas Punch"): a translucent editorial sheet with vermilion registration brackets floating over a pure-SVG synoptic isobar field, cartographic graduated dividers, hairline rules, and zero framework or build step.
+Quiet, composed typographic static site — **no navbar, no cards, no decorative clutter**. Monumental display typography, generous open whitespace, hairline rules, and a clean warm cappuccino / Catppuccin pastel-pink palette.
 
-## Pages
-- `/` landing: wordmark, telemetry bar, split hero with `SYS / LAB / CAM` focus block, graduated scale rule, numbered serif index (`01`–`05`), contact links.
-- `/projects/`: curated list of public and private projects grouped by area.
-- `/stack/`, `/gear/`, `/about/`: two-column key-value editorial lists (`.kv`) and clean prose.
-- `/blog/`: list of posts. New post: copy `blog/_template.html` to `blog/YYYY-MM-DD-title.html` and add a `<li>` to `blog/index.html`. Files starting with `_` are ignored by GitHub Pages.
+## Structure
+- **No navbar**: `/` uses giant typographic lines (`01`–`05`) as navigation; subpages use a single bare return link (`← alpefe` / `← blog`) and a borderless theme toggle in the top margin.
+- `/` landing: oversized `Cabinet Grotesk` wordmark (`alpefe.`), calm asymmetric lead + plain focus list (`SYS / LAB / CAM`), giant typographic index with dim-on-hover focus, quiet footer.
+- `/projects/`, `/stack/`, `/about/`: unboxed 2-column editorial bands separated by delicate `1px` hairlines.
+- `/gear/`: oversized typographic hardware list (`.kv--large`) highlighting `cameras` in pastel rose.
+- `/blog/` & posts: large typographic post list and composed 2-column reading layout with borderless monograph photo plates (`.post-fig`). New post: copy `blog/_template.html` to `blog/YYYY-MM-DD-title.html` and add a `<li>` to `blog/index.html`.
 
 ## Visual System
-- **Sheet & Backdrop**: centered `740px` frosted editorial sheet (`backdrop-filter: blur(10px)`) with vermilion corner brackets over full-bleed vector synoptic isobars (`assets/isobars-light.svg` / `assets/isobars-dark.svg`) and subtle analog paper grain.
 - **Palette**:
-  - Light (default): warm alabaster `#f6f4ef`, deep charcoal `#141413`, muted stone `#76736b`, hairline `#dcd8ce`, vermilion accent `#c84b31`.
-  - Dark (auto via `prefers-color-scheme: dark` + manual toggle): obsidian `#0f0f0e`, soft bone `#efeee9`, warm ash `#828078`, hairline `#262623`, soft vermilion `#e45e42`.
-- **Typography**: `Instrument Serif` (display titles & index names), `Inter` (body), `JetBrains Mono` (indices, labels, telemetry, dates) with crisp system fallbacks.
-- **Progressive enhancement**: works completely without JavaScript (including the isobar background and graduated scale rule); `assets/theme.js` adds the manual light/dark toggle, and `assets/nav.js` adds instant PJAX + View Transitions navigation with hover prefetching and full History API support.
+  - Light (default — clean cappuccino & pastel pink): warm cream `#faf5f0`, soft latte `#f2eae3`, espresso ink `#241c1a`, mocha `#5c4d48`, taupe `#93827b`, hairline `#e6dad1`, pastel pink `#e59ab4` / `#b85c7e`.
+  - Dark (auto via `prefers-color-scheme: dark` + manual toggle — clean Catppuccin Mocha): deep espresso-charcoal `#1a171c`, muted plum-charcoal `#231f27`, steamed-milk ink `#f3ece7`, Catppuccin pastel pink `#f5c2e7`.
+- **Typography** (Awwwards / Fontshare):
+  - `Cabinet Grotesk` (400, 500, 700, Fontshare) — monumental display titles, index lines, gear names, and headings.
+  - `Switzer` (400, 500, Fontshare) — clean, quiet editorial body copy.
+  - `IBM Plex Mono` (400) — subtle indices, dates, technical specs, code, and photo captions.
+- **Photography-Ready Monograph Plates**:
+  - Borderless full-bleed images breathing directly on warm cappuccino / Catppuccin darkroom ground, with quiet monospace captions (`.post-fig`, `.photo-grid`, `.photo-grid--3`, `.photo-diptych`, `.photo-full`, `.photo-plate`, `.photo-meta`).
+- **Progressive enhancement**: works completely without JavaScript; `assets/theme.js` adds the manual light/dark toggle, and `assets/nav.js` provides instant PJAX + View Transitions navigation with hover prefetching.
