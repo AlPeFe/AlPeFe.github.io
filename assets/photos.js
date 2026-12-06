@@ -38,7 +38,7 @@
 
     const stage = document.querySelector('[data-photo-stage]');
     const stageFrame = document.querySelector('[data-stage-frame]');
-    const stageImg = document.querySelector('[data-stage-img]');
+    let stageImg = document.querySelector('[data-stage-img]');
     const stageIndex = document.querySelector('[data-stage-index]');
     const stageTitle = document.querySelector('[data-stage-title]');
     const stageMeta = document.querySelector('[data-stage-meta]');
@@ -49,7 +49,10 @@
     let photos = [];
     let mode = wall.dataset.mode || 'editorial';
     let activeIndex = -1;
+    let closeTimer = 0;
+    let loadToken = 0;
     let isDisposed = false;
+    const preloadedFull = new Set();
 
     const parseRatio = (str) => {
       if (!str || typeof str !== 'string') return null;
@@ -173,29 +176,146 @@
       render();
     };
 
+    const isImageReady = (url) => {
+      if (!url) return false;
+      const probe = new Image();
+      probe.src = url;
+      return probe.complete && probe.naturalWidth > 0;
+    };
+
+    const preloadFull = (src) => {
+      if (!src || preloadedFull.has(src)) return;
+      const img = new Image();
+      img.decoding = 'async';
+      img.addEventListener('load', () => {
+        if (img.naturalWidth > 0) preloadedFull.add(src);
+      }, { once: true });
+      img.src = src;
+    };
+
+    const preloadNeighbors = (index) => {
+      if (photos.length < 2) return;
+      const next = photos[(index + 1) % photos.length];
+      const prev = photos[(index - 1 + photos.length) % photos.length];
+      if (next && !next.placeholder) preloadFull(next.src);
+      if (prev && !prev.placeholder && prev !== next) preloadFull(prev.src);
+    };
+
+    const swapStageImg = (nextImg) => {
+      if (stageImg && stageImg.parentNode) {
+        stageImg.replaceWith(nextImg);
+      } else if (stageFrame) {
+        stageFrame.appendChild(nextImg);
+      }
+      stageImg = nextImg;
+    };
+
+    const clearStageImg = () => {
+      const blank = document.createElement('img');
+      blank.setAttribute('data-stage-img', '');
+      blank.alt = '';
+      swapStageImg(blank);
+    };
+
+    const applyFittedPlaceholderSize = (imgEl, item) => {
+      const ratio = item.width && item.height ? item.width / item.height : parseRatio(item.ratio);
+      if (!ratio) return;
+      const narrow = window.innerWidth <= 560;
+      const maxW = Math.min(window.innerWidth * (narrow ? 0.94 : 0.92), 1180);
+      const maxH = window.innerHeight * (narrow ? 0.74 : 0.82);
+      const boundW = item.width ? Math.min(item.width, maxW) : maxW;
+      const boundH = item.height ? Math.min(item.height, maxH) : maxH;
+      const fitW = Math.min(boundW, boundH * ratio);
+      const fitH = fitW / ratio;
+      imgEl.style.width = `${Math.round(fitW)}px`;
+      imgEl.style.height = `${Math.round(fitH)}px`;
+    };
+
     const openStage = (index, sourceEl = null) => {
       if (index < 0 || index >= photos.length || !stage) return;
       const item = photos[index];
-      const wasHidden = stage.hidden;
+      const wasClosed = stage.hidden || !stage.classList.contains('is-open');
       const srcRect = sourceEl ? sourceEl.getBoundingClientRect() : null;
+      const sourceImg = sourceEl ? sourceEl.querySelector('img') : null;
 
+      if (closeTimer) {
+        window.clearTimeout(closeTimer);
+        closeTimer = 0;
+      }
+
+      const token = ++loadToken;
       activeIndex = index;
-      stageImg.src = item.src;
-      stageImg.alt = item.alt || item.title || `Frame ${pad2(index + 1)}`;
+
+      const nextImg = document.createElement('img');
+      nextImg.setAttribute('data-stage-img', '');
+      nextImg.alt = item.alt || item.title || `Frame ${pad2(index + 1)}`;
 
       if (item.placeholder) {
-        stageImg.dataset.placeholder = 'true';
+        nextImg.dataset.placeholder = 'true';
         if (stageFrame) stageFrame.dataset.placeholder = 'true';
-        stageImg.style.aspectRatio = item.ratio || '3/2';
-        stageImg.style.objectFit = 'cover';
-        stageImg.style.filter = PLACEHOLDER_TONES[index % PLACEHOLDER_TONES.length];
+        nextImg.style.aspectRatio = item.ratio || '3/2';
+        nextImg.style.objectFit = 'cover';
+        nextImg.style.filter = PLACEHOLDER_TONES[index % PLACEHOLDER_TONES.length];
+        nextImg.src = item.src;
       } else {
-        delete stageImg.dataset.placeholder;
         if (stageFrame) delete stageFrame.dataset.placeholder;
-        stageImg.style.aspectRatio = '';
-        stageImg.style.objectFit = 'contain';
-        stageImg.style.filter = '';
+        nextImg.style.objectFit = 'contain';
+
+        const fullReady = preloadedFull.has(item.src) || isImageReady(item.src);
+        const thumbUrl = item.thumb && item.thumb !== item.src ? item.thumb : null;
+        const sourceThumbReady = Boolean(
+          thumbUrl && sourceImg && sourceImg.complete && sourceImg.naturalWidth > 0
+        );
+        const thumbReady = Boolean(thumbUrl && (sourceThumbReady || isImageReady(thumbUrl)));
+
+        if (fullReady) {
+          preloadedFull.add(item.src);
+          nextImg.decoding = 'sync';
+          nextImg.src = item.src;
+          preloadNeighbors(index);
+        } else if (thumbReady) {
+          nextImg.decoding = 'sync';
+          nextImg.src = sourceThumbReady ? (sourceImg.currentSrc || thumbUrl) : thumbUrl;
+
+          let promoted = false;
+          const hiRes = new Image();
+          hiRes.decoding = 'async';
+          const promote = () => {
+            if (promoted || isDisposed || token !== loadToken || !hiRes.naturalWidth) return;
+            promoted = true;
+            preloadedFull.add(item.src);
+            const commit = () => {
+              if (isDisposed || token !== loadToken || !hiRes.naturalWidth) return;
+              nextImg.src = item.src;
+              preloadNeighbors(index);
+            };
+            if (typeof hiRes.decode === 'function') {
+              hiRes.decode().then(commit, commit);
+            } else {
+              commit();
+            }
+          };
+          hiRes.addEventListener('load', promote, { once: true });
+          hiRes.src = item.src;
+          if (hiRes.complete && hiRes.naturalWidth > 0) promote();
+        } else {
+          nextImg.decoding = 'async';
+          applyFittedPlaceholderSize(nextImg, item);
+          const clearPendingSize = () => {
+            nextImg.style.width = '';
+            nextImg.style.height = '';
+          };
+          nextImg.addEventListener('load', () => {
+            clearPendingSize();
+            if (nextImg.naturalWidth > 0) preloadedFull.add(item.src);
+            if (!isDisposed && token === loadToken) preloadNeighbors(index);
+          }, { once: true });
+          nextImg.addEventListener('error', clearPendingSize, { once: true });
+          nextImg.src = item.src;
+        }
       }
+
+      swapStageImg(nextImg);
 
       if (stageIndex) stageIndex.textContent = `${pad2(index + 1)} / ${pad2(photos.length)}`;
       if (stageTitle) stageTitle.textContent = item.title || `Frame ${pad2(index + 1)}`;
@@ -205,9 +325,10 @@
       document.documentElement.classList.add('is-stage-open');
 
       const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (wasHidden && srcRect && stageFrame && !reduced) {
+      if (wasClosed && srcRect && stageFrame && !reduced) {
         stage.classList.remove('is-open');
         requestAnimationFrame(() => {
+          if (isDisposed || token !== loadToken) return;
           const dstRect = stageFrame.getBoundingClientRect();
           if (dstRect.width > 0 && dstRect.height > 0) {
             const dx = srcRect.left + srcRect.width / 2 - (dstRect.left + dstRect.width / 2);
@@ -226,28 +347,38 @@
           stageFrame.style.transition = '';
           stageFrame.style.transform = '';
         }
-        requestAnimationFrame(() => stage.classList.add('is-open'));
+        requestAnimationFrame(() => {
+          if (isDisposed || token !== loadToken) return;
+          stage.classList.add('is-open');
+        });
       }
     };
 
     const closeStage = () => {
       if (activeIndex < 0 || !stage || stage.hidden) return;
+      loadToken += 1;
+      if (closeTimer) {
+        window.clearTimeout(closeTimer);
+        closeTimer = 0;
+      }
+      activeIndex = -1;
       stage.classList.remove('is-open');
       document.documentElement.classList.remove('is-stage-open');
       const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       const finish = () => {
+        closeTimer = 0;
         if (isDisposed) return;
         stage.hidden = true;
         if (stageFrame) {
           stageFrame.style.transition = '';
           stageFrame.style.transform = '';
         }
-        activeIndex = -1;
+        clearStageImg();
       };
 
       if (reduced) finish();
-      else window.setTimeout(finish, 220);
+      else closeTimer = window.setTimeout(finish, 220);
     };
 
     const stepStage = (delta) => {
@@ -346,6 +477,11 @@
 
     cleanup = () => {
       isDisposed = true;
+      loadToken += 1;
+      if (closeTimer) {
+        window.clearTimeout(closeTimer);
+        closeTimer = 0;
+      }
       document.documentElement.classList.remove('is-stage-open');
       window.removeEventListener('keydown', onKeyDown);
       if (stagePrev) stagePrev.removeEventListener('click', onPrev);

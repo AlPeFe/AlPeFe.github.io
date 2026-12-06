@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>alpefe</title>
-<meta name="description" content="I like computers. Stack, gear, about and short notes.">
+<meta name="description" content="I like computers. Software engineering, self-hosted AI infrastructure, homelab systems and photography.">
 <meta name="theme-color" content="#faf5f0">
 <meta property="og:title" content="alpefe">
 <meta property="og:description" content="I like computers.">
@@ -17,90 +17,145 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700&f[]=switzer@400,500&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=30">
+<link rel="stylesheet" href="assets/site.css?v=31">
 <script src="assets/theme.js"></script>
 <script src="assets/nav.js" defer></script>
+<script src="assets/home-photos.js?v=1" defer data-pjax-script></script>
 </head>
 <body>
 
-<div class="wrap">
-  <div class="whisper">
-    <span class="whisper-left">alpefe · polaper</span>
-    <div class="whisper-right">
-      <div class="telemetry" aria-hidden="true">
-        <span>1016 hPa</span><span class="sep">/</span>
-        <span>42.8&deg;N</span><span class="sep">/</span>
-        <span>ES</span>
-      </div>
-      <button class="theme-btn" type="button" aria-label="Toggle color theme" title="Toggle theme"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.25" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.75A6.25 6.25 0 0 1 8 14.25V1.75Z" fill="currentColor"/></svg></button>
+<div class="wrap" data-home-photos data-remote-manifest="https://photos.alpefe.me/photos.json">
+  <header class="masthead">
+    <div class="masthead-left">
+      <a class="masthead-brand" href="./">alpefe &middot; polaper</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span class="masthead-coords">42.8&deg;N &middot; ES</span>
     </div>
-  </div>
+    <nav class="masthead-nav" aria-label="Primary">
+      <a href="./" class="is-active" aria-current="page">index</a>
+      <a href="projects/">projects</a>
+      <a href="stack/">stack</a>
+      <a href="gear/">gear</a>
+      <a href="photos/">photos</a>
+      <a href="blog/">blog</a>
+      <a href="about/">about</a>
+    </nav>
+    <div class="masthead-right">
+      <span class="masthead-telemetry" aria-hidden="true">1016 hPa</span>
+      <button class="theme-btn masthead-theme" type="button" aria-label="Toggle color theme" title="Toggle theme"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.25" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.75A6.25 6.25 0 0 1 8 14.25V1.75Z" fill="currentColor"/></svg><span>theme</span></button>
+    </div>
+  </header>
 
   <main>
-    <section class="hero">
-      <h1 class="title"><em>alpefe</em><span class="period">.</span></h1>
-      <div class="hero-sub">
-        <p class="lead">I like computers.</p>
-        <div class="focus-list" aria-label="Focus">
-          <div><strong>SYS</strong>Linux &middot; Proxmox</div>
-          <div><strong>LAB</strong>Agents &middot; MCP &middot; C#</div>
-          <div><strong>CAM</strong>Fujifilm X100VI</div>
+    <section class="spread-hero">
+      <div class="spread-left">
+        <div>
+          <span class="issue-tag">Edition &middot; Software, AI Infra &amp; Photography</span>
+          <h1 class="giant-title"><em>alpefe</em><span class="period">.</span></h1>
+          <p class="spread-statement">I like computers — building self-hosted AI infrastructure, .NET &amp; Rust tools, and photographing quiet light on a Fujifilm X100VI.</p>
+        </div>
+
+        <article class="feature-dispatch">
+          <span class="dispatch-label">Latest Note<br><time datetime="2026-12-02">2026-12-02</time></span>
+          <div class="dispatch-body">
+            <h2><a href="blog/2026-12-02-sana-06b-maximalist-style.html">Teaching a 0.6B diffusion model one loud style &rarr;</a></h2>
+            <p>End-to-end LoRA training and weight fusion findings on SANA-Sprint 0.6B (Teacher &amp; 2&ndash;4 step Sprint) with multi-epoch evals and open weights.</p>
+          </div>
+        </article>
+      </div>
+
+      <figure class="spread-plate">
+        <a class="plate-wrap" href="photos/" aria-label="Open photography exhibition">
+          <img data-home-hero-img src="https://photos.alpefe.me/media/15f1fdbee774_grid.webp" alt="Frame 04" loading="eager" decoding="async" onerror="this.onerror=null;this.src='assets/photo-placeholder.svg'">
+        </a>
+        <figcaption class="plate-cap">
+          <span data-home-hero-cap>Plate 04 &middot; Fujifilm X100VI &middot; 23mm &middot; f/3.2</span>
+          <a href="photos/"><span data-home-photo-count>162 frames</span> &rarr;</a>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="folio-cols" aria-label="Highlights">
+      <div class="folio-col">
+        <div class="col-head">
+          <span>01 &middot; Selected Builds</span>
+          <a href="projects/">all 17 &rarr;</a>
+        </div>
+        <a class="specimen" href="https://github.com/AlPeFe/sana-style-project" target="_blank" rel="noopener">
+          <div class="spec-top">
+            <span class="spec-name">sana-style-project</span>
+            <span class="spec-meta">PyTorch &middot; HF &#8599;</span>
+          </div>
+          <p class="spec-desc">LoRA training &amp; weight fusion on SANA-Sprint 0.6B for an always-on maximalist style.</p>
+        </a>
+        <a class="specimen" href="https://github.com/AlPeFe/HanniPI" target="_blank" rel="noopener">
+          <div class="spec-top">
+            <span class="spec-name">HanniPI &amp; HanniGram</span>
+            <span class="spec-meta">Toolkit &middot; C# &#8599;</span>
+          </div>
+          <p class="spec-desc">Unified LLM agent harness, TUI CLI, and persistent SQLite/FTS5 project memory.</p>
+        </a>
+        <a class="specimen" href="https://github.com/AlPeFe/fuji-ptp-android" target="_blank" rel="noopener">
+          <div class="spec-top">
+            <span class="spec-name">fuji-ptp-android / ozure</span>
+            <span class="spec-meta">Kotlin &middot; Python &#8599;</span>
+          </div>
+          <p class="spec-desc">Read &amp; push Fujifilm film recipes to X100VI C1&ndash;C7 slots directly over USB PTP.</p>
+        </a>
+        <a class="specimen" href="https://github.com/AlPeFe/hantho" target="_blank" rel="noopener">
+          <div class="spec-top">
+            <span class="spec-name">hantho</span>
+            <span class="spec-meta">Rust &#8599;</span>
+          </div>
+          <p class="spec-desc">Terminal manga reader with Sixel/Kitty graphics, Mihon extensions and AniList sync.</p>
+        </a>
+      </div>
+
+      <div class="folio-col">
+        <div class="col-head">
+          <span>02 &middot; Systems &amp; Gear</span>
+          <a href="stack/">full stack &rarr;</a>
+        </div>
+        <div class="stack-block">
+          <h3>Own Hardware</h3>
+          <p>Proxmox host running isolated Linux &amp; Windows Server VMs, Docker compose per service, local backups — nothing rented.</p>
+        </div>
+        <div class="stack-block">
+          <h3>Daily AI Loop</h3>
+          <p>Hermes models via Nous Research API, HanniPI coding harness, HanniGram persistent memory, OpenCode parallel worktrees.</p>
+        </div>
+        <dl class="gear-inline">
+          <div class="is-accent"><dt>cameras</dt><dd><a href="gear/">X100VI &middot; T900</a></dd></div>
+          <div><dt>gpu</dt><dd><a href="gear/">RTX 5070 Ti</a></dd></div>
+          <div><dt>displays</dt><dd><a href="gear/">QN90D &middot; M28U</a></dd></div>
+          <div><dt>phone</dt><dd><a href="gear/">Galaxy S26 Ultra</a></dd></div>
+        </dl>
+      </div>
+
+      <div class="folio-col">
+        <div class="col-head">
+          <span>03 &middot; Monograph</span>
+          <a href="photos/">exhibition &rarr;</a>
+        </div>
+        <div class="diptych">
+          <a href="photos/" aria-label="View gallery frame">
+            <img data-home-diptych-1 src="https://photos.alpefe.me/media/c8fc486ba152_grid.webp" alt="F1000012" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/photo-placeholder.svg'">
+          </a>
+          <a href="photos/" aria-label="View gallery frame">
+            <img data-home-diptych-2 src="https://photos.alpefe.me/media/b84f3fd92fd9_grid.webp" alt="Frame 07" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/photo-placeholder.svg'">
+          </a>
+        </div>
+        <p class="camera-note">Borderless exhibition wall and contact sheet — <span data-home-photo-count>162 frames</span> shot on Fujifilm X100VI, film scans and Sony Cyber-shot T900.</p>
+        <div class="colophon-links">
+          <a href="mailto:alexpf.me@gmail.com">email</a>
+          <a href="https://github.com/AlPeFe" rel="me">github</a>
+          <a href="https://huggingface.co/polaper" rel="me">huggingface</a>
+          <a href="https://x.com/alpefe_me" rel="me">x</a>
+          <a href="https://www.instagram.com/alpefe.exe" rel="me">instagram</a>
+          <a href="https://www.linkedin.com/in/alex-p%C3%A9rez-ferreira-a790b0236/" rel="me">linkedin</a>
         </div>
       </div>
     </section>
-
-    <nav aria-label="Sections">
-      <ol class="big-index">
-        <li>
-          <a href="projects/">
-            <span class="idx-num">01</span>
-            <span class="idx-name">projects</span>
-            <span class="idx-desc">Selected tools, agents &amp; systems</span>
-            <span class="idx-arrow" aria-hidden="true">&rarr;</span>
-          </a>
-        </li>
-        <li>
-          <a href="stack/">
-            <span class="idx-num">02</span>
-            <span class="idx-name">stack</span>
-            <span class="idx-desc">Proxmox, Docker, Linux &amp; AI loop</span>
-            <span class="idx-arrow" aria-hidden="true">&rarr;</span>
-          </a>
-        </li>
-        <li>
-          <a href="gear/">
-            <span class="idx-num">03</span>
-            <span class="idx-name">gear</span>
-            <span class="idx-desc">Workstation, displays &amp; cameras</span>
-            <span class="idx-arrow" aria-hidden="true">&rarr;</span>
-          </a>
-        </li>
-        <li>
-          <a href="about/">
-            <span class="idx-num">04</span>
-            <span class="idx-name">about</span>
-            <span class="idx-desc">Software engineering, AI &amp; security</span>
-            <span class="idx-arrow" aria-hidden="true">&rarr;</span>
-          </a>
-        </li>
-        <li>
-          <a href="blog/">
-            <span class="idx-num">05</span>
-            <span class="idx-name">blog</span>
-            <span class="idx-desc">Short notes</span>
-            <span class="idx-arrow" aria-hidden="true">&rarr;</span>
-          </a>
-        </li>
-        <li>
-          <a href="photos/">
-            <span class="idx-num">06</span>
-            <span class="idx-name">photos</span>
-            <span class="idx-desc">Selected frames &amp; photography</span>
-            <span class="idx-arrow" aria-hidden="true">&rarr;</span>
-          </a>
-        </li>
-      </ol>
-    </nav>
   </main>
 
   <footer class="foot">

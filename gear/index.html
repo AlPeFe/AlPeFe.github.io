@@ -14,50 +14,98 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700&f[]=switzer@400,500&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/site.css?v=30">
+<link rel="stylesheet" href="../assets/site.css?v=31">
 <script src="../assets/theme.js"></script>
 <script src="../assets/nav.js" defer></script>
 </head>
 <body>
 
 <div class="wrap">
-  <div class="whisper">
-    <a class="back-home" href="../">&larr; alpefe</a>
-    <div class="whisper-right">
-      <button class="theme-btn" type="button" aria-label="Toggle color theme" title="Toggle theme"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.25" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.75A6.25 6.25 0 0 1 8 14.25V1.75Z" fill="currentColor"/></svg></button>
+  <header class="masthead">
+    <div class="masthead-left">
+      <a class="masthead-brand" href="../">alpefe &middot; polaper</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span class="masthead-coords">42.8&deg;N &middot; ES</span>
     </div>
-  </div>
+    <nav class="masthead-nav" aria-label="Primary">
+      <a href="../">index</a>
+      <a href="../projects/">projects</a>
+      <a href="../stack/">stack</a>
+      <a href="./" class="is-active" aria-current="page">gear</a>
+      <a href="../photos/">photos</a>
+      <a href="../blog/">blog</a>
+      <a href="../about/">about</a>
+    </nav>
+    <div class="masthead-right">
+      <span class="masthead-telemetry" aria-hidden="true">workbench</span>
+      <button class="theme-btn masthead-theme" type="button" aria-label="Toggle color theme" title="Toggle theme"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.25" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.75A6.25 6.25 0 0 1 8 14.25V1.75Z" fill="currentColor"/></svg><span>theme</span></button>
+    </div>
+  </header>
 
   <main>
-    <section class="page-hero">
-      <h1 class="page-title"><em>gear</em><span class="period">.</span></h1>
-      <p class="lead">The things I use every day.</p>
-    </section>
+    <div class="catalog-layout">
+      <aside class="catalog-rail">
+        <h1 class="page-title"><em>gear</em><span class="period">.</span></h1>
+        <p>The hardware on my desk and in my bag every day.</p>
+        <ul class="rail-index" aria-label="Hardware groups">
+          <li class="is-active"><span class="rail-static"><span>01 &middot; Cameras</span><span>02</span></span></li>
+          <li><span class="rail-static"><span>02 &middot; Compute</span><span>01</span></span></li>
+          <li><span class="rail-static"><span>03 &middot; Displays</span><span>02</span></span></li>
+          <li><span class="rail-static"><span>04 &middot; Daily Carry</span><span>02</span></span></li>
+        </ul>
+      </aside>
 
-    <dl class="kv kv--large">
-      <div class="kv-row">
-        <dt>gpu</dt>
-        <dd>RTX 5070 Ti</dd>
-      </div>
-      <div class="kv-row">
-        <dt>monitors</dt>
-        <dd>Samsung QN90D</dd>
-        <dd>Gigabyte M28U</dd>
-      </div>
-      <div class="kv-row">
-        <dt>phone</dt>
-        <dd>Samsung Galaxy S26 Ultra</dd>
-      </div>
-      <div class="kv-row kv-row--accent">
-        <dt>cameras</dt>
-        <dd>Fujifilm X100VI</dd>
-        <dd>Sony Cyber-shot T900</dd>
-      </div>
-      <div class="kv-row">
-        <dt>peripherals</dt>
-        <dd>Logitech stuff</dd>
-      </div>
-    </dl>
+      <section class="catalog-grid catalog-grid--has-feature" aria-label="Gear inventory">
+        <article class="cat-cell cat-cell--feature cat-cell--accent">
+          <div>
+            <span class="cat-num"><span>01 / Cameras</span><a href="../photos/">see frames &rarr;</a></span>
+            <div class="cat-values">
+              <span class="cat-value">Fujifilm X100VI</span>
+              <span class="cat-value">Sony Cyber-shot T900</span>
+            </div>
+          </div>
+          <p>Primary everyday carry with custom film recipes pushed over USB PTP, plus a pocket digicam for flash snapshots.</p>
+        </article>
+
+        <article class="cat-cell">
+          <div>
+            <span class="cat-num"><span>02 &middot; GPU</span><span class="is-muted">16 GB VRAM</span></span>
+            <div class="cat-values">
+              <span class="cat-value">RTX 5070 Ti</span>
+            </div>
+            <p>Local diffusion LoRA training, inference and workstation compute.</p>
+          </div>
+        </article>
+
+        <article class="cat-cell">
+          <div>
+            <span class="cat-num"><span>03 &middot; Monitors</span><span class="is-muted">dual</span></span>
+            <div class="cat-values">
+              <span class="cat-value">Samsung QN90D</span>
+              <span class="cat-value">Gigabyte M28U</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="cat-cell">
+          <div>
+            <span class="cat-num"><span>04 &middot; Phone</span><span class="is-muted">mobile</span></span>
+            <div class="cat-values">
+              <span class="cat-value">Samsung Galaxy S26 Ultra</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="cat-cell">
+          <div>
+            <span class="cat-num"><span>05 &middot; Peripherals</span><span class="is-muted">desk</span></span>
+            <div class="cat-values">
+              <span class="cat-value">Logitech stuff</span>
+            </div>
+          </div>
+        </article>
+      </section>
+    </div>
   </main>
 
   <footer class="foot">

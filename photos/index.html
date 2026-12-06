@@ -14,33 +14,49 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700&f[]=switzer@400,500&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/site.css?v=30">
+<link rel="stylesheet" href="../assets/site.css?v=31">
 <script src="../assets/theme.js"></script>
 <script src="../assets/nav.js" defer></script>
-<script src="../assets/photos.js" defer data-pjax-script></script>
+<script src="../assets/photos.js?v=2" defer data-pjax-script></script>
 </head>
 <body>
 
 <div class="wrap wrap--gallery">
-  <div class="whisper">
-    <a class="back-home" href="../">&larr; alpefe</a>
-    <div class="whisper-right">
-      <div class="gallery-modes" role="group" aria-label="Gallery layout">
-        <button class="gallery-mode is-active" type="button" data-gallery-mode="editorial">editorial</button>
-        <span class="sep" aria-hidden="true">/</span>
-        <button class="gallery-mode" type="button" data-gallery-mode="contact">contact</button>
-      </div>
-      <span class="gallery-count" data-gallery-count>56 frames</span>
-      <button class="theme-btn" type="button" aria-label="Toggle color theme" title="Toggle theme"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.25" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.75A6.25 6.25 0 0 1 8 14.25V1.75Z" fill="currentColor"/></svg></button>
+  <header class="masthead">
+    <div class="masthead-left">
+      <a class="masthead-brand" href="../">alpefe &middot; polaper</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span class="masthead-coords">42.8&deg;N &middot; ES</span>
     </div>
-  </div>
+    <nav class="masthead-nav" aria-label="Primary">
+      <a href="../">index</a>
+      <a href="../projects/">projects</a>
+      <a href="../stack/">stack</a>
+      <a href="../gear/">gear</a>
+      <a href="./" class="is-active" aria-current="page">photos</a>
+      <a href="../blog/">blog</a>
+      <a href="../about/">about</a>
+    </nav>
+    <div class="masthead-right">
+      <span class="gallery-count" data-gallery-count>56 frames</span>
+      <button class="theme-btn masthead-theme" type="button" aria-label="Toggle color theme" title="Toggle theme"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.25" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.75A6.25 6.25 0 0 1 8 14.25V1.75Z" fill="currentColor"/></svg><span>theme</span></button>
+    </div>
+  </header>
 
   <main>
     <section class="page-hero gallery-hero">
+      <span class="issue-tag">Monograph &middot; Exhibition Wall</span>
       <h1 class="page-title"><em>photos</em><span class="period">.</span></h1>
       <div class="gallery-hero-sub">
         <p class="lead">Selected frames, quiet light, mostly Fujifilm X100VI.</p>
-        <span class="gallery-hero-note" data-gallery-note>56 plates &middot; click any frame</span>
+        <div class="gallery-hero-tools">
+          <div class="gallery-modes" role="group" aria-label="Gallery layout">
+            <button class="gallery-mode is-active" type="button" data-gallery-mode="editorial">editorial</button>
+            <span class="sep" aria-hidden="true">/</span>
+            <button class="gallery-mode" type="button" data-gallery-mode="contact">contact</button>
+          </div>
+          <span class="gallery-hero-note" data-gallery-note>56 plates &middot; click any frame</span>
+        </div>
       </div>
     </section>
 
@@ -51,7 +67,7 @@
       <div class="photo-stage-inner">
         <figure class="photo-stage-figure">
           <div class="photo-stage-frame" data-stage-frame>
-            <img data-stage-img src="" alt="">
+            <img data-stage-img alt="">
           </div>
           <figcaption class="photo-stage-bar">
             <div class="photo-stage-info">
