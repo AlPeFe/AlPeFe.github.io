@@ -5,124 +5,69 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>stack — alpefe</title>
 <meta name="description" content="The stack: Proxmox, Docker and Linux underneath, an AI loop on top.">
-<meta name="theme-color" content="#faf5f0">
+<meta name="theme-color" content="#fdfdfa">
 <link rel="canonical" href="https://alpefe.me/stack/">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="alternate icon" href="../favicon.ico">
-<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700&f[]=switzer@400,500&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/site.css?v=31">
+<link rel="stylesheet" href="../assets/site.css?v=39">
 <script src="../assets/theme.js"></script>
 <script src="../assets/nav.js" defer></script>
 </head>
 <body>
 
 <div class="wrap">
-  <header class="masthead">
-    <div class="masthead-left">
-      <a class="masthead-brand" href="../">alpefe &middot; polaper</a>
-      <span class="sep" aria-hidden="true">/</span>
-      <span class="masthead-coords">42.8&deg;N &middot; ES</span>
-    </div>
-    <nav class="masthead-nav" aria-label="Primary">
-      <a href="../">index</a>
-      <a href="../projects/">projects</a>
-      <a href="./" class="is-active" aria-current="page">stack</a>
-      <a href="../gear/">gear</a>
-      <a href="../photos/">photos</a>
-      <a href="../blog/">blog</a>
-      <a href="../about/">about</a>
-    </nav>
-    <div class="masthead-right">
-      <span class="masthead-telemetry" aria-hidden="true">self-hosted</span>
-      <button class="theme-btn masthead-theme" type="button" aria-label="Toggle color theme" title="Toggle theme"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.25" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.75A6.25 6.25 0 0 1 8 14.25V1.75Z" fill="currentColor"/></svg><span>theme</span></button>
-    </div>
-  </header>
+  <table class="nav-table" role="presentation">
+    <tbody>
+      <tr>
+        <td class="nav-brand"><a href="../">alpefe.me</a></td>
+        <td class="nav-links">
+          <a href="../">index</a>
+          <a href="../projects/">projects</a>
+          <a href="./" class="is-active" aria-current="page">[stack]</a>
+          <a href="../gear/">gear</a>
+          <a href="../photos/">photos</a>
+          <a href="../blog/">blog</a>
+          <a href="../about/">about</a>
+        </td>
+        <td class="nav-util">
+          <button class="theme-btn" type="button" aria-label="Toggle color theme" title="Toggle light/dark">light/dark</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
 
   <main>
-    <section class="page-hero gallery-hero">
-      <span class="issue-tag">Architecture &middot; Own Hardware to Agent Loop</span>
-      <h1 class="page-title"><em>stack</em><span class="period">.</span></h1>
-      <p class="lead">Everything runs on my own hardware: Proxmox, Docker, Linux. Models included.</p>
-    </section>
+    <h1 class="page-h1">stack</h1>
+    <p class="page-lead">Everything runs on my own hardware: Proxmox, Docker, Linux. Models included.</p>
 
-    <section class="folio-cols" aria-label="Stack columns">
-      <div class="folio-col">
-        <div class="col-head">
-          <span>01 &middot; Base — Own Hardware</span>
-          <span>metal</span>
-        </div>
-        <div class="specimen">
-          <div class="spec-top"><span class="spec-name">proxmox</span><span class="spec-meta">hypervisor</span></div>
-          <p class="spec-desc">One box, many VMs — everything virtualized, nothing rented.</p>
-        </div>
-        <div class="specimen">
-          <div class="spec-top"><span class="spec-name">docker</span><span class="spec-meta">containers</span></div>
-          <p class="spec-desc">Every service in a container, one compose file each, nothing snowflaked.</p>
-        </div>
-        <div class="specimen">
-          <div class="spec-top"><span class="spec-name">linux</span><span class="spec-meta">daily host</span></div>
-          <p class="spec-desc">Servers, services and the odd experiment.</p>
-        </div>
-        <div class="specimen">
-          <div class="spec-top"><span class="spec-name">win server</span><span class="spec-meta">.NET / SQL</span></div>
-          <p class="spec-desc">Where the .NET and SQL Server side lives.</p>
-        </div>
-        <div class="specimen">
-          <div class="spec-top"><span class="spec-name">self-hosted</span><span class="spec-meta">local-first</span></div>
-          <p class="spec-desc">My hardware, my data, my backups — no cloud account in between.</p>
-        </div>
-      </div>
+    <table class="layout-table">
+      <tbody>
+        <tr>
+          <td style="width:50%;">
+            <p class="box-title">01 // Base — Own Hardware</p>
+            <p><b>proxmox</b> — One box, many VMs; everything virtualized, nothing rented.</p>
+            <p><b>docker</b> — Every service in a container, one compose file each, nothing snowflaked.</p>
+            <p><b>linux</b> — Servers, services and the odd experiment.</p>
+            <p><b>win server</b> — Where the .NET and SQL Server side lives.</p>
+            <p><b>self-hosted</b> — My hardware, my data, my backups — no cloud account in between.</p>
+          </td>
+          <td style="width:50%;">
+            <p class="box-title">02 // AI Loop</p>
+            <p><b>hermes</b> — The models I run day to day, through the Nous Research API (DeepSeek and friends).</p>
+            <p><b>hannipi</b> — My own coding-agent harness: terminal sessions, tools, skills and the chores that keep this site alive.</p>
+            <p><b>hannigram</b> — Persistent memory for agents — what was decided survives the session.</p>
+            <p><b>opencode</b> — The agent runtime for parallel sessions, worktrees and the odd side quest.</p>
+          </td>
+        </tr>
+      </tbody>
+    </table>
 
-      <div class="folio-col">
-        <div class="col-head">
-          <span>02 &middot; AI Loop</span>
-          <span>agents</span>
-        </div>
-        <div class="specimen">
-          <div class="spec-top"><span class="spec-name">hermes</span><span class="spec-meta">Nous API</span></div>
-          <p class="spec-desc">The models I run day to day, through the Nous Research API — DeepSeek and friends.</p>
-        </div>
-        <div class="specimen">
-          <div class="spec-top"><span class="spec-name">hannipi</span><span class="spec-meta">harness</span></div>
-          <p class="spec-desc">My own coding-agent harness: terminal sessions, tools, skills and the chores that keep this site alive.</p>
-        </div>
-        <div class="specimen">
-          <div class="spec-top"><span class="spec-name">hannigram</span><span class="spec-meta">SQLite / FTS5</span></div>
-          <p class="spec-desc">Persistent memory for agents — what was decided survives the session.</p>
-        </div>
-        <div class="specimen">
-          <div class="spec-top"><span class="spec-name">opencode</span><span class="spec-meta">runtime</span></div>
-          <p class="spec-desc">The agent runtime for parallel sessions, worktrees and the odd side quest.</p>
-        </div>
-      </div>
-
-      <div class="folio-col">
-        <div class="col-head">
-          <span>03 &middot; Languages</span>
-          <span>daily</span>
-        </div>
-        <div class="tags" style="margin-bottom: 1.5rem;">
-          <span>c#</span>
-          <span>rust</span>
-          <span>kotlin</span>
-          <span>typescript</span>
-          <span>python</span>
-          <span>shell</span>
-        </div>
-        <div class="stack-block">
-          <h3>Principle</h3>
-          <p>Prefer single-binary tools, declarative compose stacks, and local-first services that keep working even when the internet blinks out.</p>
-        </div>
-        <div class="stack-block">
-          <h3>Related</h3>
-          <p>Most of the agent tooling and homelab pipelines are catalogued under <a href="../projects/" style="color:var(--pink-ink)">projects &rarr;</a>.</p>
-        </div>
-      </div>
-    </section>
+    <fieldset class="raw-box">
+      <legend>03 // LANGUAGES</legend>
+      <p style="margin:0; font-family:var(--mono); font-size:15px;">
+        c# &nbsp;/&nbsp; rust &nbsp;/&nbsp; kotlin &nbsp;/&nbsp; typescript &nbsp;/&nbsp; python &nbsp;/&nbsp; shell
+      </p>
+    </fieldset>
   </main>
 
   <footer class="foot">
@@ -135,7 +80,7 @@
         <a href="https://www.instagram.com/alpefe.exe" rel="me">instagram</a>
         <a href="https://www.linkedin.com/in/alex-p%C3%A9rez-ferreira-a790b0236/" rel="me">linkedin</a>
       </div>
-      <span class="sig">alpefe · polaper</span>
+      <span>alpefe / polaper</span>
     </div>
   </footer>
 </div>

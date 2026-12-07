@@ -5,62 +5,58 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>blog — alpefe</title>
 <meta name="description" content="Short notes.">
-<meta name="theme-color" content="#faf5f0">
+<meta name="theme-color" content="#fdfdfa">
 <link rel="canonical" href="https://alpefe.me/blog/">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="alternate icon" href="../favicon.ico">
-<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700&f[]=switzer@400,500&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/site.css?v=31">
+<link rel="stylesheet" href="../assets/site.css?v=39">
 <script src="../assets/theme.js"></script>
 <script src="../assets/nav.js" defer></script>
 </head>
 <body>
 
 <div class="wrap">
-  <header class="masthead">
-    <div class="masthead-left">
-      <a class="masthead-brand" href="../">alpefe &middot; polaper</a>
-      <span class="sep" aria-hidden="true">/</span>
-      <span class="masthead-coords">42.8&deg;N &middot; ES</span>
-    </div>
-    <nav class="masthead-nav" aria-label="Primary">
-      <a href="../">index</a>
-      <a href="../projects/">projects</a>
-      <a href="../stack/">stack</a>
-      <a href="../gear/">gear</a>
-      <a href="../photos/">photos</a>
-      <a href="./" class="is-active" aria-current="page">blog</a>
-      <a href="../about/">about</a>
-    </nav>
-    <div class="masthead-right">
-      <span class="masthead-telemetry" aria-hidden="true">01 note</span>
-      <button class="theme-btn masthead-theme" type="button" aria-label="Toggle color theme" title="Toggle theme"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.25" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.75A6.25 6.25 0 0 1 8 14.25V1.75Z" fill="currentColor"/></svg><span>theme</span></button>
-    </div>
-  </header>
+  <table class="nav-table" role="presentation">
+    <tbody>
+      <tr>
+        <td class="nav-brand"><a href="../">alpefe.me</a></td>
+        <td class="nav-links">
+          <a href="../">index</a>
+          <a href="../projects/">projects</a>
+          <a href="../stack/">stack</a>
+          <a href="../gear/">gear</a>
+          <a href="../photos/">photos</a>
+          <a href="./" class="is-active" aria-current="page">[blog]</a>
+          <a href="../about/">about</a>
+        </td>
+        <td class="nav-util">
+          <button class="theme-btn" type="button" aria-label="Toggle color theme" title="Toggle light/dark">light/dark</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
 
   <main>
-    <div class="catalog-layout">
-      <aside class="catalog-rail">
-        <h1 class="page-title"><em>blog</em><span class="period">.</span></h1>
-        <p>Short field notes on AI training, systems architecture and experiments.</p>
-        <ul class="rail-index" aria-label="Archive">
-          <li class="is-active"><span class="rail-static"><span>2026</span><span>01</span></span></li>
-        </ul>
-      </aside>
+    <h1 class="page-h1">blog</h1>
+    <p class="page-lead">Short notes on AI training, systems and experiments.</p>
 
-      <section class="catalog-grid catalog-grid--has-feature" aria-label="Notes">
-        <a class="cat-cell cat-cell--feature" href="2026-12-02-sana-06b-maximalist-style.html">
-          <div>
-            <span class="cat-num"><span><time datetime="2026-12-02">2026-12-02</time> &middot; Diffusion / LoRA</span><span class="is-muted">3 min read</span></span>
-            <h3>Teaching a 0.6B diffusion model one loud style &rarr;</h3>
-          </div>
-          <p>Notes from training a SANA-Sprint 0.6B style LoRA on 91 images, catching a 1.3% weight-norm trap, and fusing it into a 0.35s always-on generator on an RTX 5070 Ti.</p>
-        </a>
-      </section>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Note</th>
+            <th>Summary</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="cell-mono"><time datetime="2026-12-02">2026-12-02</time></td>
+            <td class="cell-name"><a href="2026-12-02-sana-06b-maximalist-style.html">Teaching a 0.6B diffusion model one loud style</a></td>
+            <td>Training a SANA-Sprint 0.6B style LoRA on 91 images, catching a 1.3% weight-norm trap, and fusing it into a 0.35s generator.</td>
+          </tr>
+        </tbody>
+      </table>
     </div>
   </main>
 
@@ -74,7 +70,7 @@
         <a href="https://www.instagram.com/alpefe.exe" rel="me">instagram</a>
         <a href="https://www.linkedin.com/in/alex-p%C3%A9rez-ferreira-a790b0236/" rel="me">linkedin</a>
       </div>
-      <span class="sig">alpefe · polaper</span>
+      <span>alpefe / polaper</span>
     </div>
   </footer>
 </div>
