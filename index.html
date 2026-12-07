@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>alpefe</title>
-<meta name="description" content="I like computers. Software engineering, self-hosted AI infrastructure, homelab systems and photography.">
+<meta name="description" content="I like computers.">
 <meta name="theme-color" content="#fdfdfa">
 <meta property="og:title" content="alpefe">
 <meta property="og:description" content="I like computers.">
@@ -45,7 +45,6 @@
       <p class="site-sub">I like computers. // 42.8&deg;N &middot; ES &middot; 1016 hPa</p>
     </div>
 
-    <!-- Big Artistic Landing Frontispiece -->
     <figure class="art-hero">
       <a class="art-hero-link" href="photos/" aria-label="Open photography gallery">
         <img src="https://photos.alpefe.me/media/8f6190ca89af_grid.webp" alt="Green train window film photograph" loading="eager" decoding="async" onerror="this.onerror=null;this.src='assets/photo-placeholder.svg'">
@@ -56,32 +55,32 @@
       </figcaption>
     </figure>
 
-    <!-- Classic 2-Column HTML Table Layout (stacks cleanly on mobile) -->
-    <table class="layout-table">
+    <table class="art-pair">
       <tbody>
         <tr>
-          <td class="col-side">
-            <p class="box-title">Status</p>
-            <p class="side-kv">
-              <b>handle:</b> alpefe / polaper<br>
-              <b>loc:</b> 42.8&deg;N, Spain<br>
-              <b>host:</b> Proxmox + Docker<br>
-              <b>cam:</b> Fujifilm X100VI<br>
-              <b>gpu:</b> RTX 5070 Ti
+          <td>
+            <a href="photos/"><img src="https://photos.alpefe.me/media/c8fc486ba152_grid.webp" alt="F1000012 film scan" loading="eager" decoding="async" onerror="this.onerror=null;this.src='assets/photo-placeholder.svg'"></a>
+            <small>Fig. 02 &mdash; F1000012 &middot; Fuji SP-3000</small>
+          </td>
+          <td>
+            <a href="photos/"><img src="https://photos.alpefe.me/media/b84f3fd92fd9_grid.webp" alt="Frame 07 X100VI" loading="eager" decoding="async" onerror="this.onerror=null;this.src='assets/photo-placeholder.svg'"></a>
+            <small>Fig. 03 &mdash; Frame 07 &middot; X100VI 23mm</small>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <table class="layout-table" style="margin-top:18px;">
+      <tbody>
+        <tr>
+          <td class="col-main">
+            <p class="box-title">Latest Note &middot; 2026-12-02</p>
+            <p style="margin:0;">
+              <a href="blog/2026-12-02-sana-06b-maximalist-style.html">Teaching a 0.6B diffusion model one loud style &rarr;</a>
             </p>
-
-            <p class="box-title">Links</p>
-            <ul class="side-links">
-              <li><a href="mailto:alexpf.me@gmail.com">email</a></li>
-              <li><a href="https://github.com/AlPeFe" rel="me">github</a></li>
-              <li><a href="https://huggingface.co/polaper" rel="me">huggingface</a></li>
-              <li><a href="https://x.com/alpefe_me" rel="me">x</a></li>
-              <li><a href="https://www.instagram.com/alpefe.exe" rel="me">instagram</a></li>
-              <li><a href="https://www.linkedin.com/in/alex-p%C3%A9rez-ferreira-a790b0236/" rel="me">linkedin</a></li>
-            </ul>
-
-            <p class="box-title">88&times;31</p>
-            <div class="buttons-88x31">
+          </td>
+          <td class="col-side" style="width:320px;">
+            <div class="buttons-88x31" style="margin-top:0;">
               <img src="assets/dab_archlinux.gif" alt="Arch Linux" width="88" height="31">
               <img src="assets/dab_vim.gif" alt="Vim" width="88" height="31">
               <img src="assets/dab_evangelion.gif" alt="Evangelion" width="88" height="31">
@@ -89,42 +88,6 @@
               <img src="assets/dab_mikumiku.gif" alt="Miku" width="88" height="31">
               <img src="assets/dab_neko.gif" alt="Neko" width="88" height="31">
             </div>
-          </td>
-
-          <td class="col-main">
-            <p class="box-title">Welcome</p>
-            <p>
-              I'm a software engineer working on .NET, backend systems and healthtech. Outside work I tinker with self-hosted AI infrastructure, coding-agent tools (<a href="projects/">HanniPI &amp; HanniGram</a>), small diffusion LoRAs, Rust terminal apps and USB utilities for Fujifilm cameras.
-            </p>
-            <p>
-              Everything runs on my own <a href="stack/">Proxmox &amp; Docker</a> hardware with nothing rented. See what sits on my desk in <a href="gear/">gear</a>, read the full list of 17 builds in <a href="projects/">projects</a>, or browse 162 frames in <a href="photos/">photos</a>.
-            </p>
-
-            <fieldset class="raw-box">
-              <legend>LATEST NOTE &middot; 2026-12-02</legend>
-              <p style="margin:0 0 6px;">
-                <strong><a href="blog/2026-12-02-sana-06b-maximalist-style.html">Teaching a 0.6B diffusion model one loud style &rarr;</a></strong>
-              </p>
-              <p style="margin:0; font-size:14.5px; color:var(--muted);">
-                Training a SANA-Sprint 0.6B style LoRA on 91 images, catching a 1.3% weight-norm trap, and fusing it into a 0.35s generator on an RTX 5070 Ti.
-              </p>
-            </fieldset>
-
-            <p class="box-title">Selected Plates</p>
-            <table class="art-pair">
-              <tbody>
-                <tr>
-                  <td>
-                    <a href="photos/"><img src="https://photos.alpefe.me/media/c8fc486ba152_grid.webp" alt="F1000012 film scan" loading="eager" decoding="async" onerror="this.onerror=null;this.src='assets/photo-placeholder.svg'"></a>
-                    <small>Fig. 02 &mdash; F1000012 &middot; Fuji SP-3000</small>
-                  </td>
-                  <td>
-                    <a href="photos/"><img src="https://photos.alpefe.me/media/b84f3fd92fd9_grid.webp" alt="Frame 07 X100VI" loading="eager" decoding="async" onerror="this.onerror=null;this.src='assets/photo-placeholder.svg'"></a>
-                    <small>Fig. 03 &mdash; Frame 07 &middot; X100VI 23mm</small>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
           </td>
         </tr>
       </tbody>
@@ -134,13 +97,12 @@
   <footer class="foot">
     <div class="foot-inner">
       <div class="links">
-        <a href="./">index</a>
-        <a href="projects/">projects</a>
-        <a href="stack/">stack</a>
-        <a href="gear/">gear</a>
-        <a href="photos/">photos</a>
-        <a href="blog/">blog</a>
-        <a href="about/">about</a>
+        <a href="mailto:alexpf.me@gmail.com">email</a>
+        <a href="https://github.com/AlPeFe" rel="me">github</a>
+        <a href="https://huggingface.co/polaper" rel="me">huggingface</a>
+        <a href="https://x.com/alpefe_me" rel="me">x</a>
+        <a href="https://www.instagram.com/alpefe.exe" rel="me">instagram</a>
+        <a href="https://www.linkedin.com/in/alex-p%C3%A9rez-ferreira-a790b0236/" rel="me">linkedin</a>
       </div>
       <span>plain html &middot; no frameworks &middot; alpefe / polaper</span>
     </div>
