@@ -5,96 +5,141 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>about — alpefe</title>
 <meta name="description" content="Who's behind the handle.">
-<meta name="theme-color" content="#fdfdfa">
+<meta name="theme-color" content="#d9dad3">
 <link rel="canonical" href="https://alpefe.me/about/">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="alternate icon" href="../favicon.ico">
-<link rel="stylesheet" href="../assets/site.css?v=39">
-<script src="../assets/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css?v=40">
+<script src="../assets/theme.js?v=2"></script>
 <script src="../assets/nav.js" defer></script>
+<script src="../assets/site.js?v=1" defer></script>
 </head>
 <body>
 
 <div class="wrap">
-  <table class="nav-table" role="presentation">
-    <tbody>
-      <tr>
-        <td class="nav-brand"><a href="../">alpefe.me</a></td>
-        <td class="nav-links">
+  <header class="site-header">
+    <div class="col-narrow header-inner">
+      <a href="../" class="id-lockup" aria-label="alpefe.me home">
+        <span class="glyph-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="26" height="26" fill="none">
+            <rect x="2" y="2" width="24" height="24" rx="5" stroke="currentColor" stroke-width="1.6"/>
+            <circle cx="14" cy="14" r="5" stroke="currentColor" stroke-width="1.6"/>
+            <circle cx="14" cy="14" r="1.8" fill="currentColor"/>
+            <path d="M19 14v3.2a2.5 2.5 0 0 0 4.2 1.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="id-text">
+          <strong>ALPEFE / POLAPER</strong>
+          <span>SOFTWARE &middot; SELF-HOSTED &middot; 42.8&deg;N</span>
+        </span>
+      </a>
+
+      <div class="header-right">
+        <nav class="main-nav" aria-label="Primary">
           <a href="../">index</a>
           <a href="../projects/">projects</a>
           <a href="../stack/">stack</a>
           <a href="../gear/">gear</a>
           <a href="../photos/">photos</a>
           <a href="../blog/">blog</a>
-          <a href="./" class="is-active" aria-current="page">[about]</a>
-        </td>
-        <td class="nav-util">
-          <button class="theme-btn" type="button" aria-label="Toggle color theme" title="Toggle light/dark">light/dark</button>
-        </td>
-      </tr>
-    </tbody>
-  </table>
+          <a href="./" class="is-active" aria-current="page">about</a>
+        </nav>
+        <button class="theme-btn" type="button" aria-label="Toggle color theme" title="Toggle putty/dark">dark</button>
+      </div>
+    </div>
+  </header>
 
   <main>
-    <h1 class="page-h1">about</h1>
-    <p class="page-lead">Who's behind the handle.</p>
+    <section class="sub-hero">
+      <div class="col-narrow">
+        <div class="list-kicker"><span>INPUT_06 // PROFILE</span><span>42.8&deg;N, SPAIN</span></div>
+        <h1 class="sub-h1">About</h1>
+        <p class="hero-intro">
+          Software engineer &mdash; .NET, backend and system architecture, with a growing pull toward AI infrastructure, cybersecurity, Linux and self-hosted tech. I like building practical tools, tinkering with new tech, and exploring where software engineering, automation and AI meet.
+        </p>
+      </div>
+    </section>
 
-    <table class="layout-table">
-      <tbody>
-        <tr>
-          <td class="col-side">
-            <p class="box-title">Profile</p>
-            <p class="side-kv">
-              <b>handle:</b> alpefe / polaper<br>
-              <b>trade:</b> I do computer things<br>
-              <b>location:</b> 42.8&deg;N, Spain<br>
-              <b>terrain:</b> ai &middot; healthtech &middot; data &middot; dev &middot; cybersecurity
-            </p>
-            <p class="box-title">Buttons</p>
-            <div class="buttons-88x31">
-              <img src="../assets/dab_archlinux.gif" alt="Arch Linux" width="88" height="31">
-              <img src="../assets/dab_debian.gif" alt="Debian" width="88" height="31">
-              <img src="../assets/dab_gnulinux.gif" alt="GNU/Linux" width="88" height="31">
-              <img src="../assets/dab_vim.gif" alt="Vim" width="88" height="31">
-              <img src="../assets/dab_emacs.gif" alt="Emacs" width="88" height="31">
-              <img src="../assets/dab_otaku.gif" alt="Otaku" width="88" height="31">
-              <img src="../assets/dab_pikachu.gif" alt="Pikachu" width="88" height="31">
-              <img src="../assets/dab_genokirby.gif" alt="Kirby" width="88" height="31">
+    <section class="lower-section">
+      <div class="col-narrow">
+        <div class="list-group">
+          <div class="list-kicker"><span>PROFILE</span><span>ALPEFE / POLAPER</span></div>
+          <div class="hairline-list">
+            <div class="hl-row">
+              <span class="hl-main">Handle</span>
+              <span class="hl-sub">alpefe / polaper</span>
+              <span class="hl-right">IDENTITY</span>
             </div>
-          </td>
-          <td class="col-main">
-            <p class="box-title">Practice</p>
-            <p class="prose">
-              Software engineer — .NET, backend and system architecture, with a growing pull toward AI infrastructure, cybersecurity, Linux and self-hosted tech. I like building practical tools, tinkering with new tech, and exploring where software engineering, automation and AI meet.
-            </p>
-            <hr>
-            <p class="box-title">Elsewhere</p>
-            <p style="font-family:var(--mono); font-size:13px;">
-              <a href="mailto:alexpf.me@gmail.com">email</a> &middot;
-              <a href="https://github.com/AlPeFe" rel="me">github</a> &middot;
-              <a href="https://huggingface.co/polaper" rel="me">huggingface</a> &middot;
-              <a href="https://x.com/alpefe_me" rel="me">x</a> &middot;
-              <a href="https://www.instagram.com/alpefe.exe" rel="me">instagram</a> &middot;
-              <a href="https://www.linkedin.com/in/alex-p%C3%A9rez-ferreira-a790b0236/" rel="me">linkedin</a>
-            </p>
-          </td>
-        </tr>
-      </tbody>
-    </table>
+            <div class="hl-row">
+              <span class="hl-main">Trade</span>
+              <span class="hl-sub">I do computer things</span>
+              <span class="hl-right">ENGINEER</span>
+            </div>
+            <div class="hl-row">
+              <span class="hl-main">Base</span>
+              <span class="hl-sub">42.8&deg;N, Spain</span>
+              <span class="hl-right">1016 HPA</span>
+            </div>
+            <div class="hl-row">
+              <span class="hl-main">Terrain</span>
+              <span class="hl-pill hl-pill--violet">ai</span>
+              <span class="hl-pill hl-pill--teal">healthtech</span>
+              <span class="hl-pill hl-pill--amber">data</span>
+              <span class="hl-pill hl-pill--coral">dev</span>
+              <span class="hl-pill hl-pill--sky">cybersecurity</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="list-group">
+          <div class="list-kicker"><span>ELSEWHERE</span><span>DIRECT</span></div>
+          <div class="hairline-list">
+            <a class="hl-row" href="mailto:alexpf.me@gmail.com">
+              <span class="hl-main">Email</span>
+              <span class="hl-sub">alexpf.me@gmail.com</span>
+              <span class="hl-right">MAIL &nearr;</span>
+            </a>
+            <a class="hl-row" href="https://github.com/AlPeFe" rel="me noopener" target="_blank">
+              <span class="hl-main">GitHub</span>
+              <span class="hl-sub">@AlPeFe</span>
+              <span class="hl-right">CODE &nearr;</span>
+            </a>
+            <a class="hl-row" href="https://huggingface.co/polaper" rel="me noopener" target="_blank">
+              <span class="hl-main">Hugging Face</span>
+              <span class="hl-sub">@polaper</span>
+              <span class="hl-right">WEIGHTS &nearr;</span>
+            </a>
+            <a class="hl-row" href="https://x.com/alpefe_me" rel="me noopener" target="_blank">
+              <span class="hl-main">X</span>
+              <span class="hl-sub">@alpefe_me</span>
+              <span class="hl-right">POSTS &nearr;</span>
+            </a>
+            <a class="hl-row" href="https://www.instagram.com/alpefe.exe" rel="me noopener" target="_blank">
+              <span class="hl-main">Instagram</span>
+              <span class="hl-sub">@alpefe.exe</span>
+              <span class="hl-right">FRAMES &nearr;</span>
+            </a>
+            <a class="hl-row" href="https://www.linkedin.com/in/alex-p%C3%A9rez-ferreira-a790b0236/" rel="me noopener" target="_blank">
+              <span class="hl-main">LinkedIn</span>
+              <span class="hl-sub">Alex P&eacute;rez Ferreira</span>
+              <span class="hl-right">PROFILE &nearr;</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer class="foot">
-    <div class="foot-inner">
-      <div class="links">
-        <a href="../">index</a>
-        <a href="../projects/">projects</a>
-        <a href="../stack/">stack</a>
-        <a href="../gear/">gear</a>
-        <a href="../photos/">photos</a>
-        <a href="../blog/">blog</a>
+  <footer class="site-footer">
+    <div class="col-narrow footer-inner">
+      <span>plain html &middot; no frameworks &middot; alpefe / polaper</span>
+      <div class="wanderer-meter" title="Scroll progress">
+        <span class="wm-label" id="wmLabel">LVL 01 &middot; WANDERER</span>
+        <span class="wm-track"><span class="wm-fill" id="wmFill"></span></span>
       </div>
-      <span>alpefe / polaper</span>
     </div>
   </footer>
 </div>

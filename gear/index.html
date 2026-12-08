@@ -5,92 +5,108 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>gear — alpefe</title>
 <meta name="description" content="The things I use every day.">
-<meta name="theme-color" content="#fdfdfa">
+<meta name="theme-color" content="#d9dad3">
 <link rel="canonical" href="https://alpefe.me/gear/">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="alternate icon" href="../favicon.ico">
-<link rel="stylesheet" href="../assets/site.css?v=39">
-<script src="../assets/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css?v=40">
+<script src="../assets/theme.js?v=2"></script>
 <script src="../assets/nav.js" defer></script>
+<script src="../assets/site.js?v=1" defer></script>
 </head>
 <body>
 
 <div class="wrap">
-  <table class="nav-table" role="presentation">
-    <tbody>
-      <tr>
-        <td class="nav-brand"><a href="../">alpefe.me</a></td>
-        <td class="nav-links">
+  <header class="site-header">
+    <div class="col-narrow header-inner">
+      <a href="../" class="id-lockup" aria-label="alpefe.me home">
+        <span class="glyph-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="26" height="26" fill="none">
+            <rect x="2" y="2" width="24" height="24" rx="5" stroke="currentColor" stroke-width="1.6"/>
+            <circle cx="14" cy="14" r="5" stroke="currentColor" stroke-width="1.6"/>
+            <circle cx="14" cy="14" r="1.8" fill="currentColor"/>
+            <path d="M19 14v3.2a2.5 2.5 0 0 0 4.2 1.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="id-text">
+          <strong>ALPEFE / POLAPER</strong>
+          <span>SOFTWARE &middot; SELF-HOSTED &middot; 42.8&deg;N</span>
+        </span>
+      </a>
+
+      <div class="header-right">
+        <nav class="main-nav" aria-label="Primary">
           <a href="../">index</a>
           <a href="../projects/">projects</a>
           <a href="../stack/">stack</a>
-          <a href="./" class="is-active" aria-current="page">[gear]</a>
+          <a href="./" class="is-active" aria-current="page">gear</a>
           <a href="../photos/">photos</a>
           <a href="../blog/">blog</a>
           <a href="../about/">about</a>
-        </td>
-        <td class="nav-util">
-          <button class="theme-btn" type="button" aria-label="Toggle color theme" title="Toggle light/dark">light/dark</button>
-        </td>
-      </tr>
-    </tbody>
-  </table>
+        </nav>
+        <button class="theme-btn" type="button" aria-label="Toggle color theme" title="Toggle putty/dark">dark</button>
+      </div>
+    </div>
+  </header>
 
   <main>
-    <h1 class="page-h1">gear</h1>
-    <p class="page-lead">The things I use every day.</p>
+    <section class="sub-hero">
+      <div class="col-narrow">
+        <div class="list-kicker"><span>INPUT_05 // INSTRUMENTS</span><span>DAILY</span></div>
+        <h1 class="sub-h1">Gear</h1>
+        <p class="hero-intro">The physical things I use every day.</p>
+      </div>
+    </section>
 
-    <div class="table-wrap">
-      <table class="data-table">
-        <thead>
-          <tr>
-            <th>Category</th>
-            <th>Hardware</th>
-            <th>Notes</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="cell-name" style="color:var(--accent);">cameras</td>
-            <td><strong>Fujifilm X100VI</strong><br>Sony Cyber-shot T900</td>
-            <td>Everyday carry with custom film recipes over USB PTP (<a href="../photos/">see 162 frames</a>).</td>
-          </tr>
-          <tr>
-            <td class="cell-name">gpu</td>
-            <td><strong>RTX 5070 Ti</strong></td>
-            <td>16 GB VRAM — local diffusion LoRA training &amp; inference.</td>
-          </tr>
-          <tr>
-            <td class="cell-name">monitors</td>
-            <td>Samsung QN90D<br>Gigabyte M28U</td>
-            <td>Dual display setup.</td>
-          </tr>
-          <tr>
-            <td class="cell-name">phone</td>
-            <td>Samsung Galaxy S26 Ultra</td>
-            <td>Also pushes Fujifilm recipes via <a href="../projects/">fuji-ptp-android</a>.</td>
-          </tr>
-          <tr>
-            <td class="cell-name">peripherals</td>
-            <td>Logitech stuff</td>
-            <td>Desk essentials.</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+    <section class="lower-section">
+      <div class="col-narrow">
+        <div class="hairline-list">
+          <a class="hl-row hl-row--tall" href="../photos/">
+            <span class="hl-num">01</span>
+            <span class="hl-stack"><strong>Fujifilm X100VI &middot; Sony Cyber-shot T900</strong><small>Everyday carry with custom film recipes over USB PTP (see gallery &rarr;).</small></span>
+            <span class="hl-pill hl-pill--amber">cameras</span>
+          </a>
+          <div class="hl-row hl-row--tall">
+            <span class="hl-num">02</span>
+            <span class="hl-stack"><strong>RTX 5070 Ti</strong><small>16 GB VRAM &mdash; local diffusion LoRA training &amp; inference.</small></span>
+            <span class="hl-pill hl-pill--violet">gpu</span>
+          </div>
+          <div class="hl-row hl-row--tall">
+            <span class="hl-num">03</span>
+            <span class="hl-stack"><strong>Samsung QN90D &middot; Gigabyte M28U</strong><small>Dual display setup.</small></span>
+            <span class="hl-pill hl-pill--sky">monitors</span>
+          </div>
+          <a class="hl-row hl-row--tall" href="../projects/">
+            <span class="hl-num">04</span>
+            <span class="hl-stack"><strong>Samsung Galaxy S26 Ultra</strong><small>Also pushes Fujifilm recipes via fuji-ptp-android.</small></span>
+            <span class="hl-pill hl-pill--teal">phone</span>
+          </a>
+          <div class="hl-row hl-row--tall">
+            <span class="hl-num">05</span>
+            <span class="hl-stack"><strong>Logitech stuff</strong><small>Desk essentials.</small></span>
+            <span class="hl-pill hl-pill--ink">peripherals</span>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer class="foot">
-    <div class="foot-inner">
-      <div class="links">
+  <footer class="site-footer">
+    <div class="col-narrow footer-inner">
+      <div class="foot-links">
         <a href="mailto:alexpf.me@gmail.com">email</a>
         <a href="https://github.com/AlPeFe" rel="me">github</a>
         <a href="https://huggingface.co/polaper" rel="me">huggingface</a>
         <a href="https://x.com/alpefe_me" rel="me">x</a>
         <a href="https://www.instagram.com/alpefe.exe" rel="me">instagram</a>
-        <a href="https://www.linkedin.com/in/alex-p%C3%A9rez-ferreira-a790b0236/" rel="me">linkedin</a>
       </div>
-      <span>alpefe / polaper</span>
+      <div class="wanderer-meter" title="Scroll progress">
+        <span class="wm-label" id="wmLabel">LVL 01 &middot; WANDERER</span>
+        <span class="wm-track"><span class="wm-fill" id="wmFill"></span></span>
+      </div>
     </div>
   </footer>
 </div>

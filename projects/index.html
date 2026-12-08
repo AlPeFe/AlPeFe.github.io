@@ -5,183 +5,194 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>projects — alpefe</title>
 <meta name="description" content="Selected tools, AI agents, systems and hardware projects.">
-<meta name="theme-color" content="#fdfdfa">
+<meta name="theme-color" content="#d9dad3">
 <link rel="canonical" href="https://alpefe.me/projects/">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="alternate icon" href="../favicon.ico">
-<link rel="stylesheet" href="../assets/site.css?v=39">
-<script src="../assets/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css?v=40">
+<script src="../assets/theme.js?v=2"></script>
 <script src="../assets/nav.js" defer></script>
+<script src="../assets/site.js?v=1" defer></script>
 </head>
 <body>
 
 <div class="wrap">
-  <table class="nav-table" role="presentation">
-    <tbody>
-      <tr>
-        <td class="nav-brand"><a href="../">alpefe.me</a></td>
-        <td class="nav-links">
+  <header class="site-header">
+    <div class="col-narrow header-inner">
+      <a href="../" class="id-lockup" aria-label="alpefe.me home">
+        <span class="glyph-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="26" height="26" fill="none">
+            <rect x="2" y="2" width="24" height="24" rx="5" stroke="currentColor" stroke-width="1.6"/>
+            <circle cx="14" cy="14" r="5" stroke="currentColor" stroke-width="1.6"/>
+            <circle cx="14" cy="14" r="1.8" fill="currentColor"/>
+            <path d="M19 14v3.2a2.5 2.5 0 0 0 4.2 1.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="id-text">
+          <strong>ALPEFE / POLAPER</strong>
+          <span>SOFTWARE &middot; SELF-HOSTED &middot; 42.8&deg;N</span>
+        </span>
+      </a>
+
+      <div class="header-right">
+        <nav class="main-nav" aria-label="Primary">
           <a href="../">index</a>
-          <a href="./" class="is-active" aria-current="page">[projects]</a>
+          <a href="./" class="is-active" aria-current="page">projects</a>
           <a href="../stack/">stack</a>
           <a href="../gear/">gear</a>
           <a href="../photos/">photos</a>
           <a href="../blog/">blog</a>
           <a href="../about/">about</a>
-        </td>
-        <td class="nav-util">
-          <button class="theme-btn" type="button" aria-label="Toggle color theme" title="Toggle light/dark">light/dark</button>
-        </td>
-      </tr>
-    </tbody>
-  </table>
+        </nav>
+        <button class="theme-btn" type="button" aria-label="Toggle color theme" title="Toggle putty/dark">dark</button>
+      </div>
+    </div>
+  </header>
 
   <main>
-    <h1 class="page-h1">projects</h1>
-    <p class="page-lead">A curated selection of tools, AI agents, systems and hardware builds (17 entries).</p>
+    <section class="sub-hero">
+      <div class="col-narrow">
+        <div class="list-kicker"><span>INPUT_02 // PROJECT INDEX</span><span>17 ENTRIES</span></div>
+        <h1 class="sub-h1">Projects</h1>
+        <p class="hero-intro">A curated selection of tools, AI agents, systems and hardware builds &mdash; public and private.</p>
+        <div class="filter-pills" role="group" aria-label="Filter projects">
+          <button type="button" class="fp-btn is-active" data-pf="all">all (17)</button>
+          <button type="button" class="fp-btn" data-pf="ai">ai &amp; agents (6)</button>
+          <button type="button" class="fp-btn" data-pf="systems">systems &amp; hw (7)</button>
+          <button type="button" class="fp-btn" data-pf="private">private (4)</button>
+        </div>
+      </div>
+    </section>
 
-    <h2 class="section-h2">01 // AI &amp; Agents</h2>
-    <div class="table-wrap">
-      <table class="data-table">
-        <thead>
-          <tr>
-            <th>Project</th>
-            <th>Tech</th>
-            <th>Description</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="cell-name"><a href="https://github.com/AlPeFe/sana-style-project" target="_blank" rel="noopener">sana-style-project</a></td>
-            <td class="cell-mono">PyTorch / HF</td>
-            <td>End-to-end LoRA training and weight fusion on SANA-Sprint 0.6B (20-step Teacher &amp; 2&ndash;4 step Sprint) for an always-on maximalist style, with multi-epoch evals, ADRs and Hugging Face weights.</td>
-          </tr>
-          <tr>
-            <td class="cell-name"><a href="https://github.com/AlPeFe/HanniPI" target="_blank" rel="noopener">HanniPI</a></td>
-            <td class="cell-mono">toolkit</td>
-            <td>AI agent toolkit with unified LLM API, agent loop, TUI and coding agent CLI.</td>
-          </tr>
-          <tr>
-            <td class="cell-name"><a href="https://github.com/AlPeFe/HanniGram" target="_blank" rel="noopener">HanniGram</a></td>
-            <td class="cell-mono">C#</td>
-            <td>Persistent project memory for AI coding agents backed by SQLite, FTS5 and an HTTP API.</td>
-          </tr>
-          <tr>
-            <td class="cell-name"><a href="https://github.com/AlPeFe/hermes-asterisk-voip" target="_blank" rel="noopener">hermes-asterisk-voip</a></td>
-            <td class="cell-mono">C#</td>
-            <td>LAN voice pipeline connecting AI agents to Asterisk VoIP and softphones via TTS.</td>
-          </tr>
-          <tr>
-            <td class="cell-name"><a href="https://github.com/AlPeFe/SqlServerMcp" target="_blank" rel="noopener">SqlServerMcp</a></td>
-            <td class="cell-mono">C# / MCP</td>
-            <td>MCP server exposing SQL Server schemas and business rules as contextual resources for LLMs.</td>
-          </tr>
-          <tr>
-            <td class="cell-name">gam-mcp</td>
-            <td class="cell-mono"><span class="badge-priv">private</span></td>
-            <td>Vendor-neutral MCP tooling for medical transport — lets AI agents query live services, scheduled transfers and operational statistics on GAM in natural language.</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+    <section class="grid-band grid-band--compact" aria-label="Quick vertical project index">
+      <div class="col-wide">
+        <div class="adam-spine">
+          <a href="https://github.com/AlPeFe/sana-style-project" target="_blank" rel="noopener">sana-style <span class="hl-pill hl-pill--violet">01 PyTorch</span></a>
+          <a href="https://github.com/AlPeFe/HanniPI" target="_blank" rel="noopener">HanniPI <span class="hl-pill hl-pill--ink">02 Agent</span></a>
+          <a href="https://github.com/AlPeFe/HanniGram" target="_blank" rel="noopener">HanniGram <span class="hl-pill hl-pill--teal">03 SQLite</span></a>
+          <a href="https://github.com/AlPeFe/hermes-asterisk-voip" target="_blank" rel="noopener">hermes-voip <span class="hl-pill hl-pill--teal">04 VoIP</span></a>
+          <a href="https://github.com/AlPeFe/SqlServerMcp" target="_blank" rel="noopener">SqlServerMcp <span class="hl-pill hl-pill--violet">05 MCP</span></a>
+          <a href="https://github.com/AlPeFe/fuji-ptp-android" target="_blank" rel="noopener">fuji-ptp <span class="hl-pill hl-pill--amber">07 Kotlin</span></a>
+          <a href="https://github.com/AlPeFe/ozure" target="_blank" rel="noopener">ozure <span class="hl-pill hl-pill--amber">08 Python</span></a>
+          <a href="https://github.com/AlPeFe/hantho" target="_blank" rel="noopener">hantho <span class="hl-pill hl-pill--coral">09 Rust</span></a>
+          <a href="https://github.com/AlPeFe/kivotos" target="_blank" rel="noopener">kivotos <span class="hl-pill hl-pill--coral">10 Rust</span></a>
+          <a href="https://github.com/AlPeFe/HanniMe" target="_blank" rel="noopener">HanniMe <span class="hl-pill hl-pill--teal">11 .NET</span></a>
+          <a href="https://github.com/AlPeFe/mascota-esp32" target="_blank" rel="noopener">mascota-esp32 <span class="hl-pill hl-pill--lime">12 ESP32</span></a>
+          <a href="#x5h-printer">x5h-printer <span class="hl-pill hl-pill--sky">15 Private</span></a>
+          <a href="#snapart">snapart <span class="hl-pill hl-pill--sky">16 Private</span></a>
+        </div>
+      </div>
+    </section>
 
-    <h2 class="section-h2">02 // Systems, Hardware &amp; Apps</h2>
-    <div class="table-wrap">
-      <table class="data-table">
-        <thead>
-          <tr>
-            <th>Project</th>
-            <th>Tech</th>
-            <th>Description</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="cell-name"><a href="https://github.com/AlPeFe/fuji-ptp-android" target="_blank" rel="noopener">fuji-ptp-android</a></td>
-            <td class="cell-mono">Kotlin</td>
-            <td>Android app to read and write Custom Recipes on the Fujifilm X100VI over USB PTP.</td>
-          </tr>
-          <tr>
-            <td class="cell-name"><a href="https://github.com/AlPeFe/ozure" target="_blank" rel="noopener">ozure</a></td>
-            <td class="cell-mono">Python</td>
-            <td>CLI and agent skill to push Fujifilm film recipes directly to camera C1&ndash;C7 slots over USB.</td>
-          </tr>
-          <tr>
-            <td class="cell-name"><a href="https://github.com/AlPeFe/hantho" target="_blank" rel="noopener">hantho</a></td>
-            <td class="cell-mono">Rust</td>
-            <td>Terminal manga reader with Sixel/Kitty graphics, Mihon extensions and AniList sync.</td>
-          </tr>
-          <tr>
-            <td class="cell-name"><a href="https://github.com/AlPeFe/kivotos" target="_blank" rel="noopener">kivotos</a></td>
-            <td class="cell-mono">Rust</td>
-            <td>Local-first ROM library manager and LAN download server packaged as a single binary.</td>
-          </tr>
-          <tr>
-            <td class="cell-name"><a href="https://github.com/AlPeFe/HanniMe" target="_blank" rel="noopener">HanniMe</a></td>
-            <td class="cell-mono">C# / .NET 10</td>
-            <td>Reusable OpenID Connect and OAuth 2.0 identity server with an admin panel on .NET 10.</td>
-          </tr>
-          <tr>
-            <td class="cell-name"><a href="https://github.com/AlPeFe/mascota-esp32" target="_blank" rel="noopener">mascota-esp32</a></td>
-            <td class="cell-mono">C / ESP32</td>
-            <td>PS1-style low-poly ESP32 desk pet that reacts to live PC resource usage.</td>
-          </tr>
-          <tr>
-            <td class="cell-name"><a href="https://github.com/AlPeFe/xiaomi-tv-debloat" target="_blank" rel="noopener">xiaomi-tv-debloat</a></td>
-            <td class="cell-mono">Shell</td>
-            <td>Reversible ADB debloat script for Xiaomi Mi TV freeing RAM and storage.</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <h2 class="section-h2">03 // Private &amp; Self-Hosted</h2>
-    <div class="table-wrap">
-      <table class="data-table">
-        <thead>
-          <tr>
-            <th>Project</th>
-            <th>Status</th>
-            <th>Description</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="cell-name">tsnu-plataforma</td>
-            <td class="cell-mono"><span class="badge-priv">private</span></td>
-            <td>On-prem fleet, compliance and staff management platform for medical transport.</td>
-          </tr>
-          <tr>
-            <td class="cell-name">x5h-printer</td>
-            <td class="cell-mono"><span class="badge-priv">private</span></td>
-            <td>Rust library and web UI to drive X5h Bluetooth thermal printers without the proprietary app.</td>
-          </tr>
-          <tr>
-            <td class="cell-name">snapart</td>
-            <td class="cell-mono"><span class="badge-priv">private</span></td>
-            <td>Portable web snapshots as content-addressed, atomic ZIP artifacts servable without extraction.</td>
-          </tr>
-          <tr>
-            <td class="cell-name">alpefe-music-stack</td>
-            <td class="cell-mono"><span class="badge-priv">private</span></td>
-            <td>Self-hosted music pipeline with deduplicated downloads, Navidrome, AudioMuse-AI and daily NAS sync.</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+    <section class="lower-section">
+      <div class="col-narrow">
+        <div class="hairline-list" id="projList">
+          <a class="hl-row hl-row--tall" data-cat="ai" href="https://github.com/AlPeFe/sana-style-project" target="_blank" rel="noopener">
+            <span class="hl-num">01</span>
+            <span class="hl-stack"><strong>sana-style-project</strong><small>End-to-end LoRA training and weight fusion on SANA-Sprint 0.6B (20-step Teacher &amp; 2&ndash;4 step Sprint) for an always-on maximalist style, with multi-epoch evals, ADRs and Hugging Face weights.</small></span>
+            <span class="hl-pill hl-pill--violet">PyTorch / HF</span>
+          </a>
+          <a class="hl-row hl-row--tall" data-cat="ai" href="https://github.com/AlPeFe/HanniPI" target="_blank" rel="noopener">
+            <span class="hl-num">02</span>
+            <span class="hl-stack"><strong>HanniPI</strong><small>AI agent toolkit with unified LLM API, agent loop, TUI and coding agent CLI.</small></span>
+            <span class="hl-pill hl-pill--ink">toolkit</span>
+          </a>
+          <a class="hl-row hl-row--tall" data-cat="ai" href="https://github.com/AlPeFe/HanniGram" target="_blank" rel="noopener">
+            <span class="hl-num">03</span>
+            <span class="hl-stack"><strong>HanniGram</strong><small>Persistent project memory for AI coding agents backed by SQLite, FTS5 and an HTTP API.</small></span>
+            <span class="hl-pill hl-pill--teal">C#</span>
+          </a>
+          <a class="hl-row hl-row--tall" data-cat="ai" href="https://github.com/AlPeFe/hermes-asterisk-voip" target="_blank" rel="noopener">
+            <span class="hl-num">04</span>
+            <span class="hl-stack"><strong>hermes-asterisk-voip</strong><small>LAN voice pipeline connecting AI agents to Asterisk VoIP and softphones via TTS.</small></span>
+            <span class="hl-pill hl-pill--teal">C#</span>
+          </a>
+          <a class="hl-row hl-row--tall" data-cat="ai" href="https://github.com/AlPeFe/SqlServerMcp" target="_blank" rel="noopener">
+            <span class="hl-num">05</span>
+            <span class="hl-stack"><strong>SqlServerMcp</strong><small>MCP server exposing SQL Server schemas and business rules as contextual resources for LLMs.</small></span>
+            <span class="hl-pill hl-pill--violet">C# / MCP</span>
+          </a>
+          <div class="hl-row hl-row--tall" data-cat="ai">
+            <span class="hl-num">06</span>
+            <span class="hl-stack"><strong>gam-mcp</strong><small>Vendor-neutral MCP tooling for medical transport &mdash; lets AI agents query live services, scheduled transfers and operational statistics on GAM in natural language.</small></span>
+            <span class="hl-pill hl-pill--sky">private</span>
+          </div>
+          <a class="hl-row hl-row--tall" data-cat="systems" href="https://github.com/AlPeFe/fuji-ptp-android" target="_blank" rel="noopener">
+            <span class="hl-num">07</span>
+            <span class="hl-stack"><strong>fuji-ptp-android</strong><small>Android app to read and write Custom Recipes on the Fujifilm X100VI over USB PTP.</small></span>
+            <span class="hl-pill hl-pill--amber">Kotlin</span>
+          </a>
+          <a class="hl-row hl-row--tall" data-cat="systems" href="https://github.com/AlPeFe/ozure" target="_blank" rel="noopener">
+            <span class="hl-num">08</span>
+            <span class="hl-stack"><strong>ozure</strong><small>CLI and agent skill to push Fujifilm film recipes directly to camera C1&ndash;C7 slots over USB.</small></span>
+            <span class="hl-pill hl-pill--amber">Python</span>
+          </a>
+          <a class="hl-row hl-row--tall" data-cat="systems" href="https://github.com/AlPeFe/hantho" target="_blank" rel="noopener">
+            <span class="hl-num">09</span>
+            <span class="hl-stack"><strong>hantho</strong><small>Terminal manga reader with Sixel/Kitty graphics, Mihon extensions and AniList sync.</small></span>
+            <span class="hl-pill hl-pill--coral">Rust</span>
+          </a>
+          <a class="hl-row hl-row--tall" data-cat="systems" href="https://github.com/AlPeFe/kivotos" target="_blank" rel="noopener">
+            <span class="hl-num">10</span>
+            <span class="hl-stack"><strong>kivotos</strong><small>Local-first ROM library manager and LAN download server packaged as a single binary.</small></span>
+            <span class="hl-pill hl-pill--coral">Rust</span>
+          </a>
+          <a class="hl-row hl-row--tall" data-cat="systems" href="https://github.com/AlPeFe/HanniMe" target="_blank" rel="noopener">
+            <span class="hl-num">11</span>
+            <span class="hl-stack"><strong>HanniMe</strong><small>Reusable OpenID Connect and OAuth 2.0 identity server with an admin panel on .NET 10.</small></span>
+            <span class="hl-pill hl-pill--teal">C# / .NET 10</span>
+          </a>
+          <a class="hl-row hl-row--tall" data-cat="systems" href="https://github.com/AlPeFe/mascota-esp32" target="_blank" rel="noopener">
+            <span class="hl-num">12</span>
+            <span class="hl-stack"><strong>mascota-esp32</strong><small>PS1-style low-poly ESP32 desk pet that reacts to live PC resource usage.</small></span>
+            <span class="hl-pill hl-pill--lime">C / ESP32</span>
+          </a>
+          <a class="hl-row hl-row--tall" data-cat="systems" href="https://github.com/AlPeFe/xiaomi-tv-debloat" target="_blank" rel="noopener">
+            <span class="hl-num">13</span>
+            <span class="hl-stack"><strong>xiaomi-tv-debloat</strong><small>Reversible ADB debloat script for Xiaomi Mi TV freeing RAM and storage.</small></span>
+            <span class="hl-pill hl-pill--ink">Shell</span>
+          </a>
+          <div class="hl-row hl-row--tall" data-cat="private">
+            <span class="hl-num">14</span>
+            <span class="hl-stack"><strong>tsnu-plataforma</strong><small>On-prem fleet, compliance and staff management platform for medical transport.</small></span>
+            <span class="hl-pill hl-pill--sky">private</span>
+          </div>
+          <div class="hl-row hl-row--tall" data-cat="private" id="x5h-printer">
+            <span class="hl-num">15</span>
+            <span class="hl-stack"><strong>x5h-printer</strong><small>Rust library and web UI to drive X5h Bluetooth thermal printers without the proprietary app.</small></span>
+            <span class="hl-pill hl-pill--sky">private</span>
+          </div>
+          <div class="hl-row hl-row--tall" data-cat="private" id="snapart">
+            <span class="hl-num">16</span>
+            <span class="hl-stack"><strong>snapart</strong><small>Portable web snapshots as content-addressed, atomic ZIP artifacts servable without extraction.</small></span>
+            <span class="hl-pill hl-pill--sky">private</span>
+          </div>
+          <div class="hl-row hl-row--tall" data-cat="private">
+            <span class="hl-num">17</span>
+            <span class="hl-stack"><strong>alpefe-music-stack</strong><small>Self-hosted music pipeline with deduplicated downloads, Navidrome, AudioMuse-AI and daily NAS sync.</small></span>
+            <span class="hl-pill hl-pill--sky">private</span>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer class="foot">
-    <div class="foot-inner">
-      <div class="links">
+  <footer class="site-footer">
+    <div class="col-narrow footer-inner">
+      <div class="foot-links">
         <a href="mailto:alexpf.me@gmail.com">email</a>
         <a href="https://github.com/AlPeFe" rel="me">github</a>
         <a href="https://huggingface.co/polaper" rel="me">huggingface</a>
         <a href="https://x.com/alpefe_me" rel="me">x</a>
         <a href="https://www.instagram.com/alpefe.exe" rel="me">instagram</a>
-        <a href="https://www.linkedin.com/in/alex-p%C3%A9rez-ferreira-a790b0236/" rel="me">linkedin</a>
       </div>
-      <span>alpefe / polaper</span>
+      <div class="wanderer-meter" title="Scroll progress">
+        <span class="wm-label" id="wmLabel">LVL 01 &middot; WANDERER</span>
+        <span class="wm-track"><span class="wm-fill" id="wmFill"></span></span>
+      </div>
     </div>
   </footer>
 </div>

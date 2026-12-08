@@ -5,48 +5,62 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TITLE — alpefe</title>
 <meta name="description" content="DESCRIPTION">
-<meta name="theme-color" content="#fdfdfa">
+<meta name="theme-color" content="#d9dad3">
 <link rel="canonical" href="https://alpefe.me/blog/YYYY-MM-DD-title.html">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="alternate icon" href="../favicon.ico">
-<link rel="stylesheet" href="../assets/site.css?v=39">
-<script src="../assets/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css?v=40">
+<script src="../assets/theme.js?v=2"></script>
 <script src="../assets/nav.js" defer></script>
+<script src="../assets/site.js?v=1" defer></script>
 </head>
 <body>
 
 <div class="wrap">
-  <table class="nav-table" role="presentation">
-    <tbody>
-      <tr>
-        <td class="nav-brand"><a href="../">alpefe.me</a></td>
-        <td class="nav-links">
+  <header class="site-header">
+    <div class="col-narrow header-inner">
+      <a href="../" class="id-lockup" aria-label="alpefe.me home">
+        <span class="glyph-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="26" height="26" fill="none">
+            <rect x="2" y="2" width="24" height="24" rx="5" stroke="currentColor" stroke-width="1.6"/>
+            <circle cx="14" cy="14" r="5" stroke="currentColor" stroke-width="1.6"/>
+            <circle cx="14" cy="14" r="1.8" fill="currentColor"/>
+            <path d="M19 14v3.2a2.5 2.5 0 0 0 4.2 1.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="id-text">
+          <strong>ALPEFE / POLAPER</strong>
+          <span>SOFTWARE &middot; SELF-HOSTED &middot; 42.8&deg;N</span>
+        </span>
+      </a>
+
+      <div class="header-right">
+        <nav class="main-nav" aria-label="Primary">
           <a href="../">index</a>
           <a href="../projects/">projects</a>
           <a href="../stack/">stack</a>
           <a href="../gear/">gear</a>
           <a href="../photos/">photos</a>
-          <a href="./" class="is-active" aria-current="page">[blog]</a>
+          <a href="./" class="is-active" aria-current="page">blog</a>
           <a href="../about/">about</a>
-        </td>
-        <td class="nav-util">
-          <button class="theme-btn" type="button" aria-label="Toggle color theme" title="Toggle light/dark">light/dark</button>
-        </td>
-      </tr>
-    </tbody>
-  </table>
+        </nav>
+        <button class="theme-btn" type="button" aria-label="Toggle color theme" title="Toggle putty/dark">dark</button>
+      </div>
+    </div>
+  </header>
 
   <main>
-    <article>
-      <header class="article-hero">
-        <h1 class="page-title"><em>TITLE</em><span class="period">.</span></h1>
-        <p class="post-meta"><time datetime="YYYY-MM-DD">YYYY-MM-DD</time></p>
-      </header>
+    <article class="article-wrap">
+      <div class="col-narrow">
+        <header class="article-hero">
+          <a class="back-link" href="./">&larr; back to blog</a>
+          <h1 class="page-title"><em>TITLE</em>.</h1>
+          <p class="post-meta"><time datetime="YYYY-MM-DD">YYYY-MM-DD</time></p>
+        </header>
 
-      <div class="article-body">
-        <aside class="article-rail">
-          <a class="back-home" href="../">alpefe</a>
-        </aside>
         <div class="article-content">
           <section>
             <p class="prose">First paragraph.</p>
@@ -56,12 +70,16 @@
     </article>
   </main>
 
-  <footer class="foot">
-    <div class="foot-inner">
-      <div class="links">
+  <footer class="site-footer">
+    <div class="col-narrow footer-inner">
+      <div class="foot-links">
         <a href="./">&larr; back to blog</a>
+        <a href="../">index</a>
       </div>
-      <span class="sig">alpefe · polaper</span>
+      <div class="wanderer-meter" title="Scroll progress">
+        <span class="wm-label" id="wmLabel">LVL 01 &middot; WANDERER</span>
+        <span class="wm-track"><span class="wm-fill" id="wmFill"></span></span>
+      </div>
     </div>
   </footer>
 </div>

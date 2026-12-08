@@ -11,18 +11,24 @@
     root.dataset.theme === 'dark' ||
     (!root.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches);
 
-  const syncMeta = () => {
+  const syncUi = () => {
+    const dark = isDark();
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = isDark() ? '#0f0f0f' : '#fdfdfa';
+    if (meta) meta.content = dark ? '#141513' : '#d9dad3';
+    document.querySelectorAll('.theme-btn').forEach((btn) => {
+      btn.textContent = dark ? 'putty' : 'dark';
+    });
   };
 
-  syncMeta();
+  syncUi();
+  document.addEventListener('DOMContentLoaded', syncUi, { once: true });
+  window.addEventListener('pjax:swap', syncUi);
 
   document.addEventListener('click', (e) => {
     if (!e.target || !e.target.closest || !e.target.closest('.theme-btn')) return;
     const next = isDark() ? 'light' : 'dark';
     root.dataset.theme = next;
     localStorage.setItem('theme', next);
-    syncMeta();
+    syncUi();
   });
 })();

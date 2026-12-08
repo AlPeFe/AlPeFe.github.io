@@ -1,10 +1,8 @@
 # Design — alpefe.me
 
-Plain HTML 2010 / low-resource net.art static site — **zero frameworks, zero external web fonts, zero rounded-card polish**. Native system serif (`Georgia` / `Times New Roman`) and monospace (`Courier New`), real HTML `<table>` layouts, `<fieldset><legend>`, underlined links, large artistic photography frontispieces, and classic 88×31 pixel buttons — lightly modernized only so tables and images stack cleanly on mobile.
+Static HTML/CSS/JS personal site (zero frameworks, zero build step, PJAX navigation with View Transitions) pairing a calm **matte stone-putty** surface (`#d9dad3`, plus Charcoal Dark `#141513`) with tactile micro-details:
 
-## Structure
-- **Navigation table (`.nav-table`)**: shared 1px bordered HTML table across all pages with `[active]` bracketed markers and a plain `light/dark` button.
-- `/` landing: large framed artistic photograph frontispiece (`Fig. 01`), followed by a classic 2-column HTML `<table>` (left: status, square-bullet links & 88×31 `.gif` buttons; right: plain welcome copy, `<fieldset>` latest note box, and a 2-cell selected plates pair).
-- `/projects/`, `/gear/`, `/blog/`: plain HTML `<table>` data tables (`border: 1px solid`) with alternating row tint and mobile overflow handling.
-- `/stack/`, `/about/`: 2-column HTML table layouts + `<fieldset>` boxes and 88×31 buttons.
-- `/photos/`: raw framed exhibition wall (`editorial` / `contact`) + progressive lightbox (`assets/photos.js`).
+- **Typography**: `Newsreader` display serif with a subtle blinking terminal block cursor, `Inter` body sans, `IBM Plex Mono` metadata/UI, and local `Doto` dot-matrix micro accents (`assets/fonts/doto-latin.woff2`).
+- **Architectural grid band**: Full-bleed faint square-grid band separating the hero from lower hairline lists — housing translucent tactile artifact folder trays (with live hover inspection) and a 5-frame Fujifilm X100VI quick photo reel on `/`, a rotated vertical project index spine on `/projects/`, and the exhibition wall / darkroom contact sheet on `/photos/`.
+- **Micro-system**: Restrained color-coded highlighter pills (`Rust`, `Kotlin`, `C#`, `ESP32`, `PyTorch`, `private`) over monochrome hairline rows, and a scroll-reactive `LVL 01 · WANDERER` meter in the footer.
+- **No 88×31 clutter**: Retired from `index` and `about` to keep the visual language focused and timeless.

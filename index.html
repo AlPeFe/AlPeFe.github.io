@@ -5,91 +5,315 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>alpefe</title>
 <meta name="description" content="I like computers.">
-<meta name="theme-color" content="#fdfdfa">
+<meta name="theme-color" content="#d9dad3">
 <meta property="og:title" content="alpefe">
 <meta property="og:description" content="I like computers.">
 <meta property="og:url" content="https://alpefe.me/">
 <link rel="canonical" href="https://alpefe.me/">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="alternate icon" href="favicon.ico">
-<link rel="stylesheet" href="assets/site.css?v=39">
-<script src="assets/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=40">
+<script src="assets/theme.js?v=2"></script>
 <script src="assets/nav.js" defer></script>
+<script src="assets/site.js?v=1" defer></script>
 </head>
 <body>
 
 <div class="wrap">
-  <table class="nav-table" role="presentation">
-    <tbody>
-      <tr>
-        <td class="nav-brand"><a href="./">alpefe.me</a></td>
-        <td class="nav-links">
-          <a href="./" class="is-active" aria-current="page">[index]</a>
+  <header class="site-header">
+    <div class="col-narrow header-inner">
+      <a href="./" class="id-lockup" aria-label="alpefe.me home">
+        <span class="glyph-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="26" height="26" fill="none">
+            <rect x="2" y="2" width="24" height="24" rx="5" stroke="currentColor" stroke-width="1.6"/>
+            <circle cx="14" cy="14" r="5" stroke="currentColor" stroke-width="1.6"/>
+            <circle cx="14" cy="14" r="1.8" fill="currentColor"/>
+            <path d="M19 14v3.2a2.5 2.5 0 0 0 4.2 1.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="id-text">
+          <strong>ALPEFE / POLAPER</strong>
+          <span>SOFTWARE &middot; SELF-HOSTED &middot; 42.8&deg;N</span>
+        </span>
+      </a>
+
+      <div class="header-right">
+        <nav class="main-nav" aria-label="Primary">
+          <a href="./" class="is-active" aria-current="page">index</a>
           <a href="projects/">projects</a>
           <a href="stack/">stack</a>
           <a href="gear/">gear</a>
           <a href="photos/">photos</a>
           <a href="blog/">blog</a>
           <a href="about/">about</a>
-        </td>
-        <td class="nav-util">
-          <button class="theme-btn" type="button" aria-label="Toggle color theme" title="Toggle light/dark">light/dark</button>
-        </td>
-      </tr>
-    </tbody>
-  </table>
+        </nav>
+        <button class="theme-btn" type="button" aria-label="Toggle color theme" title="Toggle putty/dark">dark</button>
+      </div>
+    </div>
+  </header>
 
   <main>
-    <div class="site-head">
-      <h1 class="site-title">alpefe<span class="dot">.</span></h1>
-      <p class="site-sub">I like computers. // 42.8&deg;N &middot; ES &middot; 1016 hPa</p>
-    </div>
+    <section class="hero-block">
+      <div class="col-narrow">
+        <div class="hero-leader" aria-hidden="true">
+          <span class="hl-word">alpefe</span>
+          <span class="hl-line"></span>
+          <span class="hl-pixel" id="pixelTicker">COMPUTERS</span>
+        </div>
 
-    <figure class="art-hero">
-      <a class="art-hero-link" href="photos/" aria-label="Open photography gallery">
-        <img src="https://photos.alpefe.me/media/8f6190ca89af_grid.webp" alt="Green train window film photograph" loading="eager" decoding="async" onerror="this.onerror=null;this.src='assets/photo-placeholder.svg'">
-      </a>
-      <figcaption class="art-caption">
-        <span>Fig. 01 &mdash; F1000002 (Fuji Photo Film Co., Ltd. SP-3000)</span>
-        <a href="photos/">open gallery (162 frames) &rarr;</a>
-      </figcaption>
-    </figure>
+        <h1 class="hero-h1">
+          I like computers.<span class="cursor-blink" aria-hidden="true"></span>
+        </h1>
 
-    <table class="layout-table">
-      <tbody>
-        <tr>
-          <td class="col-main">
-            <p class="box-title">Latest Note &middot; 2026-12-02</p>
-            <p style="margin:0;">
-              <a href="blog/2026-12-02-sana-06b-maximalist-style.html">Teaching a 0.6B diffusion model one loud style &rarr;</a>
-            </p>
-          </td>
-          <td class="col-side" style="width:320px;">
-            <div class="buttons-88x31" style="margin-top:0;">
-              <img src="assets/dab_archlinux.gif" alt="Arch Linux" width="88" height="31">
-              <img src="assets/dab_vim.gif" alt="Vim" width="88" height="31">
-              <img src="assets/dab_evangelion.gif" alt="Evangelion" width="88" height="31">
-              <img src="assets/dab_konata.gif" alt="Konata" width="88" height="31">
-              <img src="assets/dab_mikumiku.gif" alt="Miku" width="88" height="31">
-              <img src="assets/dab_neko.gif" alt="Neko" width="88" height="31">
+        <p class="hero-intro">
+          Software engineer working across .NET, Rust, Linux and local AI loops &mdash; on the side I build odd hardware, push custom recipes to a Fujifilm X100VI, and run everything on my own box.
+        </p>
+      </div>
+    </section>
+
+    <section class="grid-band" aria-label="Featured showcase">
+      <div class="col-wide">
+        <div class="band-meta">
+          <span>INPUT_01 // ARTIFACTS &amp; OPTICS</span>
+          <span id="bandReadout">hover a tile or pick a frame</span>
+        </div>
+
+        <div class="showcase-split">
+          <div class="tray-column">
+            <div class="tray-pair">
+              <div class="folder-unit">
+                <div class="folder-well">
+                  <a class="app-tile" href="https://github.com/AlPeFe/fuji-ptp-android" target="_blank" rel="noopener"
+                     data-tile-title="fuji-ptp-android" data-tile-tag="Kotlin" data-tile-color="amber"
+                     data-tile-desc="Read & write Fujifilm X100VI Custom Recipes over USB PTP.">
+                    <span class="tile-icon tile-icon--fuji">
+                      <svg viewBox="0 0 32 32" width="24" height="24" fill="none"><rect x="4" y="8" width="24" height="17" rx="3" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="16.5" r="5" stroke="currentColor" stroke-width="1.8"/><circle cx="10" cy="12" r="1.2" fill="currentColor"/><path d="M9 8V6h4v2" stroke="currentColor" stroke-width="1.6"/></svg>
+                    </span>
+                    <span class="tile-cap">fuji-ptp</span>
+                  </a>
+
+                  <a class="app-tile" href="https://github.com/AlPeFe/hantho" target="_blank" rel="noopener"
+                     data-tile-title="hantho" data-tile-tag="Rust" data-tile-color="coral"
+                     data-tile-desc="Terminal manga reader with Sixel/Kitty graphics & AniList sync.">
+                    <span class="tile-icon tile-icon--hantho">
+                      <svg viewBox="0 0 32 32" width="24" height="24" fill="none"><rect x="5" y="5" width="22" height="22" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M16 5v22M5 16h11M16 12h11" stroke="currentColor" stroke-width="1.6"/></svg>
+                    </span>
+                    <span class="tile-cap">hantho</span>
+                  </a>
+
+                  <a class="app-tile" href="https://github.com/AlPeFe/mascota-esp32" target="_blank" rel="noopener"
+                     data-tile-title="mascota-esp32" data-tile-tag="C / ESP32" data-tile-color="lime"
+                     data-tile-desc="PS1-style low-poly ESP32 desk pet reacting to live PC load.">
+                    <span class="tile-icon tile-icon--pet">
+                      <svg viewBox="0 0 32 32" width="24" height="24" fill="none"><path d="M8 12l3-5 3 4h4l3-4 3 5v9l-4 4h-8l-4-4v-9z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><rect x="11.5" y="15" width="2.2" height="2.2" fill="currentColor"/><rect x="18.3" y="15" width="2.2" height="2.2" fill="currentColor"/></svg>
+                    </span>
+                    <span class="tile-cap">esp32</span>
+                  </a>
+
+                  <a class="app-tile" href="projects/"
+                     data-tile-title="x5h-printer" data-tile-tag="Rust · private" data-tile-color="sky"
+                     data-tile-desc="Rust library & web UI driving X5h Bluetooth thermal receipt printers.">
+                    <span class="tile-icon tile-icon--print">
+                      <svg viewBox="0 0 32 32" width="24" height="24" fill="none"><rect x="6" y="11" width="20" height="10" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M10 11V6h12v5M10 18h12v8l-2-1.5L18 26l-2-1.5L14 26l-2-1.5L10 26v-8z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+                    </span>
+                    <span class="tile-cap">x5h-prt</span>
+                  </a>
+                </div>
+                <div class="folder-label">Tools &amp; Hardware <span>7</span></div>
+              </div>
+
+              <div class="folder-unit">
+                <div class="folder-well">
+                  <a class="app-tile" href="https://github.com/AlPeFe/sana-style-project" target="_blank" rel="noopener"
+                     data-tile-title="sana-style-project" data-tile-tag="PyTorch / HF" data-tile-color="violet"
+                     data-tile-desc="LoRA training & weight fusion on SANA-Sprint 0.6B (0.35s local generator).">
+                    <span class="tile-icon tile-icon--sana">
+                      <svg viewBox="0 0 32 32" width="24" height="24" fill="none"><circle cx="16" cy="16" r="9" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 2"/><circle cx="16" cy="16" r="4" fill="currentColor"/></svg>
+                    </span>
+                    <span class="tile-cap">sana-0.6b</span>
+                  </a>
+
+                  <a class="app-tile" href="https://github.com/AlPeFe/HanniPI" target="_blank" rel="noopener"
+                     data-tile-title="HanniPI" data-tile-tag="AI Toolkit" data-tile-color="ink"
+                     data-tile-desc="AI agent toolkit with unified LLM API, loop, TUI and coding CLI.">
+                    <span class="tile-icon tile-icon--pi">
+                      <svg viewBox="0 0 32 32" width="24" height="24" fill="none"><rect x="5" y="7" width="22" height="18" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M10 13l4 3-4 3M16 19h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </span>
+                    <span class="tile-cap">hannipi</span>
+                  </a>
+
+                  <a class="app-tile" href="https://github.com/AlPeFe/HanniGram" target="_blank" rel="noopener"
+                     data-tile-title="HanniGram" data-tile-tag="C# / SQLite" data-tile-color="teal"
+                     data-tile-desc="Persistent project memory for AI coding agents via SQLite & FTS5.">
+                    <span class="tile-icon tile-icon--gram">
+                      <svg viewBox="0 0 32 32" width="24" height="24" fill="none"><ellipse cx="16" cy="10" rx="9" ry="3.5" stroke="currentColor" stroke-width="1.7"/><path d="M7 10v12c0 1.9 4 3.5 9 3.5s9-1.6 9-3.5V10M7 16c0 1.9 4 3.5 9 3.5s9-1.6 9-3.5" stroke="currentColor" stroke-width="1.7"/></svg>
+                    </span>
+                    <span class="tile-cap">hannigram</span>
+                  </a>
+
+                  <a class="app-tile" href="https://github.com/AlPeFe/kivotos" target="_blank" rel="noopener"
+                     data-tile-title="kivotos" data-tile-tag="Rust" data-tile-color="coral"
+                     data-tile-desc="Local-first ROM library manager & LAN server in a single binary.">
+                    <span class="tile-icon tile-icon--rom">
+                      <svg viewBox="0 0 32 32" width="24" height="24" fill="none"><path d="M7 7h14l4 4v14H7V7z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><rect x="11" y="7" width="8" height="6" stroke="currentColor" stroke-width="1.5"/><rect x="10" y="17" width="12" height="8" stroke="currentColor" stroke-width="1.5"/></svg>
+                    </span>
+                    <span class="tile-cap">kivotos</span>
+                  </a>
+                </div>
+                <div class="folder-label">AI &amp; Systems <span>10</span></div>
+              </div>
             </div>
-          </td>
-        </tr>
-      </tbody>
-    </table>
+
+            <div class="tile-inspector" id="tileInspector">
+              <span class="ti-name" id="tiName">fuji-ptp-android</span>
+              <span class="hl-pill hl-pill--amber" id="tiTag">Kotlin</span>
+              <span class="ti-desc" id="tiDesc">Read &amp; write Fujifilm X100VI Custom Recipes over USB PTP.</span>
+            </div>
+          </div>
+
+          <div class="photo-unit">
+            <div class="photo-well">
+              <a href="photos/" class="photo-stage-link" aria-label="Open photography gallery">
+                <img
+                  id="heroPhoto"
+                  src="https://photos.alpefe.me/media/8f6190ca89af_grid.webp"
+                  alt="Green train window film photograph"
+                  loading="eager"
+                  decoding="async"
+                  onerror="this.onerror=null;this.src='assets/photo-placeholder.svg'"
+                >
+              </a>
+              <div class="photo-strip">
+                <button type="button" class="strip-dot is-active" data-frame="0">01</button>
+                <button type="button" class="strip-dot" data-frame="1">02</button>
+                <button type="button" class="strip-dot" data-frame="2">03</button>
+                <button type="button" class="strip-dot" data-frame="3">04</button>
+                <button type="button" class="strip-dot" data-frame="4">05</button>
+                <a href="photos/" class="strip-all">gallery (<span id="frameCount">162</span>) &nearr;</a>
+              </div>
+            </div>
+            <div class="folder-label">
+              <span id="photoCaption">Fig. 01 &mdash; F1000002 (Fuji Photo Film Co., Ltd. SP-3000)</span>
+              <span>X100VI</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lower-section">
+      <div class="col-narrow">
+        <div class="list-group">
+          <div class="list-kicker">
+            <span>WRITING</span>
+            <a href="blog/">BLOG &nearr;</a>
+          </div>
+          <div class="hairline-list">
+            <a class="hl-row" href="blog/2026-12-02-sana-06b-maximalist-style.html">
+              <span class="hl-main">Teaching a 0.6B diffusion model one loud style</span>
+              <span class="hl-pill hl-pill--violet">LoRA &middot; 0.35s</span>
+              <span class="hl-right">2026-12-02 &nearr;</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="list-group">
+          <div class="list-kicker">
+            <span>SELECTED INDEX</span>
+            <a href="projects/">ALL 17 &nearr;</a>
+          </div>
+          <div class="hairline-list">
+            <a class="hl-row" href="https://github.com/AlPeFe/fuji-ptp-android" target="_blank" rel="noopener">
+              <span class="hl-num">01</span>
+              <span class="hl-main">fuji-ptp-android</span>
+              <span class="hl-pill hl-pill--amber">Kotlin &middot; USB PTP</span>
+              <span class="hl-right">GITHUB &nearr;</span>
+            </a>
+            <a class="hl-row" href="https://github.com/AlPeFe/hantho" target="_blank" rel="noopener">
+              <span class="hl-num">02</span>
+              <span class="hl-main">hantho</span>
+              <span class="hl-pill hl-pill--coral">Rust &middot; Sixel/Kitty</span>
+              <span class="hl-right">GITHUB &nearr;</span>
+            </a>
+            <a class="hl-row" href="https://github.com/AlPeFe/mascota-esp32" target="_blank" rel="noopener">
+              <span class="hl-num">03</span>
+              <span class="hl-main">mascota-esp32</span>
+              <span class="hl-pill hl-pill--lime">C &middot; ESP32 &middot; PS1</span>
+              <span class="hl-right">GITHUB &nearr;</span>
+            </a>
+            <a class="hl-row" href="projects/">
+              <span class="hl-num">04</span>
+              <span class="hl-main">x5h-printer</span>
+              <span class="hl-pill hl-pill--sky">Rust &middot; Thermal &middot; Private</span>
+              <span class="hl-right">SPEC &rarr;</span>
+            </a>
+            <a class="hl-row" href="https://github.com/AlPeFe/HanniGram" target="_blank" rel="noopener">
+              <span class="hl-num">05</span>
+              <span class="hl-main">HanniGram</span>
+              <span class="hl-pill hl-pill--teal">C# &middot; SQLite FTS5</span>
+              <span class="hl-right">GITHUB &nearr;</span>
+            </a>
+            <a class="hl-row" href="https://github.com/AlPeFe/SqlServerMcp" target="_blank" rel="noopener">
+              <span class="hl-num">06</span>
+              <span class="hl-main">SqlServerMcp</span>
+              <span class="hl-pill hl-pill--violet">C# &middot; MCP</span>
+              <span class="hl-right">GITHUB &nearr;</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="list-group">
+          <div class="list-kicker">
+            <span>ELSEWHERE</span>
+            <span>PROXMOX &middot; DOCKER &middot; LINUX</span>
+          </div>
+          <div class="hairline-list">
+            <a class="hl-row" href="https://github.com/AlPeFe" rel="me noopener" target="_blank">
+              <span class="hl-main">GitHub</span>
+              <span class="hl-sub">@AlPeFe</span>
+              <span class="hl-right">CODE &nearr;</span>
+            </a>
+            <a class="hl-row" href="https://huggingface.co/polaper" rel="me noopener" target="_blank">
+              <span class="hl-main">Hugging Face</span>
+              <span class="hl-sub">@polaper</span>
+              <span class="hl-right">WEIGHTS &nearr;</span>
+            </a>
+            <a class="hl-row" href="https://www.instagram.com/alpefe.exe" rel="me noopener" target="_blank">
+              <span class="hl-main">Instagram</span>
+              <span class="hl-sub">@alpefe.exe</span>
+              <span class="hl-right">FRAMES &nearr;</span>
+            </a>
+            <a class="hl-row" href="https://x.com/alpefe_me" rel="me noopener" target="_blank">
+              <span class="hl-main">X</span>
+              <span class="hl-sub">@alpefe_me</span>
+              <span class="hl-right">POSTS &nearr;</span>
+            </a>
+            <a class="hl-row" href="https://www.linkedin.com/in/alex-p%C3%A9rez-ferreira-a790b0236/" rel="me noopener" target="_blank">
+              <span class="hl-main">LinkedIn</span>
+              <span class="hl-sub">Alex P&eacute;rez Ferreira</span>
+              <span class="hl-right">PROFILE &nearr;</span>
+            </a>
+            <a class="hl-row" href="mailto:alexpf.me@gmail.com">
+              <span class="hl-main">Email</span>
+              <span class="hl-sub">alexpf.me@gmail.com</span>
+              <span class="hl-right">MAIL &nearr;</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer class="foot">
-    <div class="foot-inner">
-      <div class="links">
-        <a href="mailto:alexpf.me@gmail.com">email</a>
-        <a href="https://github.com/AlPeFe" rel="me">github</a>
-        <a href="https://huggingface.co/polaper" rel="me">huggingface</a>
-        <a href="https://x.com/alpefe_me" rel="me">x</a>
-        <a href="https://www.instagram.com/alpefe.exe" rel="me">instagram</a>
-        <a href="https://www.linkedin.com/in/alex-p%C3%A9rez-ferreira-a790b0236/" rel="me">linkedin</a>
-      </div>
+  <footer class="site-footer">
+    <div class="col-narrow footer-inner">
       <span>plain html &middot; no frameworks &middot; alpefe / polaper</span>
+      <div class="wanderer-meter" title="Scroll progress">
+        <span class="wm-label" id="wmLabel">LVL 01 &middot; WANDERER</span>
+        <span class="wm-track"><span class="wm-fill" id="wmFill"></span></span>
+      </div>
     </div>
   </footer>
 </div>
