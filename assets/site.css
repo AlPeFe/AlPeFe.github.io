@@ -4,6 +4,51 @@
    ========================================================================== */
 
 @font-face {
+  font-family: 'OpenMono';
+  src: url('fonts/OpenMono-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-stretch: 100%;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'OpenMono';
+  src: url('fonts/OpenMono-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-stretch: 100%;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'OpenMono';
+  src: url('fonts/OpenMono-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-stretch: 100%;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'OpenMono';
+  src: url('fonts/OpenMono-CondensedBold.woff2') format('woff2');
+  font-weight: 700;
+  font-stretch: 75%;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'OpenMono';
+  src: url('fonts/OpenMono-ExtraCondensedBold.woff2') format('woff2');
+  font-weight: 700;
+  font-stretch: 62.5%;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
   font-family: 'Doto';
   src: url('fonts/doto-latin.woff2') format('woff2');
   font-weight: 400 800;
@@ -39,7 +84,7 @@
 
   --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
   --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --mono: 'OpenMono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
   --dot: 'Doto', var(--mono);
 }
 
@@ -208,15 +253,16 @@ code {
 }
 
 .id-text strong {
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
+  font-size: 12px;
+  font-weight: 700;
+  font-stretch: 75%;
+  letter-spacing: 0.09em;
   color: var(--ink);
 }
 
 .id-text span {
   font-size: 10px;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   color: var(--muted);
 }
 
@@ -281,6 +327,10 @@ code {
   padding: 34px 0 40px;
 }
 
+.hero-block--compact {
+  padding: 28px 0 32px;
+}
+
 .hero-leader {
   display: flex;
   align-items: center;
@@ -304,12 +354,13 @@ code {
 }
 
 .hl-pixel {
-  font-family: var(--dot);
+  font-family: var(--mono);
   font-weight: 700;
-  font-size: 14px;
+  font-stretch: 62.5%;
+  font-size: 13px;
   letter-spacing: 0.14em;
   color: var(--ink);
-  opacity: 0.82;
+  opacity: 0.84;
 }
 
 .hero-h1 {
@@ -387,6 +438,255 @@ code {
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
   gap: 24px;
   align-items: start;
+}
+
+/* Reorganized Landing — Optics Stage + 3x2 Artifacts Grid */
+.optics-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 14px;
+  padding: 12px;
+  border-radius: 18px;
+  background: var(--well);
+  border: 1px solid var(--well-border);
+  box-shadow:
+    0 0 0 1px var(--well-outline),
+    0 8px 22px -14px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(6px);
+}
+
+.optics-stage .photo-stage-link img {
+  aspect-ratio: 3 / 2;
+}
+
+.optics-aside {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 6px 6px 4px 4px;
+}
+
+.optics-meta-top {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.optics-kicker {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  font-stretch: 75%;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+.optics-caption {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.optics-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--rule);
+}
+
+.optics-dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.optics-dots .strip-dot {
+  font-stretch: 62.5%;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  padding: 3px 9px;
+}
+
+.optics-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.optics-foot a {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.optics-foot a:hover {
+  text-decoration: underline;
+}
+
+/* Selected Artifacts 3x2 Grid */
+.artifacts-block {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
+}
+
+.artifacts-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px 16px;
+  margin-bottom: 12px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.artifacts-head strong {
+  font-weight: 700;
+  font-stretch: 75%;
+  letter-spacing: 0.1em;
+  color: var(--ink-soft);
+}
+
+.artifacts-links {
+  display: inline-flex;
+  gap: 14px;
+}
+
+.artifacts-links a {
+  color: var(--ink-soft);
+}
+
+.artifacts-links a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.artifacts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 11px;
+}
+
+.artifact-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 13px;
+  border-radius: 14px;
+  background: var(--well);
+  border: 1px solid var(--well-border);
+  box-shadow:
+    0 0 0 1px var(--well-outline),
+    0 6px 16px -12px rgba(0, 0, 0, 0.18);
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), border-color 120ms ease, box-shadow 140ms ease;
+}
+
+.artifact-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--ink);
+  box-shadow:
+    0 0 0 1px var(--ink),
+    0 10px 20px -14px rgba(0, 0, 0, 0.24);
+}
+
+.artifact-card-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.artifact-num {
+  font-family: var(--mono);
+  font-weight: 700;
+  font-stretch: 62.5%;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.artifact-badge {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border: 1px solid var(--tile-border);
+}
+
+.artifact-card-top .hl-pill {
+  margin-left: auto;
+}
+
+.artifact-card-title {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+.artifact-card-desc {
+  font-size: 12.5px;
+  line-height: 1.42;
+  color: var(--muted);
+}
+
+/* Centered socials strip (landing) */
+.socials-strip {
+  padding: 28px 0 10px;
+}
+
+.socials-centered {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.social-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--well);
+  border: 1px solid var(--well-outline);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--ink-soft);
+  transition: border-color 120ms ease, color 120ms ease, transform 140ms ease;
+}
+
+.social-chip span {
+  font-size: 10px;
+  color: var(--muted);
+  transition: color 120ms ease;
+}
+
+.social-chip:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+  transform: translateY(-1px);
+}
+
+.social-chip:hover span {
+  color: var(--ink);
 }
 
 /* Folder Trays */
@@ -612,7 +912,9 @@ code {
   align-items: baseline;
   margin-bottom: 10px;
   font-family: var(--mono);
-  font-size: 10.5px;
+  font-size: 11px;
+  font-weight: 700;
+  font-stretch: 75%;
   letter-spacing: 0.1em;
   color: var(--muted);
   text-transform: uppercase;
@@ -708,8 +1010,10 @@ a.hl-row:hover {
 .hl-pill {
   display: inline-block;
   font-family: var(--mono);
-  font-size: 10px;
-  font-weight: 500;
+  font-size: 10.5px;
+  font-weight: 700;
+  font-stretch: 75%;
+  letter-spacing: 0.03em;
   line-height: 1.3;
   padding: 1px 6px;
   border-radius: 3px;
@@ -1200,6 +1504,11 @@ html.is-stage-open {
   color: var(--muted);
 }
 
+.footer-inner--centered {
+  justify-content: center;
+  text-align: center;
+}
+
 .foot-links {
   display: flex;
   flex-wrap: wrap;
@@ -1248,8 +1557,12 @@ html.is-stage-open {
    ========================================================================== */
 
 @media (max-width: 820px) {
-  .showcase-split {
+  .showcase-split,
+  .optics-stage {
     grid-template-columns: 1fr;
+  }
+  .artifacts-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .gal-row {
     display: flex;
@@ -1262,5 +1575,11 @@ html.is-stage-open {
   }
   .gal-contact {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .artifacts-grid {
+    grid-template-columns: 1fr;
   }
 }
