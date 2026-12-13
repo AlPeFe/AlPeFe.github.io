@@ -458,7 +458,7 @@ code {
   height: 0.68em;
   margin-left: 0.16em;
   vertical-align: -0.06em;
-  background: var(--accent);
+  background: var(--ink);
   animation: blink 1.15s steps(1) infinite;
 }
 
