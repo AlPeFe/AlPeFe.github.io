@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A 12 KB handheld brand and making a static site readable by agents — alpefe</title>
+<meta name="description" content="Pairing a 12 KB Ark Pixel 12px subset with OpenMono on a 3DS-inspired matte UI, packaging it as a reusable agent skill, and wiring up llms.txt, JSON-LD and machine-readable endpoints.">
+<meta name="theme-color" content="#d9dad3">
+<link rel="canonical" href="https://alpefe.me/blog/2026-12-13-handheld-brand-and-agent-discovery.html">
+<link rel="alternate" type="application/atom+xml" title="alpefe notes" href="/feed.xml">
+<link rel="alternate" type="text/markdown" title="LLMs index" href="/llms.txt">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="alternate icon" href="../favicon.ico">
+<link rel="stylesheet" href="../assets/site.css?v=43">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "A 12 KB handheld brand and making a static site readable by agents",
+  "description": "Pairing a 12 KB Ark Pixel 12px subset with OpenMono on a 3DS-inspired matte UI, packaging it as a reusable agent skill, and wiring up llms.txt, JSON-LD and machine-readable endpoints.",
+  "datePublished": "2026-12-13",
+  "url": "https://alpefe.me/blog/2026-12-13-handheld-brand-and-agent-discovery.html",
+  "author": {
+    "@type": "Person",
+    "name": "Alex Pérez Ferreira",
+    "alternateName": ["alpefe", "polaper"],
+    "url": "https://alpefe.me/"
+  },
+  "keywords": ["Branding", "Ark Pixel Font", "OpenMono", "Nintendo 3DS UI", "llms.txt", "Agentic SEO", "JSON-LD"]
+}
+</script>
+<script src="../assets/theme.js?v=2"></script>
+<script src="../assets/nav.js" defer></script>
+<script src="../assets/site.js?v=2" defer></script>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="site-header">
+    <div class="col-narrow header-inner">
+      <a href="../" class="id-lockup" aria-label="alpefe.me home">
+        <span class="glyph-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="20" height="20" fill="none">
+            <rect x="2" y="2" width="24" height="24" rx="5" stroke="currentColor" stroke-width="1.8"/>
+            <circle cx="14" cy="14" r="5" stroke="currentColor" stroke-width="1.8"/>
+            <circle cx="14" cy="14" r="1.8" fill="currentColor"/>
+            <path d="M19 14v3.2a2.5 2.5 0 0 0 4.2 1.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="id-text">
+          <strong>ALPEFE / POLAPER</strong>
+          <span>SOFTWARE &middot; SELF-HOSTED &middot; 42.8&deg;N</span>
+        </span>
+      </a>
+
+      <div class="header-right">
+        <nav class="main-nav" aria-label="Primary">
+          <a href="../">index</a>
+          <a href="../projects/">projects</a>
+          <a href="../stack/">stack</a>
+          <a href="../gear/">gear</a>
+          <a href="../photos/">photos</a>
+          <a href="./" class="is-active" aria-current="page">blog</a>
+          <a href="../about/">about</a>
+        </nav>
+        <button class="theme-btn" type="button" aria-label="Toggle color theme" title="Toggle putty/dark">dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <article class="article-wrap">
+      <div class="col-narrow">
+        <header class="article-hero">
+          <a class="back-link" href="./">&larr; back to blog</a>
+          <h1 class="page-title">A 12 KB handheld brand and making a static site readable by agents.</h1>
+          <p class="post-meta"><time datetime="2026-12-13">2026-12-13</time> &middot; 3 min read &middot; <span class="hl-pill hl-pill--teal">Brand &middot; Agent SEO</span></p>
+        </header>
+
+        <div class="article-content">
+          <section>
+            <p class="prose">
+              I had been bouncing between visual directions for <code>alpefe.me</code> and never had a shared visual language across my own projects. On top of that, I wanted the site to stop relying on third-party Google Fonts and start behaving like a clean, machine-readable source for AI agents and search crawlers.
+            </p>
+          </section>
+
+          <section>
+            <h2>Matte putty, Nintendo 3DS ergonomics, and two local fonts</h2>
+            <p class="prose">
+              What finally clicked was keeping the calm matte putty-stone ground (<code>#d9dad3</code> in light mode, anodized charcoal <code>#161715</code> in dark) and leaning into the tactile hardware feel of Nintendo DS / 3DS menus: beveled keys with a rigid <code>2-3px</code> bottom lip, a recessed top optics screen for the Fujifilm X100VI frames, an <code>L / R</code> hinge seam, and a six-slot cartridge deck with a crisp blue focus ring.
+            </p>
+            <p class="prose">
+              Typography is now 100% self-hosted in <code>assets/fonts/</code> with zero external font requests:
+            </p>
+            <p class="prose">
+              <strong>Display &amp; UI controls:</strong> <a href="https://github.com/TakWolf/ark-pixel-font" target="_blank" rel="noopener">Ark Pixel 12px Proportional</a> (SIL OFL 1.1). Out of the box, the <code>.woff2</code> weighs ~790 KB because it ships full pan-CJK coverage. Running <code>fontTools.subset</code> for Latin, Latin-1 accents, arrows, geometric shapes, and Hiragana/Katakana brought it down to <strong>12 KB</strong>.
+            </p>
+            <p class="prose">
+              <strong>Body, metadata &amp; indices:</strong> <a href="https://github.com/anomalyco/openmono" target="_blank" rel="noopener">OpenMono</a> (SIL OFL 1.1), using three widths from the same family: <code>Regular</code>/<code>Medium</code> for technical prose and code, <code>CondensedBold</code> (75%) for kickers and stack pills, and <code>ExtraCondensedBold</code> (62.5%) for slot indices and frame counters.
+            </p>
+          </section>
+
+          <section>
+            <h2>Turning the brand into an agent skill</h2>
+            <p class="prose">
+              A brand guide sitting in one repo gets forgotten the moment you spin up a new project. I moved the brand spec to <a href="https://github.com/AlPeFe/brand" target="_blank" rel="noopener">AlPeFe/brand</a> and updated the reusable <code>brand-guidelines</code> skill inside <a href="https://github.com/AlPeFe/agent-skills" target="_blank" rel="noopener">AlPeFe/agent-skills</a> to bundle the 12 KB <code>ark-pixel-12px-latin.woff2</code> subset directly, alongside the subsetting command, tokens template, and deterministic hex checker (<code>check_brand.py</code>). Any coding agent working on a new tool can now pull the exact same fonts and tokens on demand.
+            </p>
+          </section>
+
+          <section>
+            <h2>Making a static site discoverable by agents</h2>
+            <p class="prose">
+              Human search is shrinking fast while AI search engines, coding agents, and web fetchers increasingly decide who gets found and cited. Plain static HTML already has an edge over heavy JS-only SPAs because bots do not need to execute a client bundle to read it, so the goal was to remove the remaining friction without touching the visual design:
+            </p>
+            <p class="prose">
+              <strong><code>/llms.txt</code> and <code>/llms-full.txt</code>:</strong> <a href="/llms.txt">/llms.txt</a> acts as a concise Markdown table of contents; <a href="/llms-full.txt">/llms-full.txt</a> packs the full profile, all 17 public and private projects, stack, gear, and writing summaries into a single plain-text request so an agent does not have to crawl seven HTML pages.
+            </p>
+            <p class="prose">
+              <strong>Structured endpoints &amp; discovery headers:</strong> <a href="/projects.json">/projects.json</a> exposes the project catalog as clean JSON, <a href="/feed.xml">/feed.xml</a> serves an Atom 1.0 feed for notes, and <code>&lt;link rel="alternate"&gt;</code> tags in the HTML <code>&lt;head&gt;</code> advertise all three automatically.
+            </p>
+            <p class="prose">
+              <strong>Entity linking &amp; explicit crawl rules:</strong> <code>schema.org</code> JSON-LD (<code>Person</code> + <code>sameAs</code>, <code>SoftwareSourceCode</code>, <code>BlogPosting</code>) ties <code>alpefe</code>, <code>polaper</code>, GitHub, Hugging Face, LinkedIn, X, and Instagram into one entity, while <a href="/robots.txt">/robots.txt</a> and <a href="/sitemap.xml">/sitemap.xml</a> explicitly allow search and agent crawlers (<code>OAI-SearchBot</code>, <code>ChatGPT-User</code>, <code>Claude-SearchBot</code>, <code>PerplexityBot</code>, <code>Google-Extended</code>, and others).
+            </p>
+          </section>
+
+          <section>
+            <h2>Takeaway</h2>
+            <p class="prose">
+              None of this needed a framework, a CMS, or a build pipeline. A 12 KB subsetted pixel font, a sharp monospace, and half a dozen static text files at the root give both humans and agents the exact same thing: fast, honest signal with nothing in the way.
+            </p>
+          </section>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="col-narrow footer-inner">
+      <div class="foot-links">
+        <a href="mailto:alexpf.me@gmail.com">email</a>
+        <a href="https://github.com/AlPeFe" rel="me">github</a>
+        <a href="https://huggingface.co/polaper" rel="me">huggingface</a>
+        <a href="https://x.com/alpefe_me" rel="me">x</a>
+        <a href="https://www.instagram.com/alpefe.exe" rel="me">instagram</a>
+      </div>
+      <div class="wanderer-meter" title="Scroll progress">
+        <span class="wm-label" id="wmLabel">LVL 01 &middot; WANDERER</span>
+        <span class="wm-track"><span class="wm-fill" id="wmFill"></span></span>
+      </div>
+    </div>
+  </footer>
+</div>
+
+</body>
+</html>

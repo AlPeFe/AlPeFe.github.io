@@ -5,11 +5,18 @@
   <subtitle>Short notes on AI training, systems and experiments.</subtitle>
   <link href="https://alpefe.me/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://alpefe.me/blog/" rel="alternate" type="text/html"/>
-  <updated>2026-12-02T00:00:00Z</updated>
+  <updated>2026-12-13T00:00:00Z</updated>
   <author>
     <name>Alex Pérez Ferreira (alpefe / polaper)</name>
     <uri>https://alpefe.me/</uri>
   </author>
+  <entry>
+    <id>https://alpefe.me/blog/2026-12-13-handheld-brand-and-agent-discovery.html</id>
+    <title>A 12 KB handheld brand and making a static site readable by agents</title>
+    <link href="https://alpefe.me/blog/2026-12-13-handheld-brand-and-agent-discovery.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-13T00:00:00Z</updated>
+    <summary>Pairing a 12 KB Ark Pixel 12px subset with OpenMono on a 3DS-inspired matte UI, packaging it as a reusable agent skill, and wiring up llms.txt, JSON-LD and machine-readable endpoints.</summary>
+  </entry>
   <entry>
     <id>https://alpefe.me/blog/2026-12-02-sana-06b-maximalist-style.html</id>
     <title>Teaching a 0.6B diffusion model one loud style</title>
