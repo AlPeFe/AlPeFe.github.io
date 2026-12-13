@@ -1,0 +1,171 @@
+{
+  "owner": {
+    "name": "Alex Pérez Ferreira",
+    "handles": ["alpefe", "polaper"],
+    "url": "https://alpefe.me/",
+    "email": "alexpf.me@gmail.com",
+    "profiles": {
+      "github": "https://github.com/AlPeFe",
+      "huggingface": "https://huggingface.co/polaper",
+      "linkedin": "https://www.linkedin.com/in/alex-p%C3%A9rez-ferreira-a790b0236/",
+      "x": "https://x.com/alpefe_me",
+      "instagram": "https://www.instagram.com/alpefe.exe"
+    }
+  },
+  "updated": "2026-12-13",
+  "projects": [
+    {
+      "id": "01",
+      "name": "sana-style-project",
+      "category": "ai",
+      "visibility": "public",
+      "stack": ["PyTorch", "Hugging Face", "Diffusers"],
+      "url": "https://github.com/AlPeFe/sana-style-project",
+      "description": "End-to-end LoRA training and weight fusion on SANA-Sprint 0.6B (20-step Teacher & 2-4 step Sprint) for an always-on maximalist style, with multi-epoch evals, ADRs and Hugging Face weights."
+    },
+    {
+      "id": "02",
+      "name": "HanniPI",
+      "category": "ai",
+      "visibility": "public",
+      "stack": ["AI Toolkit", "CLI", "TUI"],
+      "url": "https://github.com/AlPeFe/HanniPI",
+      "description": "AI agent toolkit with unified LLM API, agent loop, TUI and coding agent CLI."
+    },
+    {
+      "id": "03",
+      "name": "HanniGram",
+      "category": "ai",
+      "visibility": "public",
+      "stack": ["C#", "SQLite", "FTS5", "HTTP API"],
+      "url": "https://github.com/AlPeFe/HanniGram",
+      "description": "Persistent project memory for AI coding agents backed by SQLite, FTS5 and an HTTP API."
+    },
+    {
+      "id": "04",
+      "name": "hermes-asterisk-voip",
+      "category": "ai",
+      "visibility": "public",
+      "stack": ["C#", "Asterisk", "VoIP", "TTS"],
+      "url": "https://github.com/AlPeFe/hermes-asterisk-voip",
+      "description": "LAN voice pipeline connecting AI agents to Asterisk VoIP and softphones via TTS."
+    },
+    {
+      "id": "05",
+      "name": "SqlServerMcp",
+      "category": "ai",
+      "visibility": "public",
+      "stack": ["C#", "MCP", "SQL Server"],
+      "url": "https://github.com/AlPeFe/SqlServerMcp",
+      "description": "MCP server exposing SQL Server schemas and business rules as contextual resources for LLMs."
+    },
+    {
+      "id": "06",
+      "name": "gam-mcp",
+      "category": "ai",
+      "visibility": "private",
+      "stack": ["MCP", "Healthtech"],
+      "url": null,
+      "description": "Vendor-neutral MCP tooling for medical transport letting AI agents query live services, scheduled transfers and operational statistics on GAM in natural language."
+    },
+    {
+      "id": "07",
+      "name": "fuji-ptp-android",
+      "category": "systems",
+      "visibility": "public",
+      "stack": ["Kotlin", "Android", "USB PTP"],
+      "url": "https://github.com/AlPeFe/fuji-ptp-android",
+      "description": "Android app to read and write Custom Recipes on the Fujifilm X100VI over USB PTP."
+    },
+    {
+      "id": "08",
+      "name": "ozure",
+      "category": "systems",
+      "visibility": "public",
+      "stack": ["Python", "CLI", "USB PTP"],
+      "url": "https://github.com/AlPeFe/ozure",
+      "description": "CLI and agent skill to push Fujifilm film recipes directly to camera C1-C7 slots over USB."
+    },
+    {
+      "id": "09",
+      "name": "hantho",
+      "category": "systems",
+      "visibility": "public",
+      "stack": ["Rust", "TUI", "Sixel", "Kitty"],
+      "url": "https://github.com/AlPeFe/hantho",
+      "description": "Terminal manga reader with Sixel/Kitty graphics, Mihon extensions and AniList sync."
+    },
+    {
+      "id": "10",
+      "name": "kivotos",
+      "category": "systems",
+      "visibility": "public",
+      "stack": ["Rust", "LAN Server"],
+      "url": "https://github.com/AlPeFe/kivotos",
+      "description": "Local-first ROM library manager and LAN download server packaged as a single binary."
+    },
+    {
+      "id": "11",
+      "name": "HanniMe",
+      "category": "systems",
+      "visibility": "public",
+      "stack": ["C#", ".NET 10", "OIDC", "OAuth 2.0"],
+      "url": "https://github.com/AlPeFe/HanniMe",
+      "description": "Reusable OpenID Connect and OAuth 2.0 identity server with an admin panel on .NET 10."
+    },
+    {
+      "id": "12",
+      "name": "mascota-esp32",
+      "category": "systems",
+      "visibility": "public",
+      "stack": ["C", "ESP32", "Embedded"],
+      "url": "https://github.com/AlPeFe/mascota-esp32",
+      "description": "PS1-style low-poly ESP32 desk pet that reacts to live PC resource usage."
+    },
+    {
+      "id": "13",
+      "name": "xiaomi-tv-debloat",
+      "category": "systems",
+      "visibility": "public",
+      "stack": ["Shell", "ADB"],
+      "url": "https://github.com/AlPeFe/xiaomi-tv-debloat",
+      "description": "Reversible ADB debloat script for Xiaomi Mi TV freeing RAM and storage."
+    },
+    {
+      "id": "14",
+      "name": "tsnu-plataforma",
+      "category": "private",
+      "visibility": "private",
+      "stack": [".NET", "On-Prem", "Healthtech"],
+      "url": null,
+      "description": "On-prem fleet, compliance and staff management platform for medical transport."
+    },
+    {
+      "id": "15",
+      "name": "x5h-printer",
+      "category": "private",
+      "visibility": "private",
+      "stack": ["Rust", "Bluetooth", "Thermal Printer"],
+      "url": null,
+      "description": "Rust library and web UI to drive X5h Bluetooth thermal printers without the proprietary app."
+    },
+    {
+      "id": "16",
+      "name": "snapart",
+      "category": "private",
+      "visibility": "private",
+      "stack": ["Content-Addressed", "ZIP"],
+      "url": null,
+      "description": "Portable web snapshots as content-addressed, atomic ZIP artifacts servable without extraction."
+    },
+    {
+      "id": "17",
+      "name": "alpefe-music-stack",
+      "category": "private",
+      "visibility": "private",
+      "stack": ["Self-Hosted", "Navidrome", "Docker"],
+      "url": null,
+      "description": "Self-hosted music pipeline with deduplicated downloads, Navidrome, AudioMuse-AI and daily NAS sync."
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+# alpefe / polaper
+
+> Personal site of Alex Pérez Ferreira (`alpefe` / `polaper`), a .NET engineer by trade, focused on AI, infrastructure, cybersecurity, self-hosted systems, odd hardware, and Fujifilm X100VI photography. Based at 42.8°N, Spain.
+
+## Machine-Readable Endpoints
+
+- [Full site context (Markdown)](https://alpefe.me/llms-full.txt): Single-file complete dump of identity, all 17 projects, stack, gear, and writing.
+- [Projects catalog (JSON)](https://alpefe.me/projects.json): Structured JSON list of public and private projects with categories, stacks, and URLs.
+- [Blog Atom feed](https://alpefe.me/feed.xml): Atom 1.0 feed for technical notes.
+
+## Site Pages
+
+- [Home](https://alpefe.me/): Landing page with featured Fujifilm X100VI frames and 6 selected artifacts.
+- [Projects](https://alpefe.me/projects/): Curated index of 17 tools, AI agents, systems, and hardware builds (public and private).
+- [Stack](https://alpefe.me/stack/): On-prem Proxmox, Docker, Linux, Windows Server, and local/API AI agent loop.
+- [Gear](https://alpefe.me/gear/): Daily physical instruments (Fujifilm X100VI, Sony Cyber-shot T900, RTX 5070 Ti, displays, phone).
+- [Photos](https://alpefe.me/photos/): Film-recipe photography gallery from a Fujifilm X100VI.
+- [Blog](https://alpefe.me/blog/): Short technical notes on AI training, systems, and experiments.
+- [About](https://alpefe.me/about/): Profile summary, domains, and direct contact channels.
+
+## Highlighted Projects
+
+- [sana-style-project](https://github.com/AlPeFe/sana-style-project): End-to-end LoRA training and weight fusion on SANA-Sprint 0.6B for an always-on style (0.35s local generation).
+- [HanniPI](https://github.com/AlPeFe/HanniPI): AI agent toolkit with unified LLM API, agent loop, TUI, and coding agent CLI.
+- [HanniGram](https://github.com/AlPeFe/HanniGram): Persistent project memory for AI coding agents backed by SQLite, FTS5, and an HTTP API (C#).
+- [SqlServerMcp](https://github.com/AlPeFe/SqlServerMcp): MCP server exposing SQL Server schemas and business rules as contextual resources for LLMs (C#).
+- [fuji-ptp-android](https://github.com/AlPeFe/fuji-ptp-android): Android app to read and write Custom Recipes on the Fujifilm X100VI over USB PTP (Kotlin).
+- [ozure](https://github.com/AlPeFe/ozure): CLI and agent skill to push Fujifilm film recipes directly to camera C1-C7 slots over USB (Python).
+- [hantho](https://github.com/AlPeFe/hantho): Terminal manga reader with Sixel/Kitty graphics, Mihon extensions, and AniList sync (Rust).
+- [kivotos](https://github.com/AlPeFe/kivotos): Local-first ROM library manager and LAN download server packaged as a single binary (Rust).
+- [HanniMe](https://github.com/AlPeFe/HanniMe): Reusable OpenID Connect and OAuth 2.0 identity server with an admin panel on .NET 10 (C#).
+- [mascota-esp32](https://github.com/AlPeFe/mascota-esp32): PS1-style low-poly ESP32 desk pet that reacts to live PC resource usage (C / ESP32).
+
+## Writing
+
+- [Teaching a 0.6B diffusion model one loud style](https://alpefe.me/blog/2026-12-02-sana-06b-maximalist-style.html): Notes from training a SANA-Sprint 0.6B style LoRA on 91 images, catching a 1.3% weight-norm trap, and fusing it into a 0.35s generator (2026-12-02).
+
+## Verified Profiles
+
+- [GitHub (@AlPeFe)](https://github.com/AlPeFe)
+- [Hugging Face (@polaper)](https://huggingface.co/polaper)
+- [LinkedIn (Alex Pérez Ferreira)](https://www.linkedin.com/in/alex-p%C3%A9rez-ferreira-a790b0236/)
+- [X (@alpefe_me)](https://x.com/alpefe_me)
+- [Instagram (@alpefe.exe)](https://www.instagram.com/alpefe.exe)
+- [Email](mailto:alexpf.me@gmail.com)

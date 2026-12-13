@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>https://alpefe.me/feed.xml</id>
+  <title>alpefe — notes</title>
+  <subtitle>Short notes on AI training, systems and experiments.</subtitle>
+  <link href="https://alpefe.me/feed.xml" rel="self" type="application/atom+xml"/>
+  <link href="https://alpefe.me/blog/" rel="alternate" type="text/html"/>
+  <updated>2026-12-02T00:00:00Z</updated>
+  <author>
+    <name>Alex Pérez Ferreira (alpefe / polaper)</name>
+    <uri>https://alpefe.me/</uri>
+  </author>
+  <entry>
+    <id>https://alpefe.me/blog/2026-12-02-sana-06b-maximalist-style.html</id>
+    <title>Teaching a 0.6B diffusion model one loud style</title>
+    <link href="https://alpefe.me/blog/2026-12-02-sana-06b-maximalist-style.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-02T00:00:00Z</updated>
+    <summary>Notes from training a SANA-Sprint 0.6B style LoRA on 91 images, catching a 1.3% weight-norm trap, and fusing it into a 0.35s generator.</summary>
+  </entry>
+</feed>
