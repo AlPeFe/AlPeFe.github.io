@@ -18,26 +18,27 @@ Guía de identidad visual, voz y sistema de producto para `alpefe.me` y el ecosi
 
 ## 2. Dirección visual
 
-La estética mezcla **calma Japandi** (superficies mate, silencio, espacio vacío) con **diseño industrial japonés de la era Heisei** (cámaras Fujifilm/Sony, manuales técnicos limpios, rejillas ortogonales, etiquetas funcionales mínimas).
+La estética mezcla **calma Japandi / semi-industrial** (superficies mate, silencio, rejilla ortogonal) con la **interfaz táctil de Nintendo DS / DSi / 3DS** (teclas físicas biseladas con sombra inferior de `2–3px`, pantalla superior empotrada, bisagra sutil `L / R`, anillo azul de foco `#2b7de9` / `#5aa2ff`, LED de estado verde `#2aa36b` / `#49d18e`).
 
-- **Superficie táctil mate**: piedra/masilla cálida en modo claro y carbón anodizado en oscuro; nunca blanco puro `#fff` ni negro puro `#000`.
-- **Rejilla arquitectónica**: banda a sangre con cuadrícula fina (`64px`) que separa el contenido editorial de los módulos táctiles.
-- **Módulos (`.well`)**: superficies translúcidas con doble borde fino y sombra contenida que agrupan fotografía y artefactos como objetos físicos sobre el plano.
-- **Color funcional, nunca decorativo**: toda la interfaz es monocroma salvo los **micro-pills** y **badges de icono**, usados exclusivamente para codificar tecnología o dominio.
+- **Superficie táctil mate**: piedra/masilla cálida `#d9dad3` en modo claro y carbón anodizado `#161715` en oscuro; nunca blanco puro `#fff` ni negro puro `#000`.
+- **Rejilla arquitectónica**: banda a sangre con cuadrícula fina que enmarca el *touch deck* de cartuchos y botones físicos.
+- **Teclas y cartuchos táctiles**: contenedores con borde fino (`--bezel`), bisel inferior (`--key-shadow`) y hundimiento sutil al pulsar (`translateY(1px)`).
+- **Color funcional, nunca decorativo**: toda la interfaz es monocroma salvo el **azul de foco 3DS**, el **LED de estado** y los **micro-pills / badges** de tecnología.
 
 ---
 
 ## 3. Tipografía
 
-| Rol | Familia | Pesos / Anchos | Uso |
-| :--- | :--- | :--- | :--- |
-| **Técnica / UI / Marca** | `OpenMono` *(local)* | `400`, `500`, `700` (`100%`) | Navegación, títulos de producto, socials, código, pies de foto |
-| **Kickers / Etiquetas** | `OpenMono` *(local)* | `700` `Condensed` (`75%`) | Lockup `ALPEFE / POLAPER`, cabeceras de sección, micro-pills |
-| **Índices / Series** | `OpenMono` *(local)* | `700` `ExtraCondensed` (`62.5%`) | Numeración (`01`–`06`), selector de frames, ticker del hero |
-| **Display editorial** | `Newsreader` | `400`, `500` | Titular principal (`h1`) y cabeceras de página/artículo |
-| **Lectura** | `Inter` | `400`, `500`, `600` | Introducciones breves, descripciones y cuerpo de notas |
+100% servida en local (cero Google Fonts ni dependencias externas):
 
-Los archivos `.woff2` de `OpenMono` (SIL OFL 1.1) se sirven en local desde `assets/fonts/` sin depender de CDNs externos.
+| Rol | Familia | Archivo / Tamaño | Uso |
+| :--- | :--- | :--- | :--- |
+| **Display / UI / Cartuchos** | `Ark Pixel 12px` *(subset local)* | `assets/fonts/ark-pixel-12px-latin.woff2` (~12 KB) | Titulares (`h1`, `h2`), lockup, pestañas de navegación, etiquetas de cartuchos y botones del dock |
+| **Cuerpo / Técnica / Código** | `OpenMono` *(local)* | `OpenMono-Regular / Medium / Bold` (`100%`) | Descripciones, bio, metadatos, pies de foto y bloques de código |
+| **Kickers / Micro-pills** | `OpenMono` *(local)* | `OpenMono-CondensedBold` (`75%`) | Cabeceras de sección y micro-pills de stack |
+| **Índices / Slots / Frames** | `OpenMono` *(local)* | `OpenMono-ExtraCondensedBold` (`62.5%`) | Numeración (`01`–`06`), `SLOT 01`, selectores de frame, ticker |
+
+> **Nota de optimización de `Ark Pixel 12px`**: el archivo completo de `TakWolf/ark-pixel-font` (SIL OFL 1.1) pesa ~790 KB por incluir CJK completo. El subset Latin + Latin-1 + flechas + símbolos geométricos + Hiragana/Katakana (`U+0020-007E,U+00A0-00FF,U+2013-2014,U+2022,U+2190-2199,U+25A0-25FF,U+3000-30FF`) ocupa solo **12 KB** en `.woff2`.
 
 ---
 

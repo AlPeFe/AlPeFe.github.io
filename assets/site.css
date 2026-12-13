@@ -4,10 +4,26 @@
    ========================================================================== */
 
 @font-face {
+  font-family: 'ArkPixel';
+  src: url('fonts/ark-pixel-12px-latin.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
   font-family: 'OpenMono';
   src: url('fonts/OpenMono-Regular.woff2') format('woff2');
   font-weight: 400;
   font-stretch: 100%;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'ArkPixel';
+  src: url('fonts/ark-pixel-12px-latin.woff2') format('woff2');
+  font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
@@ -22,6 +38,14 @@
 }
 
 @font-face {
+  font-family: 'ArkPixel';
+  src: url('fonts/ark-pixel-12px-latin.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
   font-family: 'OpenMono';
   src: url('fonts/OpenMono-Bold.woff2') format('woff2');
   font-weight: 700;
@@ -31,10 +55,26 @@
 }
 
 @font-face {
+  font-family: 'ArkPixel';
+  src: url('fonts/ark-pixel-12px-latin.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
   font-family: 'OpenMono';
   src: url('fonts/OpenMono-CondensedBold.woff2') format('woff2');
   font-weight: 700;
   font-stretch: 75%;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'ArkPixel';
+  src: url('fonts/ark-pixel-12px-latin.woff2') format('woff2');
+  font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
@@ -64,6 +104,12 @@
   --well: rgba(248, 249, 245, 0.54);
   --well-border: rgba(255, 255, 255, 0.68);
   --well-outline: rgba(28, 29, 26, 0.13);
+  --surface: #f4f4ef;
+  --bezel: rgba(28, 29, 26, 0.16);
+  --bezel-hi: rgba(255, 255, 255, 0.85);
+  --key-shadow: #b5b7ae;
+  --led: #2aa36b;
+  --accent: #2b7de9;
   --tile-bg: #f6f6f2;
   --tile-border: rgba(28, 29, 26, 0.14);
   --ink: #1e1f1c;
@@ -82,20 +128,27 @@
   --pill-violet-bg: #c6b5ff; --pill-violet-ink: #171029;
   --pill-ink-bg: #262823;    --pill-ink-ink: #f4f5f0;
 
-  --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
-  --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --pixel: 'ArkPixel', var(--mono);
+  --serif: var(--pixel);
+  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --mono: 'OpenMono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
-  --dot: 'Doto', var(--mono);
+  --dot: var(--pixel);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #141513;
-    --band-bg: #10110f;
+    --bg: #161715;
+    --band-bg: #111210;
     --grid-line: rgba(235, 236, 230, 0.055);
-    --well: rgba(34, 36, 32, 0.74);
+    --well: rgba(34, 36, 32, 0.78);
     --well-border: rgba(255, 255, 255, 0.08);
-    --well-outline: rgba(235, 236, 230, 0.12);
+    --well-outline: rgba(235, 236, 230, 0.14);
+    --surface: #20221e;
+    --bezel: rgba(235, 236, 230, 0.15);
+    --bezel-hi: rgba(255, 255, 255, 0.07);
+    --key-shadow: #0a0b09;
+    --led: #49d18e;
+    --accent: #5aa2ff;
     --tile-bg: #1d1f1c;
     --tile-border: rgba(235, 236, 230, 0.14);
     --ink: #e8e9e3;
@@ -110,12 +163,18 @@
 }
 
 :root[data-theme="dark"] {
-  --bg: #141513;
-  --band-bg: #10110f;
+  --bg: #161715;
+  --band-bg: #111210;
   --grid-line: rgba(235, 236, 230, 0.055);
-  --well: rgba(34, 36, 32, 0.74);
+  --well: rgba(34, 36, 32, 0.78);
   --well-border: rgba(255, 255, 255, 0.08);
-  --well-outline: rgba(235, 236, 230, 0.12);
+  --well-outline: rgba(235, 236, 230, 0.14);
+  --surface: #20221e;
+  --bezel: rgba(235, 236, 230, 0.15);
+  --bezel-hi: rgba(255, 255, 255, 0.07);
+  --key-shadow: #0a0b09;
+  --led: #49d18e;
+  --accent: #5aa2ff;
   --tile-bg: #1d1f1c;
   --tile-border: rgba(235, 236, 230, 0.14);
   --ink: #e8e9e3;
@@ -241,8 +300,13 @@ code {
 .glyph-mark {
   display: grid;
   place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--bezel);
+  box-shadow: inset 0 1px 0 var(--bezel-hi), 0 1px 0 var(--key-shadow);
   color: var(--ink);
-  opacity: 0.9;
 }
 
 .id-text {
@@ -253,10 +317,10 @@ code {
 }
 
 .id-text strong {
-  font-size: 12px;
-  font-weight: 700;
-  font-stretch: 75%;
-  letter-spacing: 0.09em;
+  font-family: var(--pixel);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
   color: var(--ink);
 }
 
@@ -270,22 +334,23 @@ code {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px 14px;
+  gap: 8px 12px;
 }
 
 .main-nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 11px;
-  font-family: var(--mono);
-  font-size: 11.5px;
+  gap: 4px;
+  font-family: var(--pixel);
+  font-size: 12px;
 }
 
 .main-nav a {
   color: var(--muted);
-  padding-bottom: 2px;
-  border-bottom: 1px solid transparent;
-  transition: color 120ms ease, border-color 120ms ease;
+  padding: 4px 9px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  transition: color 120ms ease, border-color 120ms ease, background-color 120ms ease;
 }
 
 .main-nav a:hover {
@@ -294,25 +359,33 @@ code {
 
 .main-nav a.is-active {
   color: var(--ink);
-  border-bottom-color: var(--ink);
+  background: var(--surface);
+  border-color: var(--bezel);
+  box-shadow: inset 0 1px 0 var(--bezel-hi), 0 1px 0 var(--key-shadow);
 }
 
 .theme-btn {
   appearance: none;
-  border: 1px solid var(--rule-strong);
-  background: var(--well);
+  border: 1px solid var(--bezel);
+  border-bottom: 2px solid var(--key-shadow);
+  background: var(--surface);
   color: var(--ink-soft);
-  font-family: var(--mono);
-  font-size: 10.5px;
-  padding: 3px 8px;
+  font-family: var(--pixel);
+  font-size: 11.5px;
+  padding: 4px 10px;
   border-radius: 6px;
   cursor: pointer;
-  transition: all 120ms ease;
+  transition: transform 80ms ease, border-color 120ms ease, color 120ms ease;
 }
 
 .theme-btn:hover {
   border-color: var(--ink);
   color: var(--ink);
+}
+
+.theme-btn:active {
+  transform: translateY(1px);
+  border-bottom-width: 1px;
 }
 
 .no-js .theme-btn {
@@ -364,22 +437,22 @@ code {
 }
 
 .hero-h1 {
-  margin: 0 0 18px;
-  font-family: var(--serif);
+  margin: 0 0 16px;
+  font-family: var(--pixel);
   font-weight: 400;
-  font-size: clamp(2.8rem, 6.2vw, 4.15rem);
-  line-height: 1.04;
-  letter-spacing: -0.025em;
+  font-size: clamp(2.1rem, 4.6vw, 3rem);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
   color: var(--ink);
 }
 
 .cursor-blink {
   display: inline-block;
-  width: 0.2em;
-  height: 0.72em;
-  margin-left: 0.14em;
-  vertical-align: -0.05em;
-  background: var(--ink);
+  width: 0.24em;
+  height: 0.68em;
+  margin-left: 0.16em;
+  vertical-align: -0.06em;
+  background: var(--accent);
   animation: blink 1.15s steps(1) infinite;
 }
 
@@ -394,9 +467,10 @@ code {
 
 .hero-intro {
   margin: 0;
-  max-width: 56ch;
-  font-size: 15.5px;
-  line-height: 1.62;
+  max-width: 54ch;
+  font-family: var(--mono);
+  font-size: 13.5px;
+  line-height: 1.66;
   color: var(--ink-soft);
 }
 
@@ -440,218 +514,365 @@ code {
   align-items: start;
 }
 
-/* Reorganized Landing — Optics Stage + 3x2 Artifacts Grid */
-.optics-stage {
+/* ==========================================================================
+   3DS / NDS SEMI-INDUSTRIAL LANDING (UPPER SCREEN, HINGE, TOUCH DECK)
+   ========================================================================== */
+
+.ds-upper {
+  padding: 20px 0 30px;
+}
+
+.ds-upper-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
-  gap: 14px;
-  padding: 12px;
-  border-radius: 18px;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.15fr);
+  gap: 28px;
+  align-items: center;
+}
+
+.ds-hero-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.ds-status-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--led);
+  box-shadow: 0 0 6px var(--led);
+  flex-shrink: 0;
+}
+
+/* Recessed 3DS Top Screen for Optics */
+.screen-frame {
+  padding: 10px;
+  border-radius: 16px;
   background: var(--well);
-  border: 1px solid var(--well-border);
+  border: 1px solid var(--bezel);
   box-shadow:
-    0 0 0 1px var(--well-outline),
-    0 8px 22px -14px rgba(0, 0, 0, 0.2);
+    inset 0 1px 0 var(--bezel-hi),
+    0 8px 20px -14px rgba(0, 0, 0, 0.24);
   backdrop-filter: blur(6px);
 }
 
-.optics-stage .photo-stage-link img {
-  aspect-ratio: 3 / 2;
+.screen-viewport {
+  position: relative;
+  border-radius: 9px;
+  overflow: hidden;
+  background: #141513;
+  border: 1px solid rgba(0, 0, 0, 0.28);
+  display: block;
 }
 
-.optics-aside {
+.screen-viewport img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.screen-viewport:hover img {
+  transform: scale(1.02);
+}
+
+.screen-hud {
+  position: absolute;
+  inset: 0;
+  padding: 9px 11px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 14px;
-  padding: 6px 6px 4px 4px;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(16, 17, 15, 0.42) 0%,
+    transparent 28%,
+    transparent 68%,
+    rgba(16, 17, 15, 0.56) 100%
+  );
+  color: rgba(246, 246, 242, 0.94);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
 }
 
-.optics-meta-top {
+.screen-hud-top {
   display: flex;
-  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--pixel);
+  font-size: 11px;
+  letter-spacing: 0.03em;
+}
+
+.screen-hud-bot {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 10px;
+}
+
+.screen-hud-bot span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.screen-controls {
+  margin-top: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   gap: 8px;
 }
 
-.optics-kicker {
+.frame-pills {
   display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  padding-bottom: 8px;
-  border-bottom: 1px solid var(--rule);
-  font-family: var(--mono);
-  font-size: 10.5px;
-  font-weight: 700;
-  font-stretch: 75%;
-  letter-spacing: 0.1em;
-  color: var(--muted);
-}
-
-.optics-caption {
-  margin: 0;
-  font-family: var(--mono);
-  font-size: 12px;
-  line-height: 1.55;
-  color: var(--ink-soft);
-}
-
-.optics-controls {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding-top: 10px;
-  border-top: 1px solid var(--rule);
-}
-
-.optics-dots {
-  display: flex;
-  flex-wrap: wrap;
   gap: 5px;
 }
 
-.optics-dots .strip-dot {
+.screen-controls .strip-dot {
+  font-family: var(--mono);
   font-stretch: 62.5%;
   font-weight: 700;
   font-size: 11px;
-  letter-spacing: 0.08em;
-  padding: 3px 9px;
-}
-
-.optics-foot {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-family: var(--mono);
-  font-size: 11px;
+  letter-spacing: 0.06em;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--surface);
+  border: 1px solid var(--bezel);
+  border-bottom: 2px solid var(--key-shadow);
   color: var(--muted);
 }
 
-.optics-foot a {
-  color: var(--ink);
-  font-weight: 500;
+.screen-controls .strip-dot:active {
+  transform: translateY(1px);
+  border-bottom-width: 1px;
 }
 
-.optics-foot a:hover {
-  text-decoration: underline;
+.screen-controls .strip-dot.is-active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
 }
 
-/* Selected Artifacts 3x2 Grid */
-.artifacts-block {
-  margin-top: 24px;
-  padding-top: 20px;
-  border-top: 1px solid var(--rule);
-}
-
-.artifacts-head {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 8px 16px;
-  margin-bottom: 12px;
-  font-family: var(--mono);
-  font-size: 11px;
-  color: var(--muted);
-}
-
-.artifacts-head strong {
-  font-weight: 700;
-  font-stretch: 75%;
-  letter-spacing: 0.1em;
+.screen-gallery-link {
+  font-family: var(--pixel);
+  font-size: 11.5px;
   color: var(--ink-soft);
 }
 
-.artifacts-links {
+.screen-gallery-link:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+/* Hinge Seam */
+.ds-hinge {
+  border-top: 1px solid var(--rule);
+  background: var(--bg);
+  padding: 6px 0;
+}
+
+.ds-hinge-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--pixel);
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
+.hinge-groove {
+  flex: 1;
+  height: 3px;
+  border-radius: 99px;
+  background: var(--rule);
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.12);
+}
+
+.shoulder-pill {
   display: inline-flex;
+  align-items: center;
+  font-family: var(--pixel);
+  font-size: 10.5px;
+  padding: 2px 9px;
+  border-radius: 5px;
+  border: 1px solid var(--bezel);
+  border-bottom: 2px solid var(--key-shadow);
+  background: var(--surface);
+  color: var(--ink-soft);
+  transition: color 120ms ease, border-color 120ms ease;
+}
+
+a.shoulder-pill:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+/* Lower Touch Deck (inside .grid-band) */
+.ds-deck {
+  display: flex;
+  flex-direction: column;
   gap: 14px;
 }
 
-.artifacts-links a {
-  color: var(--ink-soft);
-}
-
-.artifacts-links a:hover {
-  color: var(--ink);
-  text-decoration: underline;
-}
-
-.artifacts-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 11px;
-}
-
-.artifact-card {
+/* 3DS Cartridge Highlight Banner */
+.cart-banner {
   display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 12px 13px;
-  border-radius: 14px;
-  background: var(--well);
-  border: 1px solid var(--well-border);
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  padding: 12px 15px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--bezel);
   box-shadow:
-    0 0 0 1px var(--well-outline),
-    0 6px 16px -12px rgba(0, 0, 0, 0.18);
-  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), border-color 120ms ease, box-shadow 140ms ease;
+    inset 0 1px 0 var(--bezel-hi),
+    0 2px 0 var(--key-shadow);
 }
 
-.artifact-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--ink);
-  box-shadow:
-    0 0 0 1px var(--ink),
-    0 10px 20px -14px rgba(0, 0, 0, 0.24);
+.cart-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 1;
 }
 
-.artifact-card-top {
+.cart-slot {
+  font-family: var(--mono);
+  font-stretch: 62.5%;
+  font-weight: 700;
+  font-size: 12.5px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.cart-copy {
+  min-width: 0;
+}
+
+.cart-title {
+  font-family: var(--pixel);
+  font-size: 15px;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.cart-desc {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.45;
+  margin-top: 2px;
+}
+
+.cart-actions {
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
-.artifact-num {
-  font-family: var(--mono);
-  font-weight: 700;
-  font-stretch: 62.5%;
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  color: var(--muted);
+.hw-link {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--pixel);
+  font-size: 11.5px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--bezel);
+  border-bottom: 2px solid var(--key-shadow);
+  background: var(--bg);
+  color: var(--ink);
+  transition: transform 80ms ease, border-color 120ms ease;
 }
 
-.artifact-badge {
-  width: 24px;
-  height: 24px;
-  border-radius: 7px;
+.hw-link:hover {
+  border-color: var(--ink);
+}
+
+.hw-link:active {
+  transform: translateY(1px);
+  border-bottom-width: 1px;
+}
+
+/* 6 Tactile 3DS Cartridge Tiles */
+.tile-deck {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 11px;
+}
+
+.ds-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 12px 8px 10px;
+  border-radius: 13px;
+  background: var(--surface);
+  border: 1px solid var(--bezel);
+  border-bottom: 3px solid var(--key-shadow);
+  color: var(--ink);
+  transition: transform 90ms ease, border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.ds-tile:hover {
+  transform: translateY(-2px);
+  border-color: var(--ink);
+}
+
+.ds-tile.is-selected {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 28%, transparent);
+}
+
+.ds-tile:active {
+  transform: translateY(1px);
+  border-bottom-width: 1px;
+}
+
+.ds-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 11px;
   display: grid;
   place-items: center;
-  flex-shrink: 0;
   border: 1px solid var(--tile-border);
 }
 
-.artifact-card-top .hl-pill {
-  margin-left: auto;
-}
-
-.artifact-card-title {
-  font-family: var(--mono);
-  font-size: 13px;
-  font-weight: 500;
+.ds-label {
+  font-family: var(--pixel);
+  font-size: 12px;
   color: var(--ink);
-  letter-spacing: -0.01em;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
 }
 
-.artifact-card-desc {
-  font-size: 12.5px;
-  line-height: 1.42;
+.ds-idx {
+  font-family: var(--mono);
+  font-stretch: 62.5%;
+  font-weight: 700;
+  font-size: 10px;
   color: var(--muted);
+  letter-spacing: 0.08em;
 }
 
-/* Centered socials strip (landing) */
+/* Centered 3DS Home Dock Socials */
 .socials-strip {
-  padding: 28px 0 10px;
+  padding: 24px 0 8px;
 }
 
-.socials-centered {
+.dock-socials {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -659,34 +880,36 @@ code {
   gap: 8px;
 }
 
-.social-chip {
+.dock-btn {
   display: inline-flex;
   align-items: center;
   gap: 5px;
   padding: 6px 12px;
-  border-radius: 999px;
-  background: var(--well);
-  border: 1px solid var(--well-outline);
-  font-family: var(--mono);
-  font-size: 11.5px;
+  border-radius: 9px;
+  background: var(--surface);
+  border: 1px solid var(--bezel);
+  border-bottom: 2px solid var(--key-shadow);
+  font-family: var(--pixel);
+  font-size: 12px;
   color: var(--ink-soft);
-  transition: border-color 120ms ease, color 120ms ease, transform 140ms ease;
+  transition: transform 90ms ease, color 120ms ease, border-color 120ms ease;
 }
 
-.social-chip span {
+.dock-btn span {
+  font-family: var(--mono);
   font-size: 10px;
   color: var(--muted);
-  transition: color 120ms ease;
 }
 
-.social-chip:hover {
-  border-color: var(--ink);
+.dock-btn:hover {
   color: var(--ink);
+  border-color: var(--ink);
   transform: translateY(-1px);
 }
 
-.social-chip:hover span {
-  color: var(--ink);
+.dock-btn:active {
+  transform: translateY(1px);
+  border-bottom-width: 1px;
 }
 
 /* Folder Trays */
@@ -1558,11 +1781,11 @@ html.is-stage-open {
 
 @media (max-width: 820px) {
   .showcase-split,
-  .optics-stage {
+  .ds-upper-grid {
     grid-template-columns: 1fr;
   }
-  .artifacts-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .tile-deck {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .gal-row {
     display: flex;
@@ -1578,8 +1801,11 @@ html.is-stage-open {
   }
 }
 
-@media (max-width: 560px) {
-  .artifacts-grid {
-    grid-template-columns: 1fr;
+@media (max-width: 480px) {
+  .tile-deck {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hinge-groove {
+    display: none;
   }
 }

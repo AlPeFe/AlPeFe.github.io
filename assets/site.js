@@ -39,25 +39,40 @@
       }, 3200);
     }
 
-    // 2. Folder tile live inspector
-    const tiName = document.getElementById('tiName');
-    const tiTag = document.getElementById('tiTag');
-    const tiDesc = document.getElementById('tiDesc');
-    const readout = document.getElementById('bandReadout');
+    // 2. 3DS Touch Deck cartridge inspector + legacy tile inspector
+    const cSlot = document.getElementById('cSlot');
+    const cTitle = document.getElementById('cTitle');
+    const cDesc = document.getElementById('cDesc');
+    const cPill = document.getElementById('cPill');
+    const cOpen = document.getElementById('cOpen');
+    const dsTiles = Array.from(document.querySelectorAll('.ds-tile'));
 
-    document.querySelectorAll('.app-tile').forEach((tile) => {
-      const show = () => {
-        if (tiName) tiName.textContent = tile.dataset.tileTitle || '';
-        if (tiDesc) tiDesc.textContent = tile.dataset.tileDesc || '';
-        if (tiTag) {
-          tiTag.textContent = tile.dataset.tileTag || '';
-          tiTag.className = `hl-pill hl-pill--${tile.dataset.tileColor || 'ink'}`;
+    if (dsTiles.length) {
+      const selectCart = (tile) => {
+        dsTiles.forEach((t) => t.classList.toggle('is-selected', t === tile));
+        if (cSlot) cSlot.textContent = tile.dataset.slot || '';
+        if (cTitle) cTitle.textContent = tile.dataset.title || '';
+        if (cDesc) cDesc.textContent = tile.dataset.desc || '';
+        if (cPill) {
+          cPill.textContent = tile.dataset.pill || '';
+          cPill.className = `hl-pill hl-pill--${tile.dataset.color || 'ink'}`;
         }
-        if (readout) readout.textContent = `inspecting // ${tile.dataset.tileTitle || ''}`;
+        if (cOpen) {
+          cOpen.setAttribute('href', tile.getAttribute('href') || '#');
+          if (tile.getAttribute('target') === '_blank') {
+            cOpen.setAttribute('target', '_blank');
+            cOpen.setAttribute('rel', 'noopener');
+          } else {
+            cOpen.removeAttribute('target');
+            cOpen.removeAttribute('rel');
+          }
+        }
       };
-      tile.addEventListener('mouseenter', show);
-      tile.addEventListener('focus', show);
-    });
+      dsTiles.forEach((tile) => {
+        tile.addEventListener('mouseenter', () => selectCart(tile));
+        tile.addEventListener('focus', () => selectCart(tile));
+      });
+    }
 
     // 3. Project filter pills (projects page)
     const pfBtns = Array.from(document.querySelectorAll('[data-pf]'));
@@ -89,6 +104,8 @@
             const meta = item.meta || 'Fujifilm X100VI';
             photoCaption.textContent = `Fig. ${pad2(i + 1)} — ${title} (${meta})`;
           }
+          const hudFrame = document.getElementById('hudFrame');
+          if (hudFrame) hudFrame.textContent = `FIG.${pad2(i + 1)} · X100VI`;
           stripDots.forEach((b) => b.classList.toggle('is-active', Number(b.dataset.frame) === i));
         };
         stripDots.forEach((b) => {
