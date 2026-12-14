@@ -79,10 +79,10 @@
       window.setTimeout(() => {
         root.classList.remove('is-booting');
         screen.remove();
-      }, 330);
+      }, 430);
     };
 
-    const t = window.setTimeout(finish, 1120);
+    const t = window.setTimeout(finish, 1650);
     const skip = () => {
       window.clearTimeout(t);
       finish();
