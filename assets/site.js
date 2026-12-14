@@ -62,7 +62,37 @@
     }
   };
 
+  const runBootSplash = () => {
+    const root = document.documentElement;
+    const screen = document.getElementById('bootScreen');
+    if (!root.classList.contains('is-booting') || !screen) {
+      root.classList.remove('is-booting');
+      return;
+    }
+
+    let done = false;
+    const finish = () => {
+      if (done) return;
+      done = true;
+      try { sessionStorage.setItem('alpefe_booted', '1'); } catch {}
+      screen.classList.add('is-exiting');
+      window.setTimeout(() => {
+        root.classList.remove('is-booting');
+        screen.remove();
+      }, 330);
+    };
+
+    const t = window.setTimeout(finish, 1120);
+    const skip = () => {
+      window.clearTimeout(t);
+      finish();
+    };
+    screen.addEventListener('click', skip, { once: true });
+    window.addEventListener('keydown', skip, { once: true });
+  };
+
   const mountPage = () => {
+    runBootSplash();
     if (tickerTimer) {
       window.clearInterval(tickerTimer);
       tickerTimer = 0;

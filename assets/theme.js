@@ -2,6 +2,15 @@
   const root = document.documentElement;
   root.classList.remove('no-js');
 
+  const path = location.pathname;
+  const isHome = path === '/' || path === '/index.html';
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  try {
+    if (isHome && !reduced && !sessionStorage.getItem('alpefe_booted')) {
+      root.classList.add('is-booting');
+    }
+  } catch {}
+
   const stored = localStorage.getItem('theme');
   if (stored === 'light' || stored === 'dark') {
     root.dataset.theme = stored;
