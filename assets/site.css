@@ -21,26 +21,10 @@
 }
 
 @font-face {
-  font-family: 'ArkPixel';
-  src: url('fonts/ark-pixel-12px-latin.woff2') format('woff2');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
   font-family: 'OpenMono';
   src: url('fonts/OpenMono-Medium.woff2') format('woff2');
   font-weight: 500;
   font-stretch: 100%;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'ArkPixel';
-  src: url('fonts/ark-pixel-12px-latin.woff2') format('woff2');
-  font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
@@ -55,26 +39,10 @@
 }
 
 @font-face {
-  font-family: 'ArkPixel';
-  src: url('fonts/ark-pixel-12px-latin.woff2') format('woff2');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
   font-family: 'OpenMono';
   src: url('fonts/OpenMono-CondensedBold.woff2') format('woff2');
   font-weight: 700;
   font-stretch: 75%;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'ArkPixel';
-  src: url('fonts/ark-pixel-12px-latin.woff2') format('woff2');
-  font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
@@ -139,57 +107,57 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #161715;
-    --band-bg: #111210;
-    --grid-line: rgba(235, 236, 230, 0.055);
-    --well: rgba(34, 36, 32, 0.78);
-    --well-border: rgba(255, 255, 255, 0.08);
-    --well-outline: rgba(235, 236, 230, 0.14);
-    --surface: #20221e;
-    --note-bg: #22211b;
-    --note-line: rgba(224, 198, 122, 0.15);
-    --bezel: rgba(235, 236, 230, 0.15);
-    --bezel-hi: rgba(255, 255, 255, 0.07);
-    --key-shadow: #0a0b09;
+    --bg: #141513;
+    --band-bg: #10110f;
+    --grid-line: rgba(242, 243, 237, 0.07);
+    --well: rgba(38, 40, 36, 0.92);
+    --well-border: rgba(242, 243, 237, 0.14);
+    --well-outline: rgba(242, 243, 237, 0.22);
+    --surface: #232521;
+    --note-bg: #26251d;
+    --note-line: rgba(240, 214, 146, 0.24);
+    --bezel: rgba(242, 243, 237, 0.24);
+    --bezel-hi: rgba(255, 255, 255, 0.11);
+    --key-shadow: #080907;
     --led: #49d18e;
     --accent: #f2b8d8;
-    --tile-bg: #1d1f1c;
-    --tile-border: rgba(235, 236, 230, 0.14);
-    --ink: #e8e9e3;
-    --ink-soft: #b6b8b0;
-    --muted: #82857c;
-    --rule: rgba(235, 236, 230, 0.12);
-    --rule-strong: rgba(235, 236, 230, 0.24);
-    --hover: rgba(235, 236, 230, 0.045);
-    --pill-ink-bg: #e8e9e3;
+    --tile-bg: #252723;
+    --tile-border: rgba(242, 243, 237, 0.2);
+    --ink: #f4f5f0;
+    --ink-soft: #d2d4cc;
+    --muted: #a6a99f;
+    --rule: rgba(242, 243, 237, 0.18);
+    --rule-strong: rgba(242, 243, 237, 0.34);
+    --hover: rgba(242, 243, 237, 0.08);
+    --pill-ink-bg: #f4f5f0;
     --pill-ink-ink: #141513;
   }
 }
 
 :root[data-theme="dark"] {
-  --bg: #161715;
-  --band-bg: #111210;
-  --grid-line: rgba(235, 236, 230, 0.055);
-  --well: rgba(34, 36, 32, 0.78);
-  --well-border: rgba(255, 255, 255, 0.08);
-  --well-outline: rgba(235, 236, 230, 0.14);
-  --surface: #20221e;
-  --note-bg: #22211b;
-  --note-line: rgba(224, 198, 122, 0.15);
-  --bezel: rgba(235, 236, 230, 0.15);
-  --bezel-hi: rgba(255, 255, 255, 0.07);
-  --key-shadow: #0a0b09;
+  --bg: #141513;
+  --band-bg: #10110f;
+  --grid-line: rgba(242, 243, 237, 0.07);
+  --well: rgba(38, 40, 36, 0.92);
+  --well-border: rgba(242, 243, 237, 0.14);
+  --well-outline: rgba(242, 243, 237, 0.22);
+  --surface: #232521;
+  --note-bg: #26251d;
+  --note-line: rgba(240, 214, 146, 0.24);
+  --bezel: rgba(242, 243, 237, 0.24);
+  --bezel-hi: rgba(255, 255, 255, 0.11);
+  --key-shadow: #080907;
   --led: #49d18e;
   --accent: #f2b8d8;
-  --tile-bg: #1d1f1c;
-  --tile-border: rgba(235, 236, 230, 0.14);
-  --ink: #e8e9e3;
-  --ink-soft: #b6b8b0;
-  --muted: #82857c;
-  --rule: rgba(235, 236, 230, 0.12);
-  --rule-strong: rgba(235, 236, 230, 0.24);
-  --hover: rgba(235, 236, 230, 0.045);
-  --pill-ink-bg: #e8e9e3;
+  --tile-bg: #252723;
+  --tile-border: rgba(242, 243, 237, 0.2);
+  --ink: #f4f5f0;
+  --ink-soft: #d2d4cc;
+  --muted: #a6a99f;
+  --rule: rgba(242, 243, 237, 0.18);
+  --rule-strong: rgba(242, 243, 237, 0.34);
+  --hover: rgba(242, 243, 237, 0.08);
+  --pill-ink-bg: #f4f5f0;
   --pill-ink-ink: #141513;
 }
 

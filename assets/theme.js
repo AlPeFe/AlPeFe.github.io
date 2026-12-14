@@ -13,6 +13,7 @@
 
   const syncUi = () => {
     const dark = isDark();
+    root.style.colorScheme = dark ? 'dark' : 'light';
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.content = dark ? '#141513' : '#d9dad3';
     document.querySelectorAll('.theme-btn').forEach((btn) => {
