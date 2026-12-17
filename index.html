@@ -34,7 +34,7 @@
 <link rel="alternate" type="application/atom+xml" title="alpefe notes" href="/feed.xml">
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
 <link rel="alternate icon" href="favicon.ico?v=2">
-<link rel="stylesheet" href="assets/site.css?v=55">
+<link rel="stylesheet" href="assets/site.css?v=56">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -70,7 +70,7 @@
 </script>
 <script src="assets/theme.js?v=5"></script>
 <script src="assets/nav.js" defer></script>
-<script src="assets/site.js?v=11" defer></script>
+<script src="assets/site.js?v=12" defer></script>
 </head>
 <body>
 
@@ -134,7 +134,7 @@
   </header>
 
   <main>
-    <section class="ds-upper" aria-label="Introduction and 3D desk">
+    <section class="ds-upper" aria-label="Introduction and optics">
       <div class="col-wide ds-upper-grid">
         <div class="ds-hero-col">
           <div class="hero-leader" aria-hidden="true">
@@ -153,12 +153,37 @@
           </p>
         </div>
 
-        <div class="char-frame">
-          <div class="char-stage" id="polaperStage" aria-label="Interactive 3D studio diorama of Polaper working and drinking coffee. Drag to rotate, click to greet.">
-            <div class="char-mount" id="polaperMount"></div>
-            <div class="char-bubble" id="polaperBubble" aria-live="polite">coding...</div>
-            <div class="char-status" id="polaperStatus">loading 3d...</div>
-            <div class="char-hint" aria-hidden="true">DRAG / CLICK</div>
+        <div class="screen-frame">
+          <a href="photos/" class="screen-viewport" aria-label="Open photography gallery">
+            <img
+              id="heroPhoto"
+              src="https://photos.alpefe.me/media/8f6190ca89af_grid.webp"
+              alt="Green train window film photograph"
+              loading="eager"
+              decoding="async"
+              onerror="this.onerror=null;this.src='assets/photo-placeholder.svg'"
+            >
+            <div class="screen-hud" aria-hidden="true">
+              <div class="screen-hud-top">
+                <span id="hudFrame">FIG.01 &middot; X100VI</span>
+                <span>CUSTOM RECIPES</span>
+              </div>
+              <div class="screen-hud-bot">
+                <span id="photoCaption">Fig. 01 &mdash; F1000002 (Fuji Photo Film Co., Ltd. SP-3000)</span>
+                <span><span id="frameCount">162</span> FRAMES</span>
+              </div>
+            </div>
+          </a>
+
+          <div class="screen-controls">
+            <div class="frame-pills" role="group" aria-label="Select featured photo">
+              <button type="button" class="strip-dot is-active" data-frame="0">01</button>
+              <button type="button" class="strip-dot" data-frame="1">02</button>
+              <button type="button" class="strip-dot" data-frame="2">03</button>
+              <button type="button" class="strip-dot" data-frame="3">04</button>
+              <button type="button" class="strip-dot" data-frame="4">05</button>
+            </div>
+            <a href="photos/" class="screen-gallery-link">gallery &nearr;</a>
           </div>
         </div>
       </div>
