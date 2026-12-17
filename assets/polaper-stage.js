@@ -212,11 +212,9 @@ export function mountPolaperStage(stageEl) {
   rim.position.set(-2.5, 2.2, -2.0);
   scene.add(rim);
 
-  const isDark = () => document.documentElement.dataset.theme === 'dark';
-
   const pad = new THREE.Mesh(
     new THREE.CylinderGeometry(0.68, 0.72, 0.04, 32),
-    new THREE.MeshStandardMaterial({ color: isDark() ? 0x262824 : 0xc8cac2, roughness: 0.85 })
+    new THREE.MeshStandardMaterial({ color: 0xc8cac2, roughness: 0.85 })
   );
   pad.position.y = -0.02;
   pad.receiveShadow = true;
@@ -224,20 +222,12 @@ export function mountPolaperStage(stageEl) {
 
   const shadowPlane = new THREE.Mesh(
     new THREE.PlaneGeometry(3, 3),
-    new THREE.ShadowMaterial({ opacity: isDark() ? 0.45 : 0.22 })
+    new THREE.ShadowMaterial({ opacity: 0.22 })
   );
   shadowPlane.rotation.x = -Math.PI / 2;
   shadowPlane.position.y = 0.001;
   shadowPlane.receiveShadow = true;
   scene.add(shadowPlane);
-
-  const syncTheme = () => {
-    const d = isDark();
-    pad.material.color.setHex(d ? 0x262824 : 0xc8cac2);
-    shadowPlane.material.opacity = d ? 0.45 : 0.22;
-  };
-  const themeObs = new MutationObserver(syncTheme);
-  themeObs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
   const { deskGroup, steamPuffs } = buildDeskGroup();
 
@@ -461,7 +451,6 @@ export function mountPolaperStage(stageEl) {
   return () => {
     disposed = true;
     cancelAnimationFrame(rafId);
-    themeObs.disconnect();
     window.removeEventListener('pointermove', onWindowMove);
     window.removeEventListener('resize', resize);
     stageEl.removeEventListener('pointerdown', onDown);

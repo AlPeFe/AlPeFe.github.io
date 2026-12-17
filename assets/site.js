@@ -294,7 +294,7 @@
       if (btnNext) btnNext.onclick = () => { playSfx('tap'); selectIdx(curIdx + 1); };
     }
 
-    // Global keyboard shortcuts (1-7 nav, arrows on home, T theme, M sfx)
+    // Global keyboard shortcuts (1-7 nav, arrows on home, M sfx)
     keyHandler = (e) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
@@ -312,9 +312,6 @@
         if (target && !target.classList.contains('is-active')) {
           target.click();
         }
-      } else if (e.key === 't' || e.key === 'T') {
-        const tb = document.querySelector('.theme-btn');
-        if (tb) { tb.click(); playSfx('tap'); }
       } else if (e.key === 'm' || e.key === 'M') {
         const sb = document.querySelector('.sfx-btn');
         if (sb) sb.click();
@@ -337,7 +334,7 @@
     const polaperStage = document.getElementById('polaperStage');
     if (polaperStage) {
       const myToken = stageToken;
-      import('/assets/polaper-stage.js?v=1')
+      import('/assets/polaper-stage.js?v=2')
         .then((mod) => {
           if (myToken !== stageToken || !document.body.contains(polaperStage)) return;
           stageCleanup = mod.mountPolaperStage(polaperStage);
