@@ -1,9 +1,10 @@
 (() => {
   let tickerTimer = 0;
   let clockTimer = 0;
-  let cachedPhotos = null;
   let keyHandler = null;
   let audioCtx = null;
+  let stageCleanup = null;
+  let stageToken = 0;
 
   const isSfxOn = () => {
     try { return localStorage.getItem('sfx') === 'on'; } catch { return false; }
@@ -75,12 +76,6 @@
   };
 
   const pad2 = (n) => String(n).padStart(2, '0');
-
-  const resolveMedia = (item) => {
-    const raw = (item && (item.thumb || item.grid || item.src)) || 'assets/photo-placeholder.svg';
-    if (/^https?:\/\//.test(raw) || raw.startsWith('/') || raw.startsWith('../')) return raw;
-    return `https://photos.alpefe.me/${raw.replace(/^\.\//, '')}`;
-  };
 
   const ICONS = {
     fuji: '<svg viewBox="0 0 32 32" width="22" height="22" fill="none"><rect x="4" y="8" width="24" height="17" rx="3" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="16.5" r="5" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="12" r="1.4" fill="currentColor"/></svg>',
@@ -176,6 +171,11 @@
       window.removeEventListener('keydown', keyHandler);
       keyHandler = null;
     }
+    if (stageCleanup) {
+      stageCleanup();
+      stageCleanup = null;
+    }
+    stageToken += 1;
 
     // 0. Keitai live clock + SFX toggle
     updateClock();
@@ -333,52 +333,19 @@
       });
     });
 
-    // 4. Landing 5-frame Fuji X100VI reel (with crossfade)
-    const heroPhoto = document.getElementById('heroPhoto');
-    const photoCaption = document.getElementById('photoCaption');
-    const frameCount = document.getElementById('frameCount');
-    const stripDots = Array.from(document.querySelectorAll('[data-frame]'));
-
-    if (heroPhoto && stripDots.length) {
-      const applyPhotos = (list) => {
-        if (!Array.isArray(list) || !list.length) return;
-        if (frameCount) frameCount.textContent = String(list.length);
-        const setFrame = (i) => {
-          const item = list[i];
-          if (!item) return;
-          heroPhoto.classList.add('is-fading');
-          window.setTimeout(() => {
-            heroPhoto.src = resolveMedia(item);
-            if (photoCaption) {
-              const title = item.title || item.id || `Frame ${pad2(i + 1)}`;
-              const meta = item.meta || 'Fujifilm X100VI';
-              photoCaption.textContent = `Fig. ${pad2(i + 1)} — ${title} (${meta})`;
-            }
-            const hudFrame = document.getElementById('hudFrame');
-            if (hudFrame) hudFrame.textContent = `FIG.${pad2(i + 1)} · X100VI`;
-            heroPhoto.classList.remove('is-fading');
-          }, 90);
-          stripDots.forEach((b) => b.classList.toggle('is-active', Number(b.dataset.frame) === i));
-        };
-        stripDots.forEach((b) => {
-          b.onclick = () => { playSfx('shutter'); setFrame(Number(b.dataset.frame)); };
+    // 4. Interactive 3D character stage on landing
+    const polaperStage = document.getElementById('polaperStage');
+    if (polaperStage) {
+      const myToken = stageToken;
+      import('/assets/polaper-stage.js?v=1')
+        .then((mod) => {
+          if (myToken !== stageToken || !document.body.contains(polaperStage)) return;
+          stageCleanup = mod.mountPolaperStage(polaperStage);
+        })
+        .catch(() => {
+          const st = document.getElementById('polaperStatus');
+          if (st) st.textContent = '3d offline';
         });
-      };
-
-      if (cachedPhotos) {
-        applyPhotos(cachedPhotos);
-      } else {
-        fetch('https://photos.alpefe.me/photos.json')
-          .then((r) => (r.ok ? r.json() : Promise.reject()))
-          .then((data) => {
-            const list = Array.isArray(data) ? data : (data.photos || []);
-            if (list.length) {
-              cachedPhotos = list;
-              applyPhotos(list);
-            }
-          })
-          .catch(() => {});
-      }
     }
 
     updateScrollMeter();

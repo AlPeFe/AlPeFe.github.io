@@ -799,6 +799,102 @@ html.is-booting .boot-screen.is-exiting {
   flex-shrink: 0;
 }
 
+/* Recessed 3DS Top Screen for 3D Character Stage */
+.char-frame {
+  padding: 10px;
+  border-radius: 16px;
+  background: var(--well);
+  border: 1px solid var(--bezel);
+  box-shadow:
+    inset 0 1px 0 var(--bezel-hi),
+    0 8px 20px -14px rgba(0, 0, 0, 0.24);
+  backdrop-filter: blur(6px);
+}
+
+.char-stage {
+  position: relative;
+  height: 268px;
+  border-radius: 10px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 82%, color-mix(in srgb, var(--accent) 16%, transparent) 0%, transparent 62%),
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
+    var(--bg);
+  background-size: 100% 100%, 24px 24px, 24px 24px, 100% 100%;
+  border: 1px solid var(--bezel);
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.08);
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.char-stage:active {
+  cursor: grabbing;
+}
+
+.char-mount {
+  position: absolute;
+  inset: 0;
+}
+
+.char-mount canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.char-bubble {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 5px 10px;
+  border-radius: 9px;
+  background: var(--surface);
+  border: 1px solid var(--bezel);
+  font-family: var(--pixel);
+  font-size: 11px;
+  color: var(--ink);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+  pointer-events: none;
+}
+
+.char-status {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--pixel);
+  font-size: 11px;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.char-name {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  border: 1px solid var(--bezel);
+  font-family: var(--pixel);
+  font-size: 10px;
+  color: var(--ink);
+  pointer-events: none;
+}
+
+.char-hint {
+  position: absolute;
+  bottom: 11px;
+  right: 11px;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  pointer-events: none;
+}
+
 /* Recessed 3DS Top Screen for Optics */
 .screen-frame {
   padding: 10px;
