@@ -415,15 +415,6 @@ code {
   transition: color 120ms ease, border-color 120ms ease, background-color 120ms ease, transform 90ms ease;
 }
 
-.softkey-nav a .sk-num {
-  font-family: var(--mono);
-  font-stretch: 62.5%;
-  font-weight: 700;
-  font-size: 9.5px;
-  color: var(--muted);
-  opacity: 0.72;
-}
-
 .softkey-nav a .sk-ic {
   display: inline-flex;
   align-items: center;
@@ -464,11 +455,6 @@ code {
 }
 
 .softkey-nav a.is-active .sk-ic {
-  color: var(--accent);
-  opacity: 1;
-}
-
-.softkey-nav a.is-active .sk-num {
   color: var(--accent);
   opacity: 1;
 }
