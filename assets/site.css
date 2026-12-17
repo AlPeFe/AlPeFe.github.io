@@ -424,9 +424,31 @@ code {
   opacity: 0.72;
 }
 
+.softkey-nav a .sk-ic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  opacity: 0.76;
+  transition: color 120ms ease, opacity 120ms ease, transform 120ms ease;
+}
+
+.softkey-nav a .sk-ic svg {
+  display: block;
+  width: 14px;
+  height: 14px;
+}
+
 .softkey-nav a:hover {
   color: var(--ink);
   background: var(--hover);
+}
+
+.softkey-nav a:hover .sk-ic {
+  opacity: 1;
+  transform: translateY(-1px);
 }
 
 .softkey-nav a:active {
@@ -439,6 +461,11 @@ code {
   border-color: var(--accent);
   border-bottom: 2px solid var(--key-shadow);
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 24%, transparent);
+}
+
+.softkey-nav a.is-active .sk-ic {
+  color: var(--accent);
+  opacity: 1;
 }
 
 .softkey-nav a.is-active .sk-num {
