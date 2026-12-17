@@ -334,7 +334,7 @@
     const polaperStage = document.getElementById('polaperStage');
     if (polaperStage) {
       const myToken = stageToken;
-      import('/assets/polaper-stage.js?v=2')
+      import('/assets/polaper-stage.js?v=3')
         .then((mod) => {
           if (myToken !== stageToken || !document.body.contains(polaperStage)) return;
           stageCleanup = mod.mountPolaperStage(polaperStage);
