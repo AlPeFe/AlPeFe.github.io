@@ -348,12 +348,256 @@
     updateScrollMeter();
   };
 
+  let bgStarted = false;
+
+  const initDynamicBg = () => {
+    if (bgStarted || !document.body) return;
+    bgStarted = true;
+
+    const canvas = document.createElement('canvas');
+    canvas.id = 'bgCanvas';
+    canvas.className = 'bg-canvas';
+    canvas.setAttribute('aria-hidden', 'true');
+    document.body.prepend(canvas);
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let w = 0;
+    let h = 0;
+    let dpr = 1;
+    let px = 0;
+    let py = 0;
+    let tx = 0;
+    let ty = 0;
+
+    const resize = () => {
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      w = window.innerWidth;
+      h = window.innerHeight;
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resize();
+
+    // Seeded 3DS / Keitai geometric motes (wireframe cubes, 3x3 micro-matrices, rounded tiles, plus marks)
+    const kinds = ['cube', 'matrix', 'tile', 'plus'];
+    const motes = Array.from({ length: 18 }, (_, i) => ({
+      kind: kinds[i % kinds.length],
+      x: ((i * 197 + 43) % 1000) / 1000,
+      y: ((i * 313 + 71) % 1000) / 1000,
+      size: 14 + (i % 5) * 6,
+      vx: ((i % 2 === 0 ? 1 : -1) * (2.5 + (i % 4) * 1.4)) / 1000,
+      vy: -(3.2 + (i % 5) * 1.6) / 1000,
+      rot: (i * 0.7) % (Math.PI * 2),
+      vrot: (i % 2 === 0 ? 1 : -1) * (0.12 + (i % 3) * 0.06),
+      depth: 0.35 + (i % 4) * 0.22,
+      pink: i % 4 === 0
+    }));
+
+    // Subtle grid intersection pulses
+    const pulses = Array.from({ length: 7 }, (_, i) => ({
+      gx: (i * 5 + 3) % 24,
+      gy: (i * 3 + 2) % 16,
+      phase: (i * 0.17) % 1,
+      speed: 0.14 + (i % 3) * 0.04
+    }));
+
+    const drawIsoCube = (x, y, r, angle, stroke) => {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(angle);
+      ctx.strokeStyle = stroke;
+      ctx.lineWidth = 1;
+      const pts = [];
+      for (let i = 0; i < 6; i++) {
+        const a = (Math.PI / 3) * i - Math.PI / 6;
+        pts.push([Math.cos(a) * r, Math.sin(a) * r]);
+      }
+      ctx.beginPath();
+      ctx.moveTo(pts[0][0], pts[0][1]);
+      for (let i = 1; i < 6; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+      ctx.closePath();
+      // Inner isometric Y-edges
+      for (let i = 0; i < 6; i += 2) {
+        ctx.moveTo(0, 0);
+        ctx.lineTo(pts[i][0], pts[i][1]);
+      }
+      ctx.stroke();
+      ctx.restore();
+    };
+
+    const drawMatrix = (x, y, s, angle, alpha) => {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(angle * 0.35);
+      const step = s * 0.36;
+      const dot = Math.max(2, s * 0.16);
+      for (let r = -1; r <= 1; r++) {
+        for (let c = -1; c <= 1; c++) {
+          const isPink = (r === -1 && c === 1) || (r === 0 && c === 0);
+          ctx.fillStyle = isPink
+            ? `rgba(207, 124, 166, ${(alpha * 1.65).toFixed(3)})`
+            : `rgba(27, 28, 25, ${alpha.toFixed(3)})`;
+          ctx.fillRect(c * step - dot / 2, r * step - dot / 2, dot, dot);
+        }
+      }
+      ctx.restore();
+    };
+
+    const drawTile = (x, y, s, angle, stroke) => {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(angle);
+      ctx.strokeStyle = stroke;
+      ctx.lineWidth = 1;
+      const hs = s * 0.65;
+      const rad = 4;
+      ctx.beginPath();
+      ctx.roundRect(-hs, -hs, hs * 2, hs * 2, rad);
+      ctx.stroke();
+      ctx.restore();
+    };
+
+    const drawPlus = (x, y, s, angle, stroke) => {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(angle);
+      ctx.strokeStyle = stroke;
+      ctx.lineWidth = 1.25;
+      const arm = s * 0.45;
+      ctx.beginPath();
+      ctx.moveTo(-arm, 0); ctx.lineTo(arm, 0);
+      ctx.moveTo(0, -arm); ctx.lineTo(0, arm);
+      ctx.stroke();
+      ctx.restore();
+    };
+
+    const renderFrame = (t, dt) => {
+      ctx.clearRect(0, 0, w, h);
+
+      // Smooth pointer parallax
+      px += (tx - px) * 0.05;
+      py += (ty - py) * 0.05;
+      const scrollOff = (window.scrollY || 0) * 0.18;
+
+      // 1. Soft breathing tonal washes (warm ivory + subtle pale pink)
+      const g1x = w * (0.24 + Math.sin(t * 0.14) * 0.08) + px * 18;
+      const g1y = h * (0.22 + Math.cos(t * 0.11) * 0.07) + py * 14;
+      const grad1 = ctx.createRadialGradient(g1x, g1y, 10, g1x, g1y, Math.max(w, h) * 0.52);
+      grad1.addColorStop(0, 'rgba(246, 246, 240, 0.34)');
+      grad1.addColorStop(1, 'rgba(246, 246, 240, 0)');
+      ctx.fillStyle = grad1;
+      ctx.fillRect(0, 0, w, h);
+
+      const g2x = w * (0.78 + Math.cos(t * 0.12) * 0.08) - px * 22;
+      const g2y = h * (0.68 + Math.sin(t * 0.15) * 0.08) - py * 16;
+      const grad2 = ctx.createRadialGradient(g2x, g2y, 10, g2x, g2y, Math.max(w, h) * 0.46);
+      grad2.addColorStop(0, 'rgba(207, 124, 166, 0.10)');
+      grad2.addColorStop(1, 'rgba(207, 124, 166, 0)');
+      ctx.fillStyle = grad2;
+      ctx.fillRect(0, 0, w, h);
+
+      // 2. Subtle drifting 48px architectural grid
+      const cell = 48;
+      const ox = ((-px * 10 + t * 3.5) % cell + cell) % cell;
+      const oy = ((-py * 8 - scrollOff) % cell + cell) % cell;
+      ctx.strokeStyle = 'rgba(27, 28, 25, 0.042)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (let x = ox; x < w; x += cell) {
+        const rx = Math.round(x) + 0.5;
+        ctx.moveTo(rx, 0);
+        ctx.lineTo(rx, h);
+      }
+      for (let y = oy; y < h; y += cell) {
+        const ry = Math.round(y) + 0.5;
+        ctx.moveTo(0, ry);
+        ctx.lineTo(w, ry);
+      }
+      ctx.stroke();
+
+      // 3. Soft pale-pink grid intersection blips
+      const cols = Math.max(4, Math.ceil(w / cell));
+      const rows = Math.max(4, Math.ceil(h / cell));
+      pulses.forEach((p) => {
+        if (!reduced) {
+          p.phase += dt * p.speed;
+          if (p.phase >= 1) {
+            p.phase = 0;
+            p.gx = Math.floor(Math.random() * cols);
+            p.gy = Math.floor(Math.random() * rows);
+          }
+        }
+        const a = Math.sin(p.phase * Math.PI) * 0.34;
+        if (a <= 0.01) return;
+        const x = ox + (p.gx % cols) * cell;
+        const y = oy + (p.gy % rows) * cell;
+        ctx.strokeStyle = `rgba(207, 124, 166, ${a.toFixed(3)})`;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(x - 4, y); ctx.lineTo(x + 4, y);
+        ctx.moveTo(x, y - 4); ctx.lineTo(x, y + 4);
+        ctx.stroke();
+      });
+
+      // 4. Floating 3DS geometric motes
+      motes.forEach((m) => {
+        if (!reduced) {
+          m.x = (m.x + m.vx * dt + 1.1) % 1.1;
+          m.y = (m.y + m.vy * dt + 1.1) % 1.1;
+          m.rot += m.vrot * dt;
+        }
+        const mx = (m.x - 0.05) * w + px * 26 * m.depth;
+        const my = (m.y - 0.05) * h + py * 20 * m.depth - (scrollOff * m.depth * 0.35) % (h + 120);
+        const yWrap = ((my % (h + 120)) + (h + 120)) % (h + 120) - 60;
+        const alpha = 0.085 + m.depth * 0.06;
+        const stroke = m.pink
+          ? `rgba(207, 124, 166, ${(alpha * 1.85).toFixed(3)})`
+          : `rgba(27, 28, 25, ${alpha.toFixed(3)})`;
+
+        if (m.kind === 'cube') drawIsoCube(mx, yWrap, m.size, m.rot, stroke);
+        else if (m.kind === 'matrix') drawMatrix(mx, yWrap, m.size, m.rot, alpha);
+        else if (m.kind === 'tile') drawTile(mx, yWrap, m.size, m.rot, stroke);
+        else drawPlus(mx, yWrap, m.size, m.rot, stroke);
+      });
+    };
+
+    window.addEventListener('resize', resize, { passive: true });
+    window.addEventListener('pointermove', (e) => {
+      tx = (e.clientX / Math.max(1, w) - 0.5) * 2;
+      ty = (e.clientY / Math.max(1, h) - 0.5) * 2;
+    }, { passive: true });
+
+    if (reduced) {
+      renderFrame(0, 0);
+      return;
+    }
+
+    let last = performance.now();
+    const tick = (now) => {
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      if (!document.hidden) {
+        renderFrame(now / 1000, dt);
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+
   window.addEventListener('scroll', updateScrollMeter, { passive: true });
   window.addEventListener('pjax:swap', mountPage);
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', mountPage, { once: true });
+    document.addEventListener('DOMContentLoaded', () => {
+      initDynamicBg();
+      mountPage();
+    }, { once: true });
   } else {
+    initDynamicBg();
     mountPage();
   }
 })();
