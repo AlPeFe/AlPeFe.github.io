@@ -224,11 +224,12 @@ code {
 
 .wrap main {
   flex: 1;
-  transition: opacity 130ms ease;
+  transition: opacity 150ms ease, transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .wrap.is-swapping main {
   opacity: 0;
+  transform: translateY(4px);
 }
 
 .col-narrow {
@@ -250,11 +251,13 @@ code {
 }
 
 /* ==========================================================================
-   HEADER
+   HEADER — KEITAI / HANDHELD SYSTEM BAR (UNIFIED WIDTH ACROSS ALL PAGES)
    ========================================================================== */
 
 .site-header {
-  padding: 30px 0 14px;
+  padding: 16px 0 12px;
+  border-bottom: 1px solid var(--rule);
+  background: color-mix(in srgb, var(--well) 72%, transparent);
 }
 
 .header-inner {
@@ -262,7 +265,7 @@ code {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px 18px;
+  gap: 10px 16px;
 }
 
 .id-lockup {
@@ -306,66 +309,189 @@ code {
   color: var(--muted);
 }
 
+.route-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  border-radius: 5px;
+  background: var(--surface);
+  border: 1px solid var(--bezel);
+  font-family: var(--mono);
+  font-stretch: 62.5%;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+}
+
+.route-badge::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
 .header-right {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 12px;
+  gap: 8px 10px;
 }
 
-.main-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  font-family: var(--pixel);
-  font-size: 12px;
-}
-
-.main-nav a {
-  color: var(--muted);
-  padding: 4px 9px;
+.keitai-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 9px;
   border-radius: 6px;
-  border: 1px solid transparent;
-  transition: color 120ms ease, border-color 120ms ease, background-color 120ms ease;
-}
-
-.main-nav a:hover {
-  color: var(--ink);
-}
-
-.main-nav a.is-active {
-  color: var(--ink);
   background: var(--surface);
-  border-color: var(--bezel);
-  box-shadow: inset 0 1px 0 var(--bezel-hi), 0 1px 0 var(--key-shadow);
+  border: 1px solid var(--bezel);
+  font-family: var(--pixel);
+  font-size: 11px;
+  color: var(--ink-soft);
 }
 
-.theme-btn {
+.sig-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 10px;
+}
+
+.sig-bars i {
+  display: block;
+  width: 2.5px;
+  border-radius: 1px;
+  background: var(--ink-soft);
+}
+
+.sig-bars i:nth-child(1) { height: 3px; }
+.sig-bars i:nth-child(2) { height: 5px; }
+.sig-bars i:nth-child(3) { height: 7.5px; }
+.sig-bars i:nth-child(4) { height: 10px; background: var(--accent); }
+
+.sys-colon {
+  animation: blink 1.1s steps(1) infinite;
+}
+
+.theme-btn,
+.sfx-btn {
   appearance: none;
   border: 1px solid var(--bezel);
   border-bottom: 2px solid var(--key-shadow);
   background: var(--surface);
   color: var(--ink-soft);
   font-family: var(--pixel);
-  font-size: 11.5px;
-  padding: 4px 10px;
+  font-size: 11px;
+  padding: 4px 9px;
   border-radius: 6px;
   cursor: pointer;
   transition: transform 80ms ease, border-color 120ms ease, color 120ms ease;
 }
 
-.theme-btn:hover {
+.theme-btn:hover,
+.sfx-btn:hover {
   border-color: var(--ink);
   color: var(--ink);
 }
 
-.theme-btn:active {
+.theme-btn:active,
+.sfx-btn:active {
   transform: translateY(1px);
   border-bottom-width: 1px;
 }
 
-.no-js .theme-btn {
+.sfx-btn.is-on {
+  border-color: var(--accent);
+  color: var(--ink);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 24%, transparent);
+}
+
+.no-js .theme-btn,
+.no-js .sfx-btn {
   display: none;
+}
+
+/* ==========================================================================
+   KEITAI SOFTKEY DOCK (INTEGRATED NAVIGATION ACROSS ALL PAGES)
+   ========================================================================== */
+
+.softkey-dock {
+  position: fixed;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  z-index: 150;
+  max-width: calc(100vw - 20px);
+  padding: 6px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--well) 92%, var(--bg));
+  border: 1px solid var(--bezel);
+  box-shadow:
+    inset 0 1px 0 var(--bezel-hi),
+    0 10px 26px -10px rgba(0, 0, 0, 0.34);
+  backdrop-filter: blur(10px);
+}
+
+.softkey-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.softkey-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.softkey-nav a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  font-family: var(--pixel);
+  font-size: 11.5px;
+  color: var(--muted);
+  white-space: nowrap;
+  transition: color 120ms ease, border-color 120ms ease, background-color 120ms ease, transform 90ms ease;
+}
+
+.softkey-nav a .sk-num {
+  font-family: var(--mono);
+  font-stretch: 62.5%;
+  font-weight: 700;
+  font-size: 9.5px;
+  color: var(--muted);
+  opacity: 0.72;
+}
+
+.softkey-nav a:hover {
+  color: var(--ink);
+  background: var(--hover);
+}
+
+.softkey-nav a:active {
+  transform: translateY(1px);
+}
+
+.softkey-nav a.is-active {
+  color: var(--ink);
+  background: var(--surface);
+  border-color: var(--accent);
+  border-bottom: 2px solid var(--key-shadow);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 24%, transparent);
+}
+
+.softkey-nav a.is-active .sk-num {
+  color: var(--accent);
+  opacity: 1;
 }
 
 /* ==========================================================================
@@ -2029,7 +2155,7 @@ html.is-stage-open {
    ========================================================================== */
 
 .site-footer {
-  padding: 20px 0 36px;
+  padding: 20px 0 88px;
 }
 
 .footer-inner {
@@ -2117,6 +2243,25 @@ html.is-stage-open {
   }
   .gal-contact {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .keitai-status,
+  .route-badge {
+    display: none;
+  }
+  .softkey-dock {
+    bottom: 10px;
+    padding: 5px;
+    border-radius: 12px;
+  }
+  .softkey-nav a {
+    padding: 6px 8px;
+    font-size: 11px;
+  }
+  .softkey-nav a .sk-num {
+    display: none;
   }
 }
 

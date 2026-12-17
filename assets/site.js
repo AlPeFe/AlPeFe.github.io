@@ -1,7 +1,78 @@
 (() => {
   let tickerTimer = 0;
+  let clockTimer = 0;
   let cachedPhotos = null;
   let keyHandler = null;
+  let audioCtx = null;
+
+  const isSfxOn = () => {
+    try { return localStorage.getItem('sfx') === 'on'; } catch { return false; }
+  };
+
+  const playSfx = (kind = 'tap') => {
+    if (!isSfxOn()) return;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      if (kind === 'nav') {
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(660, now);
+        osc.frequency.setValueAtTime(990, now + 0.032);
+        gain.gain.setValueAtTime(0.04, now);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.085);
+        osc.start(now);
+        osc.stop(now + 0.09);
+      } else if (kind === 'shutter') {
+        osc.type = 'square';
+        osc.frequency.setValueAtTime(1400, now);
+        osc.frequency.exponentialRampToValueAtTime(280, now + 0.028);
+        gain.gain.setValueAtTime(0.025, now);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.032);
+        osc.start(now);
+        osc.stop(now + 0.035);
+      } else {
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(880, now);
+        osc.frequency.exponentialRampToValueAtTime(1240, now + 0.024);
+        gain.gain.setValueAtTime(0.03, now);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.034);
+        osc.start(now);
+        osc.stop(now + 0.038);
+      }
+    } catch {}
+  };
+
+  const syncSfxBtn = () => {
+    const on = isSfxOn();
+    document.querySelectorAll('.sfx-btn').forEach((btn) => {
+      btn.classList.toggle('is-on', on);
+      btn.textContent = on ? 'sfx:on' : 'sfx:off';
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  };
+
+  const updateClock = () => {
+    const el = document.getElementById('sysClock');
+    if (!el) return;
+    try {
+      const parts = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Europe/Madrid',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false
+      }).formatToParts(new Date());
+      const hh = (parts.find((p) => p.type === 'hour') || {}).value || '00';
+      const mm = (parts.find((p) => p.type === 'minute') || {}).value || '00';
+      el.innerHTML = `${hh}<span class="sys-colon">:</span>${mm}`;
+    } catch {}
+  };
 
   const pad2 = (n) => String(n).padStart(2, '0');
 
@@ -97,10 +168,30 @@
       window.clearInterval(tickerTimer);
       tickerTimer = 0;
     }
+    if (clockTimer) {
+      window.clearInterval(clockTimer);
+      clockTimer = 0;
+    }
     if (keyHandler) {
       window.removeEventListener('keydown', keyHandler);
       keyHandler = null;
     }
+
+    // 0. Keitai live clock + SFX toggle
+    updateClock();
+    clockTimer = window.setInterval(updateClock, 15000);
+    syncSfxBtn();
+    document.querySelectorAll('.sfx-btn').forEach((btn) => {
+      btn.onclick = () => {
+        const next = !isSfxOn();
+        try { localStorage.setItem('sfx', next ? 'on' : 'off'); } catch {}
+        syncSfxBtn();
+        if (next) playSfx('nav');
+      };
+    });
+    document.querySelectorAll('.softkey-nav a').forEach((a) => {
+      a.addEventListener('click', () => playSfx('nav'));
+    });
 
     // 1. Subtle ticker on landing
     const ticker = document.getElementById('pixelTicker');
@@ -189,6 +280,7 @@
         btn.onclick = () => {
           const cat = btn.dataset.cat;
           if (cat === curCat) return;
+          playSfx('tap');
           tabBtns.forEach((b) => {
             const on = b === btn;
             b.classList.toggle('is-on', on);
@@ -198,16 +290,37 @@
         };
       });
 
-      if (btnPrev) btnPrev.onclick = () => selectIdx(curIdx - 1);
-      if (btnNext) btnNext.onclick = () => selectIdx(curIdx + 1);
-
-      keyHandler = (e) => {
-        if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
-        if (e.key === 'ArrowLeft') selectIdx(curIdx - 1);
-        else if (e.key === 'ArrowRight') selectIdx(curIdx + 1);
-      };
-      window.addEventListener('keydown', keyHandler);
+      if (btnPrev) btnPrev.onclick = () => { playSfx('tap'); selectIdx(curIdx - 1); };
+      if (btnNext) btnNext.onclick = () => { playSfx('tap'); selectIdx(curIdx + 1); };
     }
+
+    // Global keyboard shortcuts (1-7 nav, arrows on home, T theme, M sfx)
+    keyHandler = (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+      if (deck && e.key === 'ArrowLeft') {
+        playSfx('tap');
+        const prev = document.getElementById('btnPrev');
+        if (prev) prev.click();
+      } else if (deck && e.key === 'ArrowRight') {
+        playSfx('tap');
+        const next = document.getElementById('btnNext');
+        if (next) next.click();
+      } else if (/^[1-7]$/.test(e.key)) {
+        const links = document.querySelectorAll('.softkey-nav a');
+        const target = links[Number(e.key) - 1];
+        if (target && !target.classList.contains('is-active')) {
+          target.click();
+        }
+      } else if (e.key === 't' || e.key === 'T') {
+        const tb = document.querySelector('.theme-btn');
+        if (tb) { tb.click(); playSfx('tap'); }
+      } else if (e.key === 'm' || e.key === 'M') {
+        const sb = document.querySelector('.sfx-btn');
+        if (sb) sb.click();
+      }
+    };
+    window.addEventListener('keydown', keyHandler);
 
     // 3. Project filter pills (projects page)
     const pfBtns = Array.from(document.querySelectorAll('[data-pf]'));
@@ -248,7 +361,7 @@
           stripDots.forEach((b) => b.classList.toggle('is-active', Number(b.dataset.frame) === i));
         };
         stripDots.forEach((b) => {
-          b.onclick = () => setFrame(Number(b.dataset.frame));
+          b.onclick = () => { playSfx('shutter'); setFrame(Number(b.dataset.frame)); };
         });
       };
 
