@@ -94,30 +94,40 @@
     mcp: '<svg viewBox="0 0 32 32" width="22" height="22" fill="none"><circle cx="10" cy="10" r="3.5" stroke="currentColor" stroke-width="2"/><circle cx="22" cy="10" r="3.5" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="22" r="3.5" stroke="currentColor" stroke-width="2"/><path d="M13 11.5l2 7.5M19 11.5l-2 7.5M13.5 10h5" stroke="currentColor" stroke-width="1.6"/></svg>'
   };
 
+  const GLOW = {
+    amber: 'rgba(244, 211, 94, 0.24)',
+    coral: 'rgba(242, 95, 58, 0.28)',
+    lime: 'rgba(163, 230, 122, 0.26)',
+    sky: 'rgba(140, 200, 255, 0.28)',
+    teal: 'rgba(126, 224, 198, 0.26)',
+    violet: 'rgba(198, 181, 255, 0.28)',
+    ink: 'rgba(242, 184, 216, 0.24)'
+  };
+
   const CATALOG = {
     featured: [
-      { label: 'fuji-ptp', title: 'fuji-ptp-android', desc: 'Read & write Fujifilm X100VI Custom Recipes over USB PTP.', pill: 'Kotlin', color: 'amber', ic: 'fuji', icls: 'tile-icon--fuji', href: 'https://github.com/AlPeFe/fuji-ptp-android', ext: true },
-      { label: 'hantho', title: 'hantho', desc: 'Terminal manga reader with Sixel/Kitty graphics & AniList sync.', pill: 'Rust', color: 'coral', ic: 'hantho', icls: 'tile-icon--hantho', href: 'https://github.com/AlPeFe/hantho', ext: true },
-      { label: 'esp32', title: 'mascota-esp32', desc: 'PS1-style low-poly ESP32 desk pet reacting to live PC load.', pill: 'ESP32', color: 'lime', ic: 'pet', icls: 'tile-icon--pet', href: 'https://github.com/AlPeFe/mascota-esp32', ext: true },
-      { label: 'x5h-prt', title: 'x5h-printer', desc: 'Rust library & web UI driving Bluetooth thermal receipt printers.', pill: 'Rust · Private', color: 'sky', ic: 'print', icls: 'tile-icon--print', href: 'projects/#x5h-printer', ext: false },
-      { label: 'hannigram', title: 'HanniGram', desc: 'Persistent project memory for AI coding agents via SQLite FTS5.', pill: 'C#', color: 'teal', ic: 'gram', icls: 'tile-icon--gram', href: 'https://github.com/AlPeFe/HanniGram', ext: true },
-      { label: 'sana-0.6b', title: 'sana-0.6b LoRA', desc: '0.35s local diffusion style training, weights & write-up.', pill: 'PyTorch', color: 'violet', ic: 'sana', icls: 'tile-icon--sana', href: 'blog/2026-12-02-sana-06b-maximalist-style.html', ext: false }
+      { label: 'fuji-ptp', title: 'fuji-ptp-android', line: 'OPT · ANDROID / USB PTP', desc: 'Read and write Fujifilm X100VI Custom Recipes over USB PTP.', pill: 'Kotlin', color: 'amber', ic: 'fuji', icls: 'tile-icon--fuji', href: 'https://github.com/AlPeFe/fuji-ptp-android', ext: true },
+      { label: 'hantho', title: 'hantho', line: 'ARC · TUI / SIXEL', desc: 'Terminal manga reader with Sixel/Kitty graphics and AniList sync.', pill: 'Rust', color: 'coral', ic: 'hantho', icls: 'tile-icon--hantho', href: 'https://github.com/AlPeFe/hantho', ext: true },
+      { label: 'esp32', title: 'mascota-esp32', line: 'DEV · EMBEDDED / C', desc: 'PS1-style low-poly ESP32 desk pet reacting to live PC load.', pill: 'ESP32', color: 'lime', ic: 'pet', icls: 'tile-icon--pet', href: 'https://github.com/AlPeFe/mascota-esp32', ext: true },
+      { label: 'x5h-prt', title: 'x5h-printer', line: 'DEV · BLE / THERMAL', desc: 'Rust library and web UI driving Bluetooth thermal receipt printers.', pill: 'Rust · Private', color: 'sky', ic: 'print', icls: 'tile-icon--print', href: 'projects/#x5h-printer', ext: false },
+      { label: 'hannigram', title: 'HanniGram', line: 'AGT · .NET / SQLITE', desc: 'Persistent project memory for AI coding agents via SQLite FTS5.', pill: 'C#', color: 'teal', ic: 'gram', icls: 'tile-icon--gram', href: 'https://github.com/AlPeFe/HanniGram', ext: true },
+      { label: 'sana-0.6b', title: 'sana-0.6b LoRA', line: 'OPT · DIFFUSION / GPU', desc: '0.35s local diffusion style training, weights and write-up.', pill: 'PyTorch', color: 'violet', ic: 'sana', icls: 'tile-icon--sana', href: 'blog/2026-12-02-sana-06b-maximalist-style.html', ext: false }
     ],
     ai: [
-      { label: 'sana-0.6b', title: 'sana-style-project', desc: 'End-to-end LoRA training & weight fusion on SANA-Sprint 0.6B.', pill: 'PyTorch', color: 'violet', ic: 'sana', icls: 'tile-icon--sana', href: 'https://github.com/AlPeFe/sana-style-project', ext: true },
-      { label: 'hannipi', title: 'HanniPI', desc: 'AI agent toolkit with unified LLM API, loop, TUI and coding CLI.', pill: 'Toolkit', color: 'ink', ic: 'pi', icls: 'tile-icon--pi', href: 'https://github.com/AlPeFe/HanniPI', ext: true },
-      { label: 'hannigram', title: 'HanniGram', desc: 'Persistent SQLite + FTS5 project memory for AI coding agents.', pill: 'C#', color: 'teal', ic: 'gram', icls: 'tile-icon--gram', href: 'https://github.com/AlPeFe/HanniGram', ext: true },
-      { label: 'sql-mcp', title: 'SqlServerMcp', desc: 'MCP server exposing SQL Server schemas & business rules to LLMs.', pill: 'C# / MCP', color: 'violet', ic: 'mcp', icls: 'tile-icon--mcp', href: 'https://github.com/AlPeFe/SqlServerMcp', ext: true },
-      { label: 'hermes', title: 'hermes-asterisk-voip', desc: 'LAN voice pipeline connecting AI agents to Asterisk VoIP via TTS.', pill: 'C# · VoIP', color: 'teal', ic: 'pi', icls: 'tile-icon--pi', href: 'https://github.com/AlPeFe/hermes-asterisk-voip', ext: true },
-      { label: 'gam-mcp', title: 'gam-mcp', desc: 'Vendor-neutral MCP tooling for live medical transport operations.', pill: 'Private', color: 'sky', ic: 'mcp', icls: 'tile-icon--mcp', href: 'projects/', ext: false }
+      { label: 'sana-0.6b', title: 'sana-style-project', line: 'OPT · DIFFUSION / LORA', desc: 'End-to-end LoRA training and weight fusion on SANA-Sprint 0.6B.', pill: 'PyTorch', color: 'violet', ic: 'sana', icls: 'tile-icon--sana', href: 'https://github.com/AlPeFe/sana-style-project', ext: true },
+      { label: 'hannipi', title: 'HanniPI', line: 'AGT · CLI / TUI', desc: 'AI agent toolkit with unified LLM API, loop, TUI and coding CLI.', pill: 'Toolkit', color: 'ink', ic: 'pi', icls: 'tile-icon--pi', href: 'https://github.com/AlPeFe/HanniPI', ext: true },
+      { label: 'hannigram', title: 'HanniGram', line: 'AGT · .NET / SQLITE', desc: 'Persistent SQLite and FTS5 project memory for AI coding agents.', pill: 'C#', color: 'teal', ic: 'gram', icls: 'tile-icon--gram', href: 'https://github.com/AlPeFe/HanniGram', ext: true },
+      { label: 'sql-mcp', title: 'SqlServerMcp', line: 'AGT · MCP / SQL', desc: 'MCP server exposing SQL Server schemas and business rules to LLMs.', pill: 'C# / MCP', color: 'violet', ic: 'mcp', icls: 'tile-icon--mcp', href: 'https://github.com/AlPeFe/SqlServerMcp', ext: true },
+      { label: 'hermes', title: 'hermes-asterisk-voip', line: 'AGT · VOIP / TTS', desc: 'LAN voice pipeline connecting AI agents to Asterisk VoIP via TTS.', pill: 'C# · VoIP', color: 'teal', ic: 'pi', icls: 'tile-icon--pi', href: 'https://github.com/AlPeFe/hermes-asterisk-voip', ext: true },
+      { label: 'gam-mcp', title: 'gam-mcp', line: 'AGT · MCP / PRIVATE', desc: 'Vendor-neutral MCP tooling for live medical transport operations.', pill: 'Private', color: 'sky', ic: 'mcp', icls: 'tile-icon--mcp', href: 'projects/', ext: false }
     ],
     systems: [
-      { label: 'fuji-ptp', title: 'fuji-ptp-android', desc: 'Android app reading & writing X100VI recipes over USB PTP.', pill: 'Kotlin', color: 'amber', ic: 'fuji', icls: 'tile-icon--fuji', href: 'https://github.com/AlPeFe/fuji-ptp-android', ext: true },
-      { label: 'ozure', title: 'ozure', desc: 'CLI and agent skill pushing Fujifilm recipes to C1–C7 slots.', pill: 'Python', color: 'amber', ic: 'fuji', icls: 'tile-icon--fuji', href: 'https://github.com/AlPeFe/ozure', ext: true },
-      { label: 'hantho', title: 'hantho', desc: 'Terminal manga reader with Sixel/Kitty & Mihon extensions.', pill: 'Rust', color: 'coral', ic: 'hantho', icls: 'tile-icon--hantho', href: 'https://github.com/AlPeFe/hantho', ext: true },
-      { label: 'kivotos', title: 'kivotos', desc: 'Local-first ROM library manager & LAN server in a single binary.', pill: 'Rust', color: 'coral', ic: 'rom', icls: 'tile-icon--rom', href: 'https://github.com/AlPeFe/kivotos', ext: true },
-      { label: 'hannime', title: 'HanniMe', desc: 'Reusable OpenID Connect & OAuth 2.0 identity server on .NET 10.', pill: '.NET 10', color: 'teal', ic: 'gram', icls: 'tile-icon--gram', href: 'https://github.com/AlPeFe/HanniMe', ext: true },
-      { label: 'esp32', title: 'mascota-esp32', desc: 'PS1-style low-poly ESP32 desk pet reacting to live PC load.', pill: 'C / ESP32', color: 'lime', ic: 'pet', icls: 'tile-icon--pet', href: 'https://github.com/AlPeFe/mascota-esp32', ext: true }
+      { label: 'fuji-ptp', title: 'fuji-ptp-android', line: 'OPT · ANDROID / USB PTP', desc: 'Android app reading and writing X100VI recipes over USB PTP.', pill: 'Kotlin', color: 'amber', ic: 'fuji', icls: 'tile-icon--fuji', href: 'https://github.com/AlPeFe/fuji-ptp-android', ext: true },
+      { label: 'ozure', title: 'ozure', line: 'OPT · CLI / USB PTP', desc: 'CLI and agent skill pushing Fujifilm recipes to C1-C7 slots.', pill: 'Python', color: 'amber', ic: 'fuji', icls: 'tile-icon--fuji', href: 'https://github.com/AlPeFe/ozure', ext: true },
+      { label: 'hantho', title: 'hantho', line: 'ARC · TUI / SIXEL', desc: 'Terminal manga reader with Sixel/Kitty and Mihon extensions.', pill: 'Rust', color: 'coral', ic: 'hantho', icls: 'tile-icon--hantho', href: 'https://github.com/AlPeFe/hantho', ext: true },
+      { label: 'kivotos', title: 'kivotos', line: 'ARC · LAN / SINGLE BIN', desc: 'Local-first ROM library manager and LAN server in a single binary.', pill: 'Rust', color: 'coral', ic: 'rom', icls: 'tile-icon--rom', href: 'https://github.com/AlPeFe/kivotos', ext: true },
+      { label: 'hannime', title: 'HanniMe', line: 'ARC · .NET 10 / OIDC', desc: 'Reusable OpenID Connect and OAuth 2.0 identity server on .NET 10.', pill: '.NET 10', color: 'teal', ic: 'gram', icls: 'tile-icon--gram', href: 'https://github.com/AlPeFe/HanniMe', ext: true },
+      { label: 'esp32', title: 'mascota-esp32', line: 'DEV · EMBEDDED / C', desc: 'PS1-style low-poly ESP32 desk pet reacting to live PC load.', pill: 'C / ESP32', color: 'lime', ic: 'pet', icls: 'tile-icon--pet', href: 'https://github.com/AlPeFe/mascota-esp32', ext: true }
     ]
   };
 
@@ -206,12 +216,14 @@
 
     // 2. Landing project deck (tabs + prev/next + keyboard arrows)
     const deck = document.getElementById('tileDeck');
-    const banner = document.getElementById('cartBanner');
-    const cSlot = document.getElementById('cSlot');
+    const cGlow = document.getElementById('cGlow');
+    const cIconSlot = document.getElementById('cIconSlot');
+    const cKicker = document.getElementById('cKicker');
     const cTitle = document.getElementById('cTitle');
     const cDesc = document.getElementById('cDesc');
     const cPill = document.getElementById('cPill');
     const cOpen = document.getElementById('cOpen');
+    const sCount = document.getElementById('sCount');
     const tabBtns = Array.from(document.querySelectorAll('#folderTabs .tab-btn'));
     const btnPrev = document.getElementById('btnPrev');
     const btnNext = document.getElementById('btnNext');
@@ -219,19 +231,51 @@
     if (deck) {
       let curCat = 'featured';
       let curIdx = 0;
+      const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const swapBannerIcon = (icKey, icls, animate) => {
+        if (!cIconSlot) return;
+        const svg = ICONS[icKey] || '';
+        const prev = cIconSlot.querySelector('.stage-ic:not(.is-leaving)');
+        if (prev) {
+          if (animate && !reducedMotion) {
+            prev.classList.add('is-leaving');
+            window.setTimeout(() => prev.remove(), 270);
+          } else {
+            prev.remove();
+          }
+        }
+        const el = document.createElement('div');
+        el.className = `stage-ic ${icls || ''}` + (animate && !reducedMotion ? ' is-entering' : '');
+        el.innerHTML = svg;
+        cIconSlot.appendChild(el);
+        if (animate && !reducedMotion) {
+          requestAnimationFrame(() => el.classList.remove('is-entering'));
+        }
+      };
 
       const selectIdx = (idx, animate = true) => {
         const tiles = Array.from(deck.querySelectorAll('.ds-tile'));
         if (!tiles.length) return;
-        curIdx = (idx + tiles.length) % tiles.length;
+        const nextIdx = (idx + tiles.length) % tiles.length;
+        const changed = nextIdx !== curIdx;
+        curIdx = nextIdx;
         const tile = tiles[curIdx];
+        const slotStr = tile.dataset.slot || pad2(curIdx + 1);
+        const colorKey = tile.dataset.color || 'ink';
+
         tiles.forEach((t, i) => t.classList.toggle('is-selected', i === curIdx));
-        if (cSlot) cSlot.textContent = tile.dataset.slot || pad2(curIdx + 1);
+        if (sCount) sCount.textContent = `${slotStr} / ${pad2(tiles.length)}`;
+        if (cKicker) cKicker.textContent = `${slotStr} · ${tile.dataset.line || curCat.toUpperCase()}`;
         if (cTitle) cTitle.textContent = tile.dataset.title || '';
         if (cDesc) cDesc.textContent = tile.dataset.desc || '';
         if (cPill) {
           cPill.textContent = tile.dataset.pill || '';
-          cPill.className = `hl-pill hl-pill--${tile.dataset.color || 'ink'}`;
+          cPill.className = `hl-pill hl-pill--${colorKey}`;
+        }
+        if (cGlow) {
+          const glow = GLOW[colorKey] || GLOW.ink;
+          cGlow.style.background = `radial-gradient(circle at 12% 50%, ${glow}, transparent 52%)`;
         }
         if (cOpen) {
           cOpen.setAttribute('href', tile.getAttribute('href') || '#');
@@ -243,17 +287,15 @@
             cOpen.removeAttribute('rel');
           }
         }
-        if (animate && banner) {
-          banner.classList.remove('is-flash');
-          void banner.offsetWidth;
-          banner.classList.add('is-flash');
+        if (changed || animate) {
+          swapBannerIcon(tile.dataset.ic, tile.dataset.icls, animate);
         }
       };
 
       const bindTiles = () => {
         Array.from(deck.querySelectorAll('.ds-tile')).forEach((tile, i) => {
-          tile.addEventListener('mouseenter', () => selectIdx(i));
-          tile.addEventListener('focus', () => selectIdx(i));
+          tile.addEventListener('mouseenter', () => { if (i !== curIdx) selectIdx(i, true); });
+          tile.addEventListener('focus', () => { if (i !== curIdx) selectIdx(i, true); });
         });
       };
 
@@ -265,11 +307,12 @@
           const ext = it.ext ? ' target="_blank" rel="noopener"' : '';
           return `<a class="ds-tile${i === 0 ? ' is-selected' : ''}" href="${it.href}"${ext}` +
             ` style="animation-delay:${i * 35}ms"` +
-            ` data-slot="${n}" data-title="${it.title}" data-pill="${it.pill}" data-color="${it.color}" data-desc="${it.desc}">` +
+            ` data-slot="${n}" data-title="${it.title}" data-line="${it.line}" data-ic="${it.ic}" data-icls="${it.icls}" data-pill="${it.pill}" data-color="${it.color}" data-desc="${it.desc}">` +
             `<span class="ds-icon ${it.icls}" aria-hidden="true">${ICONS[it.ic]}</span>` +
             `<span class="ds-label">${it.label}</span>` +
-            `<span class="ds-idx">${n}</span></a>`;
+            `<span class="tile-dot" aria-hidden="true"></span></a>`;
         }).join('');
+        curIdx = -1;
         bindTiles();
         selectIdx(0, true);
       };
