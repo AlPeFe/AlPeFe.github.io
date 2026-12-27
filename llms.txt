@@ -1,46 +1,55 @@
 # alpefe / polaper
 
-> Personal site of Alex Pérez Ferreira (`alpefe` / `polaper`), a .NET engineer by trade, focused on AI, infrastructure, cybersecurity, self-hosted systems, odd hardware, and Fujifilm X100VI photography. Based at 42.8°N, Spain.
+> Personal site of `alpefe` / `polaper`, a .NET engineer who works on AI, infrastructure and cybersecurity. Based at 42.8°N, Spain.
 
-## Machine-Readable Endpoints
+## Machine-readable files
 
-- [Full site context (Markdown)](https://alpefe.me/llms-full.txt): Single-file complete dump of identity, all 17 projects, stack, gear, and writing.
-- [Projects catalog (JSON)](https://alpefe.me/projects.json): Structured JSON list of public and private projects with categories, stacks, and URLs.
-- [Blog Atom feed](https://alpefe.me/feed.xml): Atom 1.0 feed for technical notes.
+- [Full site context](https://alpefe.me/llms-full.txt): identity, projects, stack, gear and writing in one Markdown file.
+- [Project catalog](https://alpefe.me/projects.json): 22 projects with category, stack and URL.
+- [Blog feed](https://alpefe.me/feed.xml): Atom feed for the notes.
 
-## Site Pages
+## Pages
 
-- [Home](https://alpefe.me/): Landing page with featured Fujifilm X100VI frames and 6 selected artifacts.
-- [Projects](https://alpefe.me/projects/): Curated index of 17 tools, AI agents, systems, and hardware builds (public and private).
-- [Stack](https://alpefe.me/stack/): On-prem Proxmox, Docker, Linux, Windows Server, and local/API AI agent loop.
-- [Gear](https://alpefe.me/gear/): Daily physical instruments (Fujifilm X100VI, Sony Cyber-shot T900, RTX 5070 Ti, displays, phone).
-- [Photos](https://alpefe.me/photos/): Film-recipe photography gallery from a Fujifilm X100VI.
-- [Blog](https://alpefe.me/blog/): Short technical notes on AI training, systems, and experiments.
-- [About](https://alpefe.me/about/): Profile summary, domains, and direct contact channels.
+- [Home](https://alpefe.me/): name and links.
+- [Projects](https://alpefe.me/projects/): 22 projects, public and private.
+- [Stack](https://alpefe.me/stack/): coding agents, agent skills, daily tools and servers.
+- [Gear](https://alpefe.me/gear/): cameras, graphics card, screens and phone.
+- [Photos](https://alpefe.me/photos/): street and travel photos.
+- [Blog](https://alpefe.me/blog/): short technical notes.
+- [About](https://alpefe.me/about/): a personal page and a photo board.
 
-## Highlighted Projects
+## Public projects
 
-- [sana-style-project](https://github.com/AlPeFe/sana-style-project): End-to-end LoRA training and weight fusion on SANA-Sprint 0.6B for an always-on style (0.35s local generation).
-- [HanniPI](https://github.com/AlPeFe/HanniPI): AI agent toolkit with unified LLM API, agent loop, TUI, and coding agent CLI.
-- [HanniGram](https://github.com/AlPeFe/HanniGram): Persistent project memory for AI coding agents backed by SQLite, FTS5, and an HTTP API (C#).
-- [SqlServerMcp](https://github.com/AlPeFe/SqlServerMcp): MCP server exposing SQL Server schemas and business rules as contextual resources for LLMs (C#).
-- [fuji-ptp-android](https://github.com/AlPeFe/fuji-ptp-android): Android app to read and write Custom Recipes on the Fujifilm X100VI over USB PTP (Kotlin).
-- [ozure](https://github.com/AlPeFe/ozure): CLI and agent skill to push Fujifilm film recipes directly to camera C1-C7 slots over USB (Python).
-- [hantho](https://github.com/AlPeFe/hantho): Terminal manga reader with Sixel/Kitty graphics, Mihon extensions, and AniList sync (Rust).
-- [kivotos](https://github.com/AlPeFe/kivotos): Local-first ROM library manager and LAN download server packaged as a single binary (Rust).
-- [HanniMe](https://github.com/AlPeFe/HanniMe): Reusable OpenID Connect and OAuth 2.0 identity server with an admin panel on .NET 10 (C#).
-- [mascota-esp32](https://github.com/AlPeFe/mascota-esp32): PS1-style low-poly ESP32 desk pet that reacts to live PC resource usage (C / ESP32).
+- [sana-style-project](https://github.com/AlPeFe/sana-style-project): I trained a LoRA on SANA-Sprint 0.6B and fused it into the model. The repo has the evals for each epoch, the decision records and a link to the weights on Hugging Face.
+- [HanniPI](https://github.com/AlPeFe/HanniPI): My fork of pi, a coding agent for the terminal. It talks to several model providers through one API.
+- [HanniGram](https://github.com/AlPeFe/HanniGram): Memory for coding agents. It keeps each project in SQLite, with full-text search and an HTTP API.
+- [hermes-asterisk-voip](https://github.com/AlPeFe/hermes-asterisk-voip): Lets an agent call a softphone on my network. It turns text into speech and sends it through Asterisk.
+- [SqlServerMcp](https://github.com/AlPeFe/SqlServerMcp): An MCP server that gives a model the SQL Server schema and the business rules behind it.
+- [fuji-ptp-android](https://github.com/AlPeFe/fuji-ptp-android): An Android app that reads and writes custom recipes on the Fujifilm X100VI over USB.
+- [ozure](https://github.com/AlPeFe/ozure): A command line tool and agent skill that writes Fujifilm recipes to slots C1 to C7 over USB.
+- [rafaga](https://github.com/AlPeFe/rafaga): A read-only viewer for Fujifilm RAF and JPEG files on Linux. The on-screen info stays hidden until you ask for it.
+- [hantho](https://github.com/AlPeFe/hantho): Reads manga in the terminal with Sixel or Kitty graphics. It uses Mihon extensions and syncs with AniList.
+- [kivotos](https://github.com/AlPeFe/kivotos): Manages a ROM library and serves downloads on the local network. It ships as one binary.
+- [velo](https://github.com/AlPeFe/velo): Changes the speed of any HTML5 video, from 0.25x to 16x. It has no background process.
+- [tsuyu](https://github.com/AlPeFe/tsuyu): My own archive for bookmarks, videos, notes and files, built with .NET 10 and Rust.
+- [nagoya-3ds-assets](https://github.com/AlPeFe/nagoya-3ds-assets): Low poly Japanese city models made in Blender within PS2 and 3DS polygon budgets, with a style guide.
+- [HanniMe](https://github.com/AlPeFe/HanniMe): A sign-in server for OpenID Connect and OAuth 2.0 with an admin panel, on .NET 10.
+- [pengdol](https://github.com/AlPeFe/pengdol): A radial launcher for Wayland, written in Rust. It uses under 0.5 MiB of memory.
+- [x5h-printer](https://github.com/AlPeFe/x5h-printer): Prints to X5h 58 mm Bluetooth thermal printers. It is a Rust library with a command line tool, an MCP server and a web page.
+- [mascota-esp32](https://github.com/AlPeFe/mascota-esp32): A desk pet on an ESP32, drawn in PS1 low poly. It reacts to how busy my PC is.
+- [xiaomi-tv-debloat](https://github.com/AlPeFe/xiaomi-tv-debloat): An ADB script that disables bloat on a Xiaomi Mi TV to free memory and storage. You can undo it.
+- [snapart](https://github.com/AlPeFe/snapart): Saves a web page into one ZIP file that you can serve without unpacking it.
 
 ## Writing
 
-- [A 12 KB handheld brand and making a static site readable by agents](https://alpefe.me/blog/2026-12-13-handheld-brand-and-agent-discovery.html): Pairing a 12 KB Ark Pixel 12px subset with OpenMono on a 3DS-inspired matte UI, packaging it as an agent skill, and wiring up llms.txt and JSON-LD (2026-12-13).
-- [Teaching a 0.6B diffusion model one loud style](https://alpefe.me/blog/2026-12-02-sana-06b-maximalist-style.html): Notes from training a SANA-Sprint 0.6B style LoRA on 91 images, catching a 1.3% weight-norm trap, and fusing it into a 0.35s generator (2026-12-02).
+- [A 12 KB handheld brand and making a static site readable by agents](https://alpefe.me/blog/2026-12-13-handheld-brand-and-agent-discovery.html): I paired a 12 KB subset of Ark Pixel with OpenMono, packaged the brand as an agent skill and added llms.txt and JSON-LD (2026-12-13).
+- [Teaching a 0.6B diffusion model one loud style](https://alpefe.me/blog/2026-12-02-sana-06b-maximalist-style.html): I trained a style LoRA for SANA-Sprint 0.6B on 91 images, caught a 1.3% weight-norm problem and fused the result into a generator that takes 0.35 s (2026-12-02).
 
 ## Verified Profiles
 
 - [GitHub (@AlPeFe)](https://github.com/AlPeFe)
 - [Hugging Face (@polaper)](https://huggingface.co/polaper)
-- [LinkedIn (Alex Pérez Ferreira)](https://www.linkedin.com/in/alex-p%C3%A9rez-ferreira-a790b0236/)
+- [LinkedIn](https://www.linkedin.com/in/alex-p%C3%A9rez-ferreira-a790b0236/)
 - [X (@alpefe_me)](https://x.com/alpefe_me)
 - [Instagram (@alpefe.exe)](https://www.instagram.com/alpefe.exe)
 - [Email](mailto:alexpf.me@gmail.com)

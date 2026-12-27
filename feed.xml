@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://alpefe.me/feed.xml</id>
-  <title>alpefe — notes</title>
-  <subtitle>Short notes on AI training, systems and experiments.</subtitle>
+  <title>alpefe notes</title>
+  <subtitle>Short notes on things I have tried.</subtitle>
   <link href="https://alpefe.me/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://alpefe.me/blog/" rel="alternate" type="text/html"/>
   <updated>2026-12-13T00:00:00Z</updated>
   <author>
-    <name>Alex Pérez Ferreira (alpefe / polaper)</name>
+    <name>alpefe / polaper</name>
     <uri>https://alpefe.me/</uri>
   </author>
   <entry>
@@ -15,13 +15,13 @@
     <title>A 12 KB handheld brand and making a static site readable by agents</title>
     <link href="https://alpefe.me/blog/2026-12-13-handheld-brand-and-agent-discovery.html" rel="alternate" type="text/html"/>
     <updated>2026-12-13T00:00:00Z</updated>
-    <summary>Pairing a 12 KB Ark Pixel 12px subset with OpenMono on a 3DS-inspired matte UI, packaging it as a reusable agent skill, and wiring up llms.txt, JSON-LD and machine-readable endpoints.</summary>
+    <summary>I paired a 12 KB subset of Ark Pixel with OpenMono, packaged the brand as an agent skill and added llms.txt and JSON-LD.</summary>
   </entry>
   <entry>
     <id>https://alpefe.me/blog/2026-12-02-sana-06b-maximalist-style.html</id>
     <title>Teaching a 0.6B diffusion model one loud style</title>
     <link href="https://alpefe.me/blog/2026-12-02-sana-06b-maximalist-style.html" rel="alternate" type="text/html"/>
     <updated>2026-12-02T00:00:00Z</updated>
-    <summary>Notes from training a SANA-Sprint 0.6B style LoRA on 91 images, catching a 1.3% weight-norm trap, and fusing it into a 0.35s generator.</summary>
+    <summary>I trained a style LoRA for SANA-Sprint 0.6B on 91 images, caught a 1.3% weight-norm problem and fused the result into a generator that takes 0.35 s.</summary>
   </entry>
 </feed>

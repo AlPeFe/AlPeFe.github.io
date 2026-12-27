@@ -4,26 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A 12 KB handheld brand and making a static site readable by agents · alpefe</title>
-<meta name="description" content="Pairing a 12 KB Ark Pixel 12px subset with OpenMono on a 3DS-inspired matte UI, packaging it as a reusable agent skill, and wiring up llms.txt, JSON-LD and machine-readable endpoints.">
+<meta name="description" content="I paired a 12 KB subset of Ark Pixel with OpenMono, packaged the brand as an agent skill and added llms.txt and JSON-LD.">
 <meta name="theme-color" content="#141513">
 <meta name="color-scheme" content="dark">
-<meta name="author" content="Alex Pérez Ferreira (alpefe)">
+<meta name="author" content="alpefe">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="alpefe">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="A 12 KB handheld brand and making a static site readable by agents · alpefe">
-<meta property="og:description" content="Pairing a 12 KB Ark Pixel 12px subset with OpenMono on a 3DS-inspired matte UI, packaging it as a reusable agent skill, and wiring up llms.txt, JSON-LD and machine-readable endpoints.">
+<meta property="og:description" content="I paired a 12 KB subset of Ark Pixel with OpenMono, packaged the brand as an agent skill and added llms.txt and JSON-LD.">
 <meta property="og:url" content="https://alpefe.me/blog/2026-12-13-handheld-brand-and-agent-discovery.html">
 <meta property="og:image" content="https://alpefe.me/assets/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="alpefe / polaper: Alex Pérez Ferreira, .NET, AI, infrastructure and cybersecurity">
+<meta property="og:image:alt" content="alpefe / polaper: .NET, AI, infrastructure and cybersecurity">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@alpefe_me">
 <meta name="twitter:creator" content="@alpefe_me">
 <meta name="twitter:title" content="A 12 KB handheld brand and making a static site readable by agents · alpefe">
-<meta name="twitter:description" content="Pairing a 12 KB Ark Pixel 12px subset with OpenMono on a 3DS-inspired matte UI, packaging it as a reusable agent skill, and wiring up llms.txt, JSON-LD and machine-readable endpoints.">
+<meta name="twitter:description" content="I paired a 12 KB subset of Ark Pixel with OpenMono, packaged the brand as an agent skill and added llms.txt and JSON-LD.">
 <meta name="twitter:image" content="https://alpefe.me/assets/og-card.png">
 <link rel="apple-touch-icon" href="../favicon.png">
 <link rel="canonical" href="https://alpefe.me/blog/2026-12-13-handheld-brand-and-agent-discovery.html">
@@ -38,13 +38,13 @@
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   "headline": "A 12 KB handheld brand and making a static site readable by agents",
-  "description": "Pairing a 12 KB Ark Pixel 12px subset with OpenMono on a 3DS-inspired matte UI, packaging it as a reusable agent skill, and wiring up llms.txt, JSON-LD and machine-readable endpoints.",
+  "description": "I paired a 12 KB subset of Ark Pixel with OpenMono, packaged the brand as an agent skill and added llms.txt and JSON-LD.",
   "datePublished": "2026-12-13",
   "url": "https://alpefe.me/blog/2026-12-13-handheld-brand-and-agent-discovery.html",
   "author": {
     "@type": "Person",
-    "name": "Alex Pérez Ferreira",
-    "alternateName": ["alpefe", "polaper"],
+    "name": "alpefe",
+    "alternateName": ["polaper"],
     "url": "https://alpefe.me/"
   },
   "keywords": ["Branding", "Ark Pixel Font", "OpenMono", "Nintendo 3DS UI", "llms.txt", "Agentic SEO", "JSON-LD"]
@@ -76,59 +76,59 @@
         <header class="article-hero">
           <a class="back-link" href="./">&larr; back to blog</a>
           <h1 class="article-title">A 12 KB handheld brand and making a static site readable by agents</h1>
-          <p class="post-meta"><time datetime="2026-12-13">2026-12-13</time> &middot; 3 min read &middot; <span class="meta-pill meta-pill--teal">Brand &middot; Agent SEO</span></p>
+          <p class="post-meta"><time datetime="2026-12-13">2026-12-13</time> &middot; 3 min read &middot; <span class="meta-pill meta-pill--teal">Brand &middot; agents</span></p>
         </header>
 
         <div class="article-content">
           <section>
             <p class="prose">
-              I had been bouncing between visual directions for <code>alpefe.me</code> and never had a shared visual language across my own projects. On top of that, I wanted the site to stop relying on third-party Google Fonts and start behaving like a clean, machine-readable source for AI agents and search crawlers.
+              I kept changing the look of <code>alpefe.me</code>, and my projects did not look related. I also wanted to drop Google Fonts and make the site easy to read for AI agents and search crawlers.
             </p>
           </section>
 
           <section>
-            <h2>Matte putty, handheld ergonomics, and two local fonts</h2>
+            <h2>Two colours and two local fonts</h2>
             <p class="prose">
-              What finally clicked was keeping the calm matte putty-stone ground (<code>#d9dad3</code> in light mode, anodized charcoal <code>#161715</code> in dark) and leaning into tactile hardware ergonomics: beveled keys with a crisp <code>2-3px</code> bottom lip, a recessed optics viewport for the Fujifilm X100VI frames, and calibrated color indicators for each project line.
+              I settled on a grey background, <code>#d9dad3</code> in light mode and <code>#161715</code> in dark. The design borrowed from handheld consoles. Buttons had a <code>2px</code> or <code>3px</code> bottom edge, the Fujifilm X100VI photos sat in a recessed frame and each project line had its own colour.
             </p>
             <p class="prose">
-              Typography is now 100% self-hosted in <code>assets/fonts/</code> with zero external font requests:
+              The site serves all its fonts from <code>assets/fonts/</code>.
             </p>
             <p class="prose">
-              <strong>Display &amp; UI controls:</strong> <a href="https://github.com/TakWolf/ark-pixel-font" target="_blank" rel="noopener">Ark Pixel 12px Proportional</a> (SIL OFL 1.1). Out of the box, the <code>.woff2</code> weighs ~790 KB because it ships full pan-CJK coverage. Running <code>fontTools.subset</code> for Latin, Latin-1 accents, arrows, geometric shapes, and Hiragana/Katakana brought it down to <strong>12 KB</strong>.
+              <strong>Titles and buttons.</strong> <a href="https://github.com/TakWolf/ark-pixel-font" target="_blank" rel="noopener">Ark Pixel 12px Proportional</a> has the SIL OFL 1.1 licence. The <code>.woff2</code> weighs about 790 KB because it includes Chinese, Japanese and Korean. I used <code>fontTools.subset</code> to keep Latin, accents, arrows, shapes and kana. The file is now <strong>12 KB</strong>.
             </p>
             <p class="prose">
-              <strong>Body, metadata &amp; indices:</strong> <a href="https://github.com/anomalyco/openmono" target="_blank" rel="noopener">OpenMono</a> (SIL OFL 1.1), using three widths from the same family: <code>Regular</code>/<code>Medium</code> for technical prose and code, <code>CondensedBold</code> (75%) for kickers and stack pills, and <code>ExtraCondensedBold</code> (62.5%) for slot indices and frame counters.
+              <strong>Body text.</strong> <a href="https://github.com/anomalyco/openmono" target="_blank" rel="noopener">OpenMono</a> has the same licence. I use <code>Regular</code> and <code>Medium</code> for text and code, <code>CondensedBold</code> for small headings and <code>ExtraCondensedBold</code> for counters.
             </p>
           </section>
 
           <section>
             <h2>Turning the brand into an agent skill</h2>
             <p class="prose">
-              A brand guide sitting in one repo gets forgotten the moment you spin up a new project. I moved the brand spec to <a href="https://github.com/AlPeFe/brand" target="_blank" rel="noopener">AlPeFe/brand</a> and updated the reusable <code>brand-guidelines</code> skill inside <a href="https://github.com/AlPeFe/agent-skills" target="_blank" rel="noopener">AlPeFe/agent-skills</a> to bundle the 12 KB <code>ark-pixel-12px-latin.woff2</code> subset directly, alongside the subsetting command, tokens template, and deterministic hex checker (<code>check_brand.py</code>). Any coding agent working on a new tool can now pull the exact same fonts and tokens on demand.
+              I forget a brand guide that sits in one repo as soon as I start a new project. I moved the brand spec to <a href="https://github.com/AlPeFe/brand" target="_blank" rel="noopener">AlPeFe/brand</a> and updated the <code>brand-guidelines</code> skill inside <a href="https://github.com/AlPeFe/agent-skills" target="_blank" rel="noopener">AlPeFe/agent-skills</a> to include the 12 KB font, the command that builds it, a token template and a script that checks colour values (<code>check_brand.py</code>). A coding agent can load the same fonts and tokens for a new tool.
             </p>
           </section>
 
           <section>
-            <h2>Making a static site discoverable by agents</h2>
+            <h2>Making a static site readable by agents</h2>
             <p class="prose">
-              Human search is shrinking fast while AI search engines, coding agents, and web fetchers increasingly decide who gets found and cited. Plain static HTML already has an edge over heavy JS-only SPAs because bots do not need to execute a client bundle to read it, so the goal was to remove the remaining friction without touching the visual design:
+              More people find things through AI search engines and agents. They can read static HTML without running JavaScript. I added these files and left the design as it was.
             </p>
             <p class="prose">
-              <strong><code>/llms.txt</code> and <code>/llms-full.txt</code>:</strong> <a href="/llms.txt">/llms.txt</a> acts as a concise Markdown table of contents; <a href="/llms-full.txt">/llms-full.txt</a> packs the full profile, all public and private projects, stack, gear, and writing summaries into a single plain-text request so an agent does not have to crawl seven HTML pages.
+              <strong><code>/llms.txt</code> and <code>/llms-full.txt</code>.</strong> <a href="/llms.txt">/llms.txt</a> is a short table of contents in Markdown. <a href="/llms-full.txt">/llms-full.txt</a> has the profile, projects, stack, gear and post summaries in one file, so an agent does not need to fetch each page.
             </p>
             <p class="prose">
-              <strong>Structured endpoints &amp; discovery headers:</strong> <a href="/projects.json">/projects.json</a> exposes the project catalog as clean JSON, <a href="/feed.xml">/feed.xml</a> serves an Atom 1.0 feed for notes, and <code>&lt;link rel="alternate"&gt;</code> tags in the HTML <code>&lt;head&gt;</code> advertise all three automatically.
+              <strong>Catalog and feed.</strong> <a href="/projects.json">/projects.json</a> has the projects as JSON. <a href="/feed.xml">/feed.xml</a> is an Atom feed for these notes. <code>&lt;link rel="alternate"&gt;</code> tags in the <code>&lt;head&gt;</code> point to them.
             </p>
             <p class="prose">
-              <strong>Entity linking &amp; explicit crawl rules:</strong> <code>schema.org</code> JSON-LD (<code>Person</code> + <code>sameAs</code>, <code>SoftwareSourceCode</code>, <code>BlogPosting</code>) ties <code>alpefe</code>, <code>polaper</code>, GitHub, Hugging Face, LinkedIn, X, and Instagram into one entity, while <a href="/robots.txt">/robots.txt</a> and <a href="/sitemap.xml">/sitemap.xml</a> explicitly allow search and agent crawlers (<code>OAI-SearchBot</code>, <code>ChatGPT-User</code>, <code>Claude-SearchBot</code>, <code>PerplexityBot</code>, <code>Google-Extended</code>, and others).
+              <strong>Identity and crawlers.</strong> <code>schema.org</code> JSON-LD (<code>Person</code> + <code>sameAs</code>, <code>SoftwareSourceCode</code>, <code>BlogPosting</code>) ties <code>alpefe</code>, <code>polaper</code>, GitHub, Hugging Face, LinkedIn, X, and Instagram as one person. <a href="/robots.txt">/robots.txt</a> and <a href="/sitemap.xml">/sitemap.xml</a> allow search and agent crawlers (<code>OAI-SearchBot</code>, <code>ChatGPT-User</code>, <code>Claude-SearchBot</code>, <code>PerplexityBot</code>, <code>Google-Extended</code>, and others).
             </p>
           </section>
 
           <section>
-            <h2>Takeaway</h2>
+            <h2>What it took</h2>
             <p class="prose">
-              None of this needed a framework, a CMS, or a build pipeline. A 12 KB subsetted pixel font, a sharp monospace, and half a dozen static text files at the root give both humans and agents the exact same thing: fast, direct signal with nothing in the way.
+              None of this needed a framework, a CMS or a build step. It is a 12 KB font, a monospace font and a few text files at the root.
             </p>
           </section>
         </div>

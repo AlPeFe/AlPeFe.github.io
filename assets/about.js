@@ -1,159 +1,81 @@
-// /about/ Y2K Photo Board viewer: keyboard & touch lightbox, smooth #board jump,
-// mounts once per DOM and cleans up all listeners/state on PJAX leave.
+// about page: the fixed word and creature react to the scroll, and photos open large.
 (() => {
   let cleanup = null;
 
   const mount = () => {
-    const root = document.querySelector('.about-page');
-    if (!root) {
-      if (cleanup) {
-        cleanup();
-        cleanup = null;
-      }
-      return;
-    }
-
-    if (root.dataset.mounted === '1') return;
-
-    if (cleanup) {
-      cleanup();
-      cleanup = null;
-    }
-
-    root.dataset.mounted = '1';
-
-    const triggers = Array.from(root.querySelectorAll('.ab-trigger'));
-    const viewer = root.querySelector('[data-ab-viewer]');
-    if (!viewer || !triggers.length) {
-      cleanup = () => {};
-      return;
-    }
-
-    const vImg = viewer.querySelector('[data-ab-v-img]');
-    const vIndex = viewer.querySelector('[data-ab-v-index]');
-    const vTitle = viewer.querySelector('[data-ab-v-title]');
-    const vMeta = viewer.querySelector('[data-ab-v-meta]');
-    const prevBtn = viewer.querySelector('[data-ab-prev]');
-    const nextBtn = viewer.querySelector('[data-ab-next]');
-    const closeEls = Array.from(viewer.querySelectorAll('[data-ab-close]'));
+    const root = document.querySelector('main.sk');
+    if (root && root.dataset.ready) return;
+    if (cleanup) cleanup();
+    cleanup = null;
+    if (!root) return;
+    root.dataset.ready = '1';
 
     const ac = new AbortController();
     const { signal } = ac;
+    const shout = root.querySelector('.sk-shout');
+    const say = root.querySelector('.sk-say');
+    const pupils = root.querySelector('.sk-creature .pupils');
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    let current = -1;
-    let lastFocus = null;
-    let touchStartX = null;
+    // the section crossing the middle of the screen picks the words
+    const seen = new IntersectionObserver((entries) => {
+      entries.forEach(({ isIntersecting, target }) => {
+        if (!isIntersecting || shout.textContent === target.dataset.shout) return;
+        shout.textContent = target.dataset.shout;
+        say.textContent = target.dataset.say;
+        shout.classList.remove('is-writing');
+        void shout.offsetWidth;
+        shout.classList.add('is-writing');
+      });
+    }, { rootMargin: '-50% 0px -49% 0px' });
+    root.querySelectorAll('[data-shout]').forEach((s) => seen.observe(s));
 
-    const total = triggers.length;
-    const pad2 = (n) => String(n).padStart(2, '0');
-
-    const preload = (idx) => {
-      const target = triggers[(idx + total) % total];
-      if (!target || !target.dataset.full) return;
-      const img = new Image();
-      img.src = target.dataset.full;
+    const look = (x, y) => {
+      if (still) return;
+      const box = pupils.ownerSVGElement.getBoundingClientRect();
+      const dx = x - (box.left + box.width / 2);
+      const dy = y - (box.top + box.height / 3);
+      const d = Math.hypot(dx, dy) || 1;
+      pupils.setAttribute('transform', `translate(${(dx / d) * 6} ${(dy / d) * 6})`);
     };
+    addEventListener('pointermove', (e) => look(e.clientX, e.clientY), { signal, passive: true });
+    addEventListener('scroll', () => look(innerWidth / 2, ((scrollY / 6) % innerHeight)), { signal, passive: true });
 
-    const show = (idx) => {
-      current = (idx + total) % total;
-      const btn = triggers[current];
-      const thumbImg = btn.querySelector('img');
-      const fullSrc = btn.dataset.full || (thumbImg ? thumbImg.src : '');
-      const title = btn.dataset.title || `Frame ${pad2(current + 1)}`;
-      const meta = btn.dataset.meta || '';
-      const alt = thumbImg ? thumbImg.alt : title;
-
-      vIndex.textContent = `${pad2(current + 1)} / ${pad2(total)}`;
-      vTitle.textContent = title;
-      vMeta.textContent = meta;
-      vImg.alt = alt;
-      vImg.src = fullSrc;
-
-      preload(current + 1);
-      preload(current - 1);
+    const view = root.querySelector('.sk-view');
+    const img = view.querySelector('img');
+    const cap = view.querySelector('figcaption');
+    const shots = [...root.querySelectorAll('.sk-shot button')];
+    let at = 0;
+    const show = (i) => {
+      at = (i + shots.length) % shots.length;
+      img.src = shots[at].dataset.full;
+      img.alt = shots[at].querySelector('img').alt;
+      cap.textContent = shots[at].dataset.meta;
     };
-
-    const open = (idx, triggerEl) => {
-      lastFocus = triggerEl || document.activeElement;
-      show(idx);
-      viewer.hidden = false;
-      document.documentElement.classList.add('is-ab-viewer-open');
-      const closeBtn = viewer.querySelector('.ab-vbtn--close');
-      if (closeBtn) closeBtn.focus();
-    };
-
-    const close = () => {
-      if (viewer.hidden) return;
-      viewer.hidden = true;
-      document.documentElement.classList.remove('is-ab-viewer-open');
-      current = -1;
-      if (lastFocus && typeof lastFocus.focus === 'function' && document.contains(lastFocus)) {
-        lastFocus.focus();
-      }
-      lastFocus = null;
-    };
-
-    triggers.forEach((btn, idx) => {
-      btn.addEventListener('click', () => open(idx, btn), { signal });
-    });
-
-    if (prevBtn) {
-      prevBtn.addEventListener('click', () => {
-        if (current >= 0) show(current - 1);
-      }, { signal });
-    }
-
-    if (nextBtn) {
-      nextBtn.addEventListener('click', () => {
-        if (current >= 0) show(current + 1);
-      }, { signal });
-    }
-
-    closeEls.forEach((el) => {
-      el.addEventListener('click', close, { signal });
-    });
-
-    viewer.addEventListener('touchstart', (e) => {
-      if (e.touches && e.touches.length === 1) {
-        touchStartX = e.touches[0].clientX;
-      }
-    }, { passive: true, signal });
-
-    viewer.addEventListener('touchend', (e) => {
-      if (touchStartX === null || !e.changedTouches || !e.changedTouches.length) return;
-      const dx = e.changedTouches[0].clientX - touchStartX;
-      touchStartX = null;
-      if (Math.abs(dx) > 48 && current >= 0) {
-        show(dx < 0 ? current + 1 : current - 1);
-      }
-    }, { passive: true, signal });
-
-    document.addEventListener('keydown', (e) => {
-      if (viewer.hidden) return;
-      if (e.key === 'Escape') {
-        e.preventDefault();
-        close();
-      } else if (e.key === 'ArrowLeft') {
-        e.preventDefault();
-        show(current - 1);
-      } else if (e.key === 'ArrowRight') {
-        e.preventDefault();
-        show(current + 1);
-      }
+    shots.forEach((b, i) => b.addEventListener('click', () => { show(i); view.showModal(); }, { signal }));
+    view.addEventListener('click', (e) => {
+      const step = e.target.closest('[data-step]');
+      if (step) show(at + Number(step.dataset.step));
+      else if (e.target === view || e.target.closest('[data-close]')) view.close();
+    }, { signal });
+    view.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') show(at - 1);
+      if (e.key === 'ArrowRight') show(at + 1);
+    }, { signal });
+    let downX = null;
+    img.addEventListener('pointerdown', (e) => { downX = e.clientX; }, { signal });
+    img.addEventListener('pointerup', (e) => {
+      if (downX !== null && Math.abs(e.clientX - downX) > 40) show(at + (e.clientX < downX ? 1 : -1));
+      downX = null;
     }, { signal });
 
     cleanup = () => {
       ac.abort();
-      document.documentElement.classList.remove('is-ab-viewer-open');
-      current = -1;
-      lastFocus = null;
+      seen.disconnect();
+      if (view.open) view.close();
     };
   };
 
-  window.addEventListener('pjax:swap', mount);
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', mount, { once: true });
-  } else {
-    mount();
-  }
+  addEventListener('pjax:swap', mount);
+  mount();
 })();

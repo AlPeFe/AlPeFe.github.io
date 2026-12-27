@@ -1,14 +1,12 @@
-# alpefe / polaper — Complete Site Context
+# alpefe / polaper
 
-- Canonical URL: https://alpefe.me/
+- URL: https://alpefe.me/
 - Handles: `alpefe`, `polaper`
-- Name: Alex Pérez Ferreira
 - Base: 42.8°N, Spain
-- Summary: .NET engineer by trade, mostly focused on AI, infrastructure and cybersecurity these days, learning whatever catches my eye.
-- Domains: AI, healthtech, data, software development, cybersecurity, self-hosted infrastructure.
-- Daily languages: C#, Rust, Kotlin, TypeScript, Python, Shell.
+- Work: .NET engineer, mostly on AI, infrastructure and cybersecurity.
+- Daily languages: C#, Rust, Kotlin, TypeScript, Python, shell.
 
-## Contact & Verified Identity Links
+## Contact
 
 - Email: mailto:alexpf.me@gmail.com
 - GitHub: https://github.com/AlPeFe
@@ -17,106 +15,55 @@
 - X: https://x.com/alpefe_me
 - Instagram: https://www.instagram.com/alpefe.exe
 
-## Projects (17 Curated Entries)
+## Public projects
 
-### AI & Agents
+- [sana-style-project](https://github.com/AlPeFe/sana-style-project): I trained a LoRA on SANA-Sprint 0.6B and fused it into the model. The repo has the evals for each epoch, the decision records and a link to the weights on Hugging Face.
+- [HanniPI](https://github.com/AlPeFe/HanniPI): My fork of pi, a coding agent for the terminal. It talks to several model providers through one API.
+- [HanniGram](https://github.com/AlPeFe/HanniGram): Memory for coding agents. It keeps each project in SQLite, with full-text search and an HTTP API.
+- [hermes-asterisk-voip](https://github.com/AlPeFe/hermes-asterisk-voip): Lets an agent call a softphone on my network. It turns text into speech and sends it through Asterisk.
+- [SqlServerMcp](https://github.com/AlPeFe/SqlServerMcp): An MCP server that gives a model the SQL Server schema and the business rules behind it.
+- [fuji-ptp-android](https://github.com/AlPeFe/fuji-ptp-android): An Android app that reads and writes custom recipes on the Fujifilm X100VI over USB.
+- [ozure](https://github.com/AlPeFe/ozure): A command line tool and agent skill that writes Fujifilm recipes to slots C1 to C7 over USB.
+- [rafaga](https://github.com/AlPeFe/rafaga): A read-only viewer for Fujifilm RAF and JPEG files on Linux. The on-screen info stays hidden until you ask for it.
+- [hantho](https://github.com/AlPeFe/hantho): Reads manga in the terminal with Sixel or Kitty graphics. It uses Mihon extensions and syncs with AniList.
+- [kivotos](https://github.com/AlPeFe/kivotos): Manages a ROM library and serves downloads on the local network. It ships as one binary.
+- [velo](https://github.com/AlPeFe/velo): Changes the speed of any HTML5 video, from 0.25x to 16x. It has no background process.
+- [tsuyu](https://github.com/AlPeFe/tsuyu): My own archive for bookmarks, videos, notes and files, built with .NET 10 and Rust.
+- [nagoya-3ds-assets](https://github.com/AlPeFe/nagoya-3ds-assets): Low poly Japanese city models made in Blender within PS2 and 3DS polygon budgets, with a style guide.
+- [HanniMe](https://github.com/AlPeFe/HanniMe): A sign-in server for OpenID Connect and OAuth 2.0 with an admin panel, on .NET 10.
+- [pengdol](https://github.com/AlPeFe/pengdol): A radial launcher for Wayland, written in Rust. It uses under 0.5 MiB of memory.
+- [x5h-printer](https://github.com/AlPeFe/x5h-printer): Prints to X5h 58 mm Bluetooth thermal printers. It is a Rust library with a command line tool, an MCP server and a web page.
+- [mascota-esp32](https://github.com/AlPeFe/mascota-esp32): A desk pet on an ESP32, drawn in PS1 low poly. It reacts to how busy my PC is.
+- [xiaomi-tv-debloat](https://github.com/AlPeFe/xiaomi-tv-debloat): An ADB script that disables bloat on a Xiaomi Mi TV to free memory and storage. You can undo it.
+- [snapart](https://github.com/AlPeFe/snapart): Saves a web page into one ZIP file that you can serve without unpacking it.
 
-1. **sana-style-project** (`PyTorch / HF`, public)
-   - URL: https://github.com/AlPeFe/sana-style-project
-   - Description: End-to-end LoRA training and weight fusion on SANA-Sprint 0.6B (20-step Teacher & 2-4 step Sprint) for an always-on maximalist style, with multi-epoch evals, ADRs and Hugging Face weights.
+## Private projects
 
-2. **HanniPI** (`toolkit`, public)
-   - URL: https://github.com/AlPeFe/HanniPI
-   - Description: AI agent toolkit with unified LLM API, agent loop, TUI and coding agent CLI.
+- gam-mcp: MCP tools that answer questions about medical transport services and their statistics.
+- tsnu-plataforma: Manages vehicles, expiry dates and staff for medical transport, on our own servers.
+- alpefe-music-stack: My music server. It downloads without duplicates, plays through Navidrome and copies to the NAS every day.
 
-3. **HanniGram** (`C#`, public)
-   - URL: https://github.com/AlPeFe/HanniGram
-   - Description: Persistent project memory for AI coding agents backed by SQLite, FTS5 and an HTTP API.
+## Stack
 
-4. **hermes-asterisk-voip** (`C#`, public)
-   - URL: https://github.com/AlPeFe/hermes-asterisk-voip
-   - Description: LAN voice pipeline connecting AI agents to Asterisk VoIP and softphones via TTS.
-
-5. **SqlServerMcp** (`C# / MCP`, public)
-   - URL: https://github.com/AlPeFe/SqlServerMcp
-   - Description: MCP server exposing SQL Server schemas and business rules as contextual resources for LLMs.
-
-6. **gam-mcp** (`private`)
-   - Description: Vendor-neutral MCP tooling for medical transport — lets AI agents query live services, scheduled transfers and operational statistics on GAM in natural language.
-
-### Systems & Hardware
-
-7. **fuji-ptp-android** (`Kotlin`, public)
-   - URL: https://github.com/AlPeFe/fuji-ptp-android
-   - Description: Android app to read and write Custom Recipes on the Fujifilm X100VI over USB PTP.
-
-8. **ozure** (`Python`, public)
-   - URL: https://github.com/AlPeFe/ozure
-   - Description: CLI and agent skill to push Fujifilm film recipes directly to camera C1-C7 slots over USB.
-
-9. **hantho** (`Rust`, public)
-   - URL: https://github.com/AlPeFe/hantho
-   - Description: Terminal manga reader with Sixel/Kitty graphics, Mihon extensions and AniList sync.
-
-10. **kivotos** (`Rust`, public)
-    - URL: https://github.com/AlPeFe/kivotos
-    - Description: Local-first ROM library manager and LAN download server packaged as a single binary.
-
-11. **HanniMe** (`C# / .NET 10`, public)
-    - URL: https://github.com/AlPeFe/HanniMe
-    - Description: Reusable OpenID Connect and OAuth 2.0 identity server with an admin panel on .NET 10.
-
-12. **mascota-esp32** (`C / ESP32`, public)
-    - URL: https://github.com/AlPeFe/mascota-esp32
-    - Description: PS1-style low-poly ESP32 desk pet that reacts to live PC resource usage.
-
-13. **xiaomi-tv-debloat** (`Shell`, public)
-    - URL: https://github.com/AlPeFe/xiaomi-tv-debloat
-    - Description: Reversible ADB debloat script for Xiaomi Mi TV freeing RAM and storage.
-
-### Private / Internal Systems
-
-14. **tsnu-plataforma** (`private`)
-    - Description: On-prem fleet, compliance and staff management platform for medical transport.
-
-15. **x5h-printer** (`Rust / private`)
-    - Description: Rust library and web UI to drive X5h Bluetooth thermal printers without the proprietary app.
-
-16. **snapart** (`private`)
-    - Description: Portable web snapshots as content-addressed, atomic ZIP artifacts servable without extraction.
-
-17. **alpefe-music-stack** (`private`)
-    - Description: Self-hosted music pipeline with deduplicated downloads, Navidrome, AudioMuse-AI and daily NAS sync.
-
-## Stack & Infrastructure
-
-### On-Prem Base
-- **Proxmox**: One box, many VMs; everything virtualized, nothing rented.
-- **Docker**: Every service in a container, one compose file each, nothing snowflaked.
-- **Linux**: Servers, services and experiments.
-- **Windows Server**: Where the .NET and SQL Server side lives.
-- **Self-hosted**: Own hardware, own data, own backups with no cloud account in between.
-
-### AI Loop
-- **Hermes**: Daily-driver models through the Nous Research API (DeepSeek and friends).
-- **HanniPI**: Custom coding-agent harness (terminal sessions, tools, skills).
-- **HanniGram**: Persistent SQLite FTS5 memory for agents across sessions.
-- **OpenCode**: Agent runtime for parallel sessions and worktrees.
+- Coding agents: T3 Code, Claude Code, Antigravity, Hermes, HanniPI, OpenCode, Orca. HanniGram keeps their memory.
+- Daily tools: CachyOS with KDE Plasma, kitty, fish, Zen, Obsidian, Kate, Godot, Blender, Pengdol.
+- Servers: Proxmox, Docker, Linux and Windows Server, on my own hardware.
+- Skills: the list is at https://alpefe.me/stack/.
 
 ## Gear
 
-- **Cameras**: Fujifilm X100VI, Sony Cyber-shot T900.
-- **GPU**: NVIDIA RTX 5070 Ti (16 GB VRAM) for local diffusion LoRA training and inference.
-- **Monitors**: Samsung QN90D, Gigabyte M28U.
-- **Phone**: Samsung Galaxy S26 Ultra (also runs `fuji-ptp-android`).
-- **Peripherals**: Logitech desk essentials.
+- Cameras: Fujifilm X100VI and Sony Cyber-shot T900.
+- Graphics card: NVIDIA RTX 5070 Ti with 16 GB.
+- Screens: Samsung QN90D and Gigabyte M28U.
+- Phone: Samsung Galaxy S26 Ultra.
+- Desk accessories: Logitech.
 
 ## Writing
 
 ### A 12 KB handheld brand and making a static site readable by agents (2026-12-13)
 - URL: https://alpefe.me/blog/2026-12-13-handheld-brand-and-agent-discovery.html
-- Summary: Built a cohesive Nintendo DS/3DS semi-industrial matte brand using 100% self-hosted fonts: a 12 KB Latin+Kana subset of Ark Pixel 12px (down from ~790 KB via `fontTools.subset`) paired with three widths of OpenMono. Packaged the font and guidelines into `AlPeFe/brand` and `AlPeFe/agent-skills`, and added agentic discovery endpoints (`llms.txt`, `llms-full.txt`, `projects.json`, `feed.xml`, `robots.txt`, `sitemap.xml`, and `schema.org` JSON-LD) to `alpefe.me`.
+- Summary: I paired a 12 KB subset of Ark Pixel with OpenMono, packaged the brand as an agent skill and added llms.txt and JSON-LD.
 
 ### Teaching a 0.6B diffusion model one loud style (2026-12-02)
 - URL: https://alpefe.me/blog/2026-12-02-sana-06b-maximalist-style.html
-- Summary: Trained a style LoRA on 91 cleaned images using NVIDIA `Sana_Sprint_0.6B_1024px_teacher_diffusers` on a local RTX 5070 Ti (16 GB VRAM). Validated the 32x DC-AE VAE round-trip first, auto-captioned strictly subjects-only with `Qwen2.5-VL-3B-Instruct`, diagnosed an under-trained v1 run where LoRA delta norm was only 1.3% of the base `to_k` Frobenius norm (~120), raised LR to `6e-4` with cached latents/Gemma-2-2B embeddings, and fused weights into a standalone generator (~1.4s/img 20-step Teacher, ~0.35s/img distilled SANA-Sprint).
+- Summary: I trained a style LoRA for SANA-Sprint 0.6B on 91 images, caught a 1.3% weight-norm problem and fused the result into a generator that takes 0.35 s.

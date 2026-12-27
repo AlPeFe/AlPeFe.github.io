@@ -1,6 +1,6 @@
 {
   "owner": {
-    "name": "Alex Pérez Ferreira",
+    "name": "alpefe",
     "handles": ["alpefe", "polaper"],
     "url": "https://alpefe.me/",
     "email": "alexpf.me@gmail.com",
@@ -22,7 +22,7 @@
       "visibility": "public",
       "stack": ["PyTorch", "Hugging Face", "Diffusers"],
       "url": "https://github.com/AlPeFe/sana-style-project",
-      "description": "End-to-end LoRA training and weight fusion on SANA-Sprint 0.6B (20-step Teacher & 2-4 step Sprint) for an always-on maximalist style, with multi-epoch evals, ADRs and Hugging Face weights."
+      "description": "I trained a LoRA on SANA-Sprint 0.6B and fused it into the model. The repo has the evals for each epoch, the decision records and a link to the weights on Hugging Face."
     },
     {
       "id": "02",
@@ -32,7 +32,7 @@
       "visibility": "public",
       "stack": ["AI Toolkit", "CLI", "TUI"],
       "url": "https://github.com/AlPeFe/HanniPI",
-      "description": "AI agent toolkit with unified LLM API, agent loop, TUI and coding agent CLI."
+      "description": "My fork of pi, a coding agent for the terminal. It talks to several model providers through one API."
     },
     {
       "id": "03",
@@ -42,7 +42,7 @@
       "visibility": "public",
       "stack": ["C#", "SQLite", "FTS5", "HTTP API"],
       "url": "https://github.com/AlPeFe/HanniGram",
-      "description": "Persistent project memory for AI coding agents backed by SQLite, FTS5 and an HTTP API."
+      "description": "Memory for coding agents. It keeps each project in SQLite, with full-text search and an HTTP API."
     },
     {
       "id": "04",
@@ -52,7 +52,7 @@
       "visibility": "public",
       "stack": ["C#", "Asterisk", "VoIP", "TTS"],
       "url": "https://github.com/AlPeFe/hermes-asterisk-voip",
-      "description": "LAN voice pipeline connecting AI agents to Asterisk VoIP and softphones via TTS."
+      "description": "Lets an agent call a softphone on my network. It turns text into speech and sends it through Asterisk."
     },
     {
       "id": "05",
@@ -62,7 +62,7 @@
       "visibility": "public",
       "stack": ["C#", "MCP", "SQL Server"],
       "url": "https://github.com/AlPeFe/SqlServerMcp",
-      "description": "MCP server exposing SQL Server schemas and business rules as contextual resources for LLMs."
+      "description": "An MCP server that gives a model the SQL Server schema and the business rules behind it."
     },
     {
       "id": "06",
@@ -72,7 +72,7 @@
       "visibility": "private",
       "stack": ["MCP", "Healthtech"],
       "url": null,
-      "description": "Vendor-neutral MCP tooling for medical transport letting AI agents query live services, scheduled transfers and operational statistics on GAM in natural language."
+      "description": "MCP tools that answer questions about medical transport services and their statistics."
     },
     {
       "id": "07",
@@ -82,7 +82,7 @@
       "visibility": "public",
       "stack": ["Kotlin", "Compose", "Rust JNI", "USB PTP"],
       "url": "https://github.com/AlPeFe/fuji-ptp-android",
-      "description": "Android app to read and write Custom Recipes on the Fujifilm X100VI over USB PTP."
+      "description": "An Android app that reads and writes custom recipes on the Fujifilm X100VI over USB."
     },
     {
       "id": "08",
@@ -92,7 +92,7 @@
       "visibility": "public",
       "stack": ["Python", "CLI", "USB PTP"],
       "url": "https://github.com/AlPeFe/ozure",
-      "description": "CLI and agent skill to push Fujifilm film recipes directly to camera C1-C7 slots over USB."
+      "description": "A command line tool and agent skill that writes Fujifilm recipes to slots C1 to C7 over USB."
     },
     {
       "id": "09",
@@ -102,7 +102,7 @@
       "visibility": "public",
       "stack": ["Rust", "egui", "Linux", "RAW"],
       "url": "https://github.com/AlPeFe/rafaga",
-      "description": "Read-only Fujifilm .RAF and JPEG image viewer for Linux with zero-chrome HUD hidden by default."
+      "description": "A read-only viewer for Fujifilm RAF and JPEG files on Linux. The on-screen info stays hidden until you ask for it."
     },
     {
       "id": "10",
@@ -112,7 +112,7 @@
       "visibility": "public",
       "stack": ["Rust", "TUI", "Sixel", "Kitty"],
       "url": "https://github.com/AlPeFe/hantho",
-      "description": "Terminal manga reader with Sixel/Kitty graphics, Mihon extensions and AniList sync."
+      "description": "Reads manga in the terminal with Sixel or Kitty graphics. It uses Mihon extensions and syncs with AniList."
     },
     {
       "id": "11",
@@ -122,7 +122,7 @@
       "visibility": "public",
       "stack": ["Rust", "Svelte", "Android", "LAN Server"],
       "url": "https://github.com/AlPeFe/kivotos",
-      "description": "Local-first ROM library manager and LAN download server packaged as a single binary."
+      "description": "Manages a ROM library and serves downloads on the local network. It ships as one binary."
     },
     {
       "id": "12",
@@ -132,7 +132,7 @@
       "visibility": "public",
       "stack": ["JavaScript", "MV3", "Brand v2"],
       "url": "https://github.com/AlPeFe/velo",
-      "description": "Minimal 296px Manifest V3 browser extension bundling local Brand v2 tokens and fonts with zero CDN."
+      "description": "Changes the speed of any HTML5 video, from 0.25x to 16x. It has no background process."
     },
     {
       "id": "13",
@@ -142,7 +142,7 @@
       "visibility": "public",
       "stack": [".NET 10", "Rust", "ONNX", "PWA"],
       "url": "https://github.com/AlPeFe/tsuyu",
-      "description": "Multi-platform web, Android and Firefox extension tool running .NET 10 and Rust ONNX pipelines."
+      "description": "My own archive for bookmarks, videos, notes and files, built with .NET 10 and Rust."
     },
     {
       "id": "14",
@@ -152,7 +152,7 @@
       "visibility": "public",
       "stack": ["Python", "Blender 5.3", "PICA200", "3D"],
       "url": "https://github.com/AlPeFe/nagoya-3ds-assets",
-      "description": "Low-poly 3D urban asset pipeline and visual style guide targeting PS2 and Nintendo 3DS PICA200 budgets."
+      "description": "Low poly Japanese city models made in Blender within PS2 and 3DS polygon budgets, with a style guide."
     },
     {
       "id": "15",
@@ -162,7 +162,7 @@
       "visibility": "public",
       "stack": ["C#", ".NET 10", "OIDC", "OAuth 2.0"],
       "url": "https://github.com/AlPeFe/HanniMe",
-      "description": "Reusable OpenID Connect and OAuth 2.0 identity server with an admin panel on .NET 10."
+      "description": "A sign-in server for OpenID Connect and OAuth 2.0 with an admin panel, on .NET 10."
     },
     {
       "id": "16",
@@ -172,7 +172,7 @@
       "visibility": "public",
       "stack": ["Rust", "Wayland", "Cairo"],
       "url": "https://github.com/AlPeFe/pengdol",
-      "description": "Lightweight Wayland layer-shell radial launcher written in Rust and Cairo under 0.5 MiB PSS."
+      "description": "A radial launcher for Wayland, written in Rust. It uses under 0.5 MiB of memory."
     },
     {
       "id": "17",
@@ -182,7 +182,7 @@
       "visibility": "public",
       "stack": ["Rust", "Bluetooth", "Thermal Printer", "MCP"],
       "url": "https://github.com/AlPeFe/x5h-printer",
-      "description": "Rust library, CLI, MCP server and web UI driving 58mm X5h Bluetooth thermal printers with Atkinson dithering."
+      "description": "Prints to X5h 58 mm Bluetooth thermal printers. It is a Rust library with a command line tool, an MCP server and a web page."
     },
     {
       "id": "18",
@@ -192,7 +192,7 @@
       "visibility": "public",
       "stack": ["C", "ESP32", "Embedded", "Rust"],
       "url": "https://github.com/AlPeFe/mascota-esp32",
-      "description": "PS1-style low-poly ESP32 desk pet reacting to live PC resource telemetry."
+      "description": "A desk pet on an ESP32, drawn in PS1 low poly. It reacts to how busy my PC is."
     },
     {
       "id": "19",
@@ -202,7 +202,7 @@
       "visibility": "public",
       "stack": ["Shell", "ADB"],
       "url": "https://github.com/AlPeFe/xiaomi-tv-debloat",
-      "description": "Reversible ADB debloat script for Xiaomi Mi TV freeing RAM and storage."
+      "description": "An ADB script that disables bloat on a Xiaomi Mi TV to free memory and storage. You can undo it."
     },
     {
       "id": "20",
@@ -212,7 +212,7 @@
       "visibility": "private",
       "stack": [".NET", "On-Prem", "Healthtech"],
       "url": null,
-      "description": "On-prem fleet, compliance and staff management platform for medical transport."
+      "description": "Manages vehicles, expiry dates and staff for medical transport, on our own servers."
     },
     {
       "id": "21",
@@ -222,7 +222,7 @@
       "visibility": "public",
       "stack": ["Content-Addressed", "ZIP"],
       "url": "https://github.com/AlPeFe/snapart",
-      "description": "Portable web snapshots as content-addressed, atomic ZIP artifacts servable without extraction."
+      "description": "Saves a web page into one ZIP file that you can serve without unpacking it."
     },
     {
       "id": "22",
@@ -232,7 +232,7 @@
       "visibility": "private",
       "stack": ["Self-Hosted", "Navidrome", "Docker"],
       "url": null,
-      "description": "Self-hosted music pipeline with deduplicated downloads, Navidrome, AudioMuse-AI and daily NAS sync."
+      "description": "My music server. It downloads without duplicates, plays through Navidrome and copies to the NAS every day."
     }
   ]
 }
