@@ -3,37 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Teaching a 0.6B diffusion model one loud style — alpefe</title>
+<title>Teaching a 0.6B diffusion model one loud style · alpefe</title>
 <meta name="description" content="Notes from training a SANA-Sprint 0.6B style LoRA on 91 images, catching a 1.3% weight-norm trap, and fusing it into a 0.35s generator.">
-<meta name="theme-color" content="#d9dad3">
-<meta name="color-scheme" content="light only">
+<meta name="theme-color" content="#141513">
+<meta name="color-scheme" content="dark">
 <meta name="author" content="Alex Pérez Ferreira (alpefe)">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="alpefe">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Teaching a 0.6B diffusion model one loud style — alpefe">
+<meta property="og:title" content="Teaching a 0.6B diffusion model one loud style · alpefe">
 <meta property="og:description" content="Notes from training a SANA-Sprint 0.6B style LoRA on 91 images, catching a 1.3% weight-norm trap, and fusing it into a 0.35s generator.">
 <meta property="og:url" content="https://alpefe.me/blog/2026-12-02-sana-06b-maximalist-style.html">
 <meta property="og:image" content="https://alpefe.me/assets/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="alpefe / polaper — Alex Pérez Ferreira: .NET, AI, infrastructure and cybersecurity">
+<meta property="og:image:alt" content="alpefe / polaper: Alex Pérez Ferreira, .NET, AI, infrastructure and cybersecurity">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@alpefe_me">
 <meta name="twitter:creator" content="@alpefe_me">
-<meta name="twitter:title" content="Teaching a 0.6B diffusion model one loud style — alpefe">
+<meta name="twitter:title" content="Teaching a 0.6B diffusion model one loud style · alpefe">
 <meta name="twitter:description" content="Notes from training a SANA-Sprint 0.6B style LoRA on 91 images, catching a 1.3% weight-norm trap, and fusing it into a 0.35s generator.">
 <meta name="twitter:image" content="https://alpefe.me/assets/og-card.png">
 <link rel="apple-touch-icon" href="../favicon.png">
-<link rel="preload" href="../assets/fonts/ark-pixel-12px-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../assets/fonts/OpenMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="canonical" href="https://alpefe.me/blog/2026-12-02-sana-06b-maximalist-style.html">
 <link rel="alternate" type="application/atom+xml" title="alpefe notes" href="/feed.xml">
 <link rel="alternate" type="text/markdown" title="LLMs index" href="/llms.txt">
-<link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg?v=4">
 <link rel="alternate icon" href="../favicon.ico?v=2">
-<link rel="stylesheet" href="../assets/site.css?v=59">
+<link rel="preload" href="../assets/fonts/ark-pixel-12px-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css?v=84">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -51,46 +50,23 @@
   "keywords": ["SANA-Sprint 0.6B", "LoRA", "Diffusion", "Weight Fusion", "PyTorch"]
 }
 </script>
-<script src="../assets/theme.js?v=5"></script>
-<script src="../assets/nav.js" defer></script>
-<script src="../assets/site.js?v=13" defer></script>
+<script src="../assets/nav.js?v=3" defer></script>
 </head>
 <body>
 
 <div class="wrap">
-  <header class="site-header">
-    <div class="col-wide header-inner">
-      <div style="display:inline-flex;align-items:center;gap:12px;">
-        <a href="../" class="id-lockup" aria-label="alpefe.me home">
-          <span class="glyph-mark" aria-hidden="true">
-            <svg viewBox="0 0 32 32" width="30" height="30" fill="none">
-            <rect width="32" height="32" rx="8" fill="#1b1c19"/>
-            <rect x="7" y="7" width="4.5" height="4.5" rx="1" fill="#f4f4ef" opacity="0.35"/>
-            <rect x="13.75" y="7" width="4.5" height="4.5" rx="1" fill="#f4f4ef"/>
-            <rect x="20.5" y="7" width="4.5" height="4.5" rx="1" fill="#f2b8d8"/>
-            <rect x="7" y="13.75" width="4.5" height="4.5" rx="1" fill="#f4f4ef"/>
-            <rect x="13.75" y="13.75" width="4.5" height="4.5" rx="1" fill="#f2b8d8"/>
-            <rect x="20.5" y="13.75" width="4.5" height="4.5" rx="1" fill="#f4f4ef"/>
-            <rect x="7" y="20.5" width="4.5" height="4.5" rx="1" fill="#f4f4ef"/>
-            <rect x="13.75" y="20.5" width="4.5" height="4.5" rx="1" fill="#f4f4ef" opacity="0.35"/>
-            <rect x="20.5" y="20.5" width="4.5" height="4.5" rx="1" fill="#f4f4ef"/>
-          </svg>
-          </span>
-          <span class="id-text">
-            <strong>ALPEFE / POLAPER</strong>
-            <span>SOFTWARE &middot; SELF-HOSTED &middot; 42.8&deg;N</span>
-          </span>
-        </a>
-        <span class="route-badge">blog</span>
-      </div>
 
-      <div class="header-right">
-        <div class="keitai-status" aria-hidden="true">
-          <span class="sig-bars"><i></i><i></i><i></i><i></i></span>
-          <span id="sysClock">00<span class="sys-colon">:</span>00</span>
-        </div>
-        <button class="sfx-btn" type="button" aria-label="Toggle UI sound effects" aria-pressed="false" title="Toggle tactile sound (M)">sfx:off</button>
-      </div>
+  <header class="site-header">
+    <div class="col">
+      <a class="brand" href="../">alpefe</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a class="nav-link" href="../projects/">projects</a>
+        <a class="nav-link" href="../photos/">photos</a>
+        <a class="nav-link is-active" href="../blog/">blog</a>
+        <a class="nav-link" href="../stack/">stack</a>
+        <a class="nav-link" href="../gear/">gear</a>
+        <a class="nav-link" href="../about/">about</a>
+      </nav>
     </div>
   </header>
 
@@ -99,17 +75,17 @@
       <div class="col-narrow">
         <header class="article-hero">
           <a class="back-link" href="./">&larr; back to blog</a>
-          <h1 class="page-title"><em>Teaching a 0.6B diffusion model one loud style</em>.</h1>
-          <p class="post-meta"><time datetime="2026-12-02">2026-12-02</time> &middot; 3 min read &middot; <span class="hl-pill hl-pill--violet">LoRA &middot; SANA 0.6B</span></p>
+          <h1 class="article-title">Teaching a 0.6B diffusion model one loud style</h1>
+          <p class="post-meta"><time datetime="2026-12-02">2026-12-02</time> &middot; 3 min read &middot; <span class="meta-pill meta-pill--violet">LoRA &middot; SANA 0.6B</span></p>
         </header>
 
         <div class="article-content">
           <section>
             <p class="prose">
-              I had a folder of 95 images in a very specific, hyper-maximalist style — gold crowns, pachinko chrome lettering, neon vaporwave clutter — and wanted the smallest local model that would <em>always</em> generate like this. No trigger words, no switching adapters, and I didn't care if it completely forgot how to draw normal photos.
+              I had a folder of 95 images in a very specific, hyper-maximalist style (gold crowns, pachinko chrome lettering, neon vaporwave clutter) and wanted the smallest local model that would <em>always</em> generate like this. No trigger words, no switching adapters, and I didn't care if it completely forgot how to draw normal photos.
             </p>
             <p class="prose">
-              With 95 images you obviously don't train from scratch, so the play was LoRA fine-tuning plus permanent weight fusion on top of a tiny base model. On my RTX 5070 Ti (16 GB VRAM), I settled on NVIDIA's <code>Sana_Sprint_0.6B_1024px_teacher_diffusers</code>: a 600M DiT with <code>qk_norm</code> whose LoRAs transfer cleanly to the distilled 2–4 step <strong>SANA-Sprint</strong> model.
+              With 95 images you obviously don't train from scratch, so the play was LoRA fine-tuning plus permanent weight fusion on top of a tiny base model. On my RTX 5070 Ti (16 GB VRAM), I settled on NVIDIA's <code>Sana_Sprint_0.6B_1024px_teacher_diffusers</code>: a 600M DiT with <code>qk_norm</code> whose LoRAs transfer cleanly to the distilled 2-4 step <strong>SANA-Sprint</strong> model.
             </p>
           </section>
 
@@ -130,7 +106,7 @@
           <section>
             <h2>The 1.3% weight-norm trap</h2>
             <p class="prose">
-              My first run (<code>lr = 1.5e-4</code>, <code>rank = 32</code> on attention + MixFFN, 1500 steps) finished in 9 minutes and… barely changed the output. Checking the Rectified Flow loss at <code>sigma = 0.5</code> confirmed the math and <code>timestep_scale = 0.001</code> were right, so I checked the weights directly: the base <code>to_k</code> matrices in SANA Teacher sit at a Frobenius norm of <code>~120</code>, and my LoRA delta was only <code>1.59</code> — a <code>1.3%</code> nudge.
+              My first run (<code>lr = 1.5e-4</code>, <code>rank = 32</code> on attention + MixFFN, 1500 steps) finished in 9 minutes and barely changed the output. Checking the Rectified Flow loss at <code>sigma = 0.5</code> confirmed the math and <code>timestep_scale = 0.001</code> were right, so I checked the weights directly: the base <code>to_k</code> matrices in SANA Teacher sit at a Frobenius norm of <code>~120</code>, and my LoRA delta was only <code>1.59</code>: a <code>1.3%</code> nudge.
             </p>
             <p class="prose">
               Cranking the adapter weight to <code>2.0</code> suddenly exploded into pure gold pachinko. Right direction, just wildly under-trained. For v2 I bumped the learning rate to <code>6e-4</code>, dropped <code>weight_decay</code> to <code>1e-4</code>, cached all latents and Gemma-2-2B embeddings up front, and saved four checkpoints across 1600 steps (~10.5 min total).
@@ -143,19 +119,19 @@
           </figure>
 
           <section>
-            <h2>What worked — and what broke</h2>
+            <h2>What worked, and what broke</h2>
             <p class="prose">
               Fusing <code>step_1600</code> permanently into both the 20-step Teacher (<code>scale = 1.55</code>, ~1.4s) and the distilled 4-step Sprint (<code>scale = 1.40</code>, ~0.36s per 1024px image!) worked on the first try. Every plain prompt immediately picks up the aesthetic.
             </p>
             <p class="prose">
-              The honest catch showed up when I tested an ad-style prompt (<em>"convenience store coffee offer for new customers"</em>): the model tried to spell the words and produced unreadable chrome gibberish, and pushing <code>lora_scale</code> past <code>1.2</code> made busy faces and edges look slightly fried. That's the real trade-off here — 0.6B + a 32&times; VAE simply can't do crisp small typography, and extrapolating a LoRA above <code>1.0</code> always adds crunch. If I revisit this, the clean fixes are either full fine-tuning the 600M transformer so it hits full strength at <code>1.0</code>, or moving the same 91-image set onto an 8&times; VAE model like SD 3.5 Medium or FLUX FP8.
+              The honest catch showed up when I tested an ad-style prompt (<em>"convenience store coffee offer for new customers"</em>): the model tried to spell the words and produced unreadable chrome gibberish, and pushing <code>lora_scale</code> past <code>1.2</code> made busy faces and edges look slightly fried. That's the real trade-off here: 0.6B + a 32&times; VAE simply can't do crisp small typography, and extrapolating a LoRA above <code>1.0</code> always adds crunch. If I revisit this, the clean fixes are either full fine-tuning the 600M transformer so it hits full strength at <code>1.0</code>, or moving the same 91-image set onto an 8&times; VAE model like SD 3.5 Medium or FLUX FP8.
             </p>
           </section>
 
           <section>
             <h2>Artifacts</h2>
             <p class="prose">
-              All scripts, multi-epoch grids, and Architecture Decision Records live in <a href="https://github.com/AlPeFe/sana-style-project" target="_blank" rel="noopener">AlPeFe/sana-style-project</a>. The weights are on Hugging Face: <a href="https://huggingface.co/polaper/sana-0.6b-maximalist-lora" target="_blank" rel="noopener">LoRA</a>, <a href="https://huggingface.co/polaper/sana-0.6b-maximalist-teacher" target="_blank" rel="noopener">Teacher (20 steps)</a>, and <a href="https://huggingface.co/polaper/sana-0.6b-maximalist-sprint" target="_blank" rel="noopener">Sprint (2–4 steps)</a>.
+              All scripts, multi-epoch grids, and Architecture Decision Records live in <a href="https://github.com/AlPeFe/sana-style-project" target="_blank" rel="noopener">AlPeFe/sana-style-project</a>. The weights are on Hugging Face: <a href="https://huggingface.co/polaper/sana-0.6b-maximalist-lora" target="_blank" rel="noopener">LoRA</a>, <a href="https://huggingface.co/polaper/sana-0.6b-maximalist-teacher" target="_blank" rel="noopener">Teacher (20 steps)</a>, and <a href="https://huggingface.co/polaper/sana-0.6b-maximalist-sprint" target="_blank" rel="noopener">Sprint (2-4 steps)</a>.
             </p>
           </section>
         </div>
@@ -164,29 +140,9 @@
   </main>
 
   <footer class="site-footer">
-    <div class="col-narrow footer-inner">
-      <div class="foot-links">
-        <a href="./">&larr; back to blog</a>
-        <a href="../">index</a>
-      </div>
-      <div class="wanderer-meter" title="Scroll progress">
-        <span class="wm-label" id="wmLabel">LVL 01 &middot; WANDERER</span>
-        <span class="wm-track"><span class="wm-fill" id="wmFill"></span></span>
-      </div>
-    </div>
+    <div class="col"><a href="https://github.com/AlPeFe" rel="me noopener" target="_blank">GitHub</a><a href="https://huggingface.co/polaper" rel="me noopener" target="_blank">Hugging Face</a><a href="https://www.linkedin.com/in/alex-p%C3%A9rez-ferreira-a790b0236/" rel="me noopener" target="_blank">LinkedIn</a><a href="https://x.com/alpefe_me" rel="me noopener" target="_blank">X</a><a href="https://www.instagram.com/alpefe.exe" rel="me noopener" target="_blank">Instagram</a><a href="mailto:alexpf.me@gmail.com">Email</a><a href="/llms.txt">llms.txt</a></div>
   </footer>
 
-  <div class="softkey-dock">
-    <nav class="softkey-nav" aria-label="Primary">
-      <a href="../"><span class="sk-ic" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.5L8 2.8l5.5 4.7"/><path d="M4 6.8V13h8V6.8"/><rect x="6.6" y="9.4" width="2.8" height="3.6"/></svg></span>index</a>
-      <a href="../projects/"><span class="sk-ic" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4.5h4.2l1.4 1.5H14v7H2z"/></svg></span>projects</a>
-      <a href="../stack/"><span class="sk-ic" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="11" height="3.4" rx="1"/><rect x="2.5" y="6.3" width="11" height="3.4" rx="1"/><rect x="2.5" y="10.1" width="11" height="3.4" rx="1"/></svg></span>stack</a>
-      <a href="../gear/"><span class="sk-ic" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4.2" y="4.2" width="7.6" height="7.6" rx="1.4"/><path d="M6.2 2v2.2M9.8 2v2.2M6.2 11.8V14M9.8 11.8V14M2 6.2h2.2M2 9.8h2.2M11.8 6.2H14M11.8 9.8H14"/></svg></span>gear</a>
-      <a href="../photos/"><span class="sk-ic" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.2" width="12" height="8.8" rx="1.8"/><circle cx="8.6" cy="8.6" r="2.4"/><circle cx="4.6" cy="6.6" r="0.6" fill="currentColor" stroke="none"/></svg></span>photos</a>
-      <a href="./" class="is-active" aria-current="page"><span class="sk-ic" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="2.2" width="10" height="11.6" rx="1.4"/><path d="M5.5 5.6h5M5.5 8.2h5M5.5 10.8h3.2"/></svg></span>blog</a>
-      <a href="../about/"><span class="sk-ic" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="5.6" r="2.5"/><path d="M3.2 13.4c.7-2.4 2.6-3.6 4.8-3.6s4.1 1.2 4.8 3.6"/></svg></span>about</a>
-    </nav>
-  </div>
 </div>
 
 </body>

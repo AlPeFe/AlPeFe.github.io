@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About Alex Pérez Ferreira (alpefe / polaper)</title>
 <meta name="description" content="About Alex Pérez Ferreira (alpefe / polaper): .NET engineer based in Spain (42.8°N), working on AI agents, cybersecurity (SC-900, Google Cybersecurity) and self-hosted Linux.">
-<meta name="theme-color" content="#d9dad3">
-<meta name="color-scheme" content="light only">
+<meta name="theme-color" content="#141513">
+<meta name="color-scheme" content="dark">
 <meta name="author" content="Alex Pérez Ferreira (alpefe)">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="profile">
@@ -18,7 +18,7 @@
 <meta property="og:image" content="https://alpefe.me/assets/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="alpefe / polaper — Alex Pérez Ferreira: .NET, AI, infrastructure and cybersecurity">
+<meta property="og:image:alt" content="alpefe / polaper: Alex Pérez Ferreira, .NET, AI, infrastructure and cybersecurity">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@alpefe_me">
 <meta name="twitter:creator" content="@alpefe_me">
@@ -26,18 +26,37 @@
 <meta name="twitter:description" content="About Alex Pérez Ferreira (alpefe / polaper): .NET engineer based in Spain (42.8°N), working on AI agents, cybersecurity (SC-900, Google Cybersecurity) and self-hosted Linux.">
 <meta name="twitter:image" content="https://alpefe.me/assets/og-card.png">
 <link rel="apple-touch-icon" href="../favicon.png">
-<link rel="preload" href="../assets/fonts/ark-pixel-12px-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../assets/fonts/OpenMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="canonical" href="https://alpefe.me/about/">
 <link rel="alternate" type="text/markdown" title="LLMs index" href="/llms.txt">
-<link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg?v=4">
 <link rel="alternate icon" href="../favicon.ico?v=2">
-<link rel="stylesheet" href="../assets/site.css?v=59">
+<link rel="preload" href="../assets/fonts/ark-pixel-12px-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css?v=84">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "ProfilePage",
   "url": "https://alpefe.me/about/",
+  "isPartOf": {
+    "@id": "https://alpefe.me/#website"
+  },
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://alpefe.me/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "About",
+        "item": "https://alpefe.me/about/"
+      }
+    ]
+  },
   "mainEntity": {
     "@type": "Person",
     "name": "Alex Pérez Ferreira",
@@ -55,151 +74,541 @@
   }
 }
 </script>
-<script src="../assets/theme.js?v=5"></script>
-<script src="../assets/nav.js" defer></script>
-<script src="../assets/site.js?v=13" defer></script>
+<script src="../assets/nav.js?v=3" defer></script>
+<script src="../assets/about.js?v=2" defer data-pjax-script></script>
 </head>
 <body>
 
 <div class="wrap">
-  <header class="site-header">
-    <div class="col-wide header-inner">
-      <div style="display:inline-flex;align-items:center;gap:12px;">
-        <a href="../" class="id-lockup" aria-label="alpefe.me home">
-          <span class="glyph-mark" aria-hidden="true">
-            <svg viewBox="0 0 32 32" width="30" height="30" fill="none">
-            <rect width="32" height="32" rx="8" fill="#1b1c19"/>
-            <rect x="7" y="7" width="4.5" height="4.5" rx="1" fill="#f4f4ef" opacity="0.35"/>
-            <rect x="13.75" y="7" width="4.5" height="4.5" rx="1" fill="#f4f4ef"/>
-            <rect x="20.5" y="7" width="4.5" height="4.5" rx="1" fill="#f2b8d8"/>
-            <rect x="7" y="13.75" width="4.5" height="4.5" rx="1" fill="#f4f4ef"/>
-            <rect x="13.75" y="13.75" width="4.5" height="4.5" rx="1" fill="#f2b8d8"/>
-            <rect x="20.5" y="13.75" width="4.5" height="4.5" rx="1" fill="#f4f4ef"/>
-            <rect x="7" y="20.5" width="4.5" height="4.5" rx="1" fill="#f4f4ef"/>
-            <rect x="13.75" y="20.5" width="4.5" height="4.5" rx="1" fill="#f4f4ef" opacity="0.35"/>
-            <rect x="20.5" y="20.5" width="4.5" height="4.5" rx="1" fill="#f4f4ef"/>
-          </svg>
-          </span>
-          <span class="id-text">
-            <strong>ALPEFE / POLAPER</strong>
-            <span>SOFTWARE &middot; SELF-HOSTED &middot; 42.8&deg;N</span>
-          </span>
-        </a>
-        <span class="route-badge">about</span>
-      </div>
+  <link rel="stylesheet" href="../assets/about.css?v=3">
 
-      <div class="header-right">
-        <div class="keitai-status" aria-hidden="true">
-          <span class="sig-bars"><i></i><i></i><i></i><i></i></span>
-          <span id="sysClock">00<span class="sys-colon">:</span>00</span>
-        </div>
-        <button class="sfx-btn" type="button" aria-label="Toggle UI sound effects" aria-pressed="false" title="Toggle tactile sound (M)">sfx:off</button>
-      </div>
+  <header class="site-header" id="top">
+    <div class="col">
+      <a class="brand" href="../">alpefe</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a class="nav-link" href="../projects/">projects</a>
+        <a class="nav-link" href="../photos/">photos</a>
+        <a class="nav-link" href="../blog/">blog</a>
+        <a class="nav-link" href="../stack/">stack</a>
+        <a class="nav-link" href="../gear/">gear</a>
+        <a class="nav-link is-active" href="./" aria-current="page">about</a>
+      </nav>
     </div>
   </header>
 
-  <main>
-    <section class="sub-hero">
-      <div class="col-narrow">
-        <div class="list-kicker"><span>INPUT_06 // PROFILE</span><span>42.8&deg;N, SPAIN</span></div>
-        <h1 class="sub-h1">About</h1>
-        <p class="hero-intro">
-          Software engineer &mdash; .NET, backend and system architecture, with a growing pull toward AI infrastructure, cybersecurity, Linux and self-hosted tech. I like building practical tools, tinkering with new tech, and exploring where software engineering, automation and AI meet.
-        </p>
+  <main class="about-page">
+    <!-- PART 1: ABOUT ME (clean retro 90s Heisei print style, personal, text-driven) -->
+    <section class="ab-intro" aria-labelledby="ab-title">
+      <div class="ab-shell">
+        <div class="ab-topbar">
+          <p class="ab-stamp">
+            <span>ALPEFE / POLAPER</span>
+            <span class="ab-dot" aria-hidden="true">&middot;</span>
+            <span>42.8&deg;N, SPAIN</span>
+          </p>
+          <a class="ab-jump" href="#board">the photo board &darr;</a>
+        </div>
+
+        <div class="ab-hero">
+          <h1 id="ab-title" class="ab-headline">
+            <span class="ab-headline-row">Hi, I&rsquo;m <em class="ab-accent">Alex.</em></span>
+            <span class="ab-headline-row">I like <em>computers.</em></span>
+          </h1>
+
+          <!-- Minimal monochrome cobalt-ink stamp mark (drawn in SVG) -->
+          <svg class="ab-seal" width="92" height="92" viewBox="0 0 92 92" fill="none" aria-hidden="true">
+            <rect x="4" y="4" width="84" height="84" rx="10" stroke="currentColor" stroke-width="2"/>
+            <rect x="20" y="25" width="52" height="32" rx="3" stroke="currentColor" stroke-width="2"/>
+            <rect x="27" y="19" width="14" height="6" rx="1" stroke="currentColor" stroke-width="2"/>
+            <circle cx="48" cy="41" r="10.5" stroke="currentColor" stroke-width="2"/>
+            <circle cx="48" cy="41" r="4" stroke="currentColor" stroke-width="1.6"/>
+            <rect x="59" y="30" width="6" height="4" fill="currentColor"/>
+            <circle cx="29" cy="34" r="2" fill="currentColor"/>
+            <text x="46" y="74" text-anchor="middle" fill="currentColor" font-family="OpenMono, monospace" font-size="10.5" font-weight="700" letter-spacing="1.6">42.8°N</text>
+          </svg>
+        </div>
+
+        <div class="ab-grid">
+          <div class="ab-prose">
+            <p class="ab-lead">By trade I do .NET, backend and system architecture, with a growing pull toward AI infrastructure, cybersecurity, Linux and self-hosting.</p>
+            <p>Mostly I build small tools and run them on my own machines. Things like <a href="../projects/#pengdol">Pengdol</a>, a radial menu for KDE; <a href="../projects/#x5h-printer">x5h-printer</a>, a library for tiny Bluetooth thermal printers; <a href="../projects/#mascota-esp32">mascota-esp32</a>, a PS1-style low-poly desk pet; and <a href="../projects/#kivotos">kivotos</a>, a ROM library manager.</p>
+            <p>My daily system is CachyOS with KDE Plasma. When I&rsquo;m not at the desk I walk around taking photos&mdash;with a Fujifilm X100VI and a Sony Cyber-shot T900, alongside older Fujifilm X-T20 files and film scans kept on my server. And I like <a href="https://www.tiktok.com/@mjhrin/video/7418275017928084742" target="_blank" rel="noopener">Hanni (NewJeans)</a>.</p>
+          </div>
+
+          <aside class="ab-profile" aria-label="Profile details">
+            <div class="ab-profile-head">
+              <h2 class="ab-profile-title">Profile</h2>
+              <span class="ab-profile-sub">NOTES &amp; LINKS</span>
+            </div>
+
+            <dl class="ab-specs">
+              <div class="ab-spec">
+                <dt>handle</dt>
+                <dd>alpefe / polaper</dd>
+              </div>
+              <div class="ab-spec">
+                <dt>where</dt>
+                <dd>42.8&deg;N, Spain</dd>
+              </div>
+              <div class="ab-spec">
+                <dt>desktop</dt>
+                <dd>CachyOS &middot; KDE Plasma</dd>
+              </div>
+              <div class="ab-spec">
+                <dt>cameras</dt>
+                <dd>Fujifilm X100VI &middot; Sony Cyber-shot T900</dd>
+              </div>
+              <div class="ab-spec">
+                <dt>likes</dt>
+                <dd>computers, walking with a camera, <a href="https://www.tiktok.com/@mjhrin/video/7418275017928084742" target="_blank" rel="noopener">Hanni</a></dd>
+              </div>
+              <div class="ab-spec">
+                <dt>elsewhere</dt>
+                <dd class="ab-elsewhere">
+                  <a href="https://github.com/AlPeFe" rel="me noopener" target="_blank">GitHub</a>
+                  <a href="https://huggingface.co/polaper" rel="me noopener" target="_blank">Hugging Face</a>
+                  <a href="https://www.linkedin.com/in/alex-p%C3%A9rez-ferreira-a790b0236/" rel="me noopener" target="_blank">LinkedIn</a>
+                  <a href="https://x.com/alpefe_me" rel="me noopener" target="_blank">X</a>
+                  <a href="https://www.instagram.com/alpefe.exe" rel="me noopener" target="_blank">Instagram</a>
+                  <a href="mailto:alexpf.me@gmail.com">Email</a>
+                  <a href="/llms.txt">llms.txt</a>
+                </dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
       </div>
     </section>
 
-    <section class="lower-section">
-      <div class="col-narrow">
-        <div class="list-group">
-          <div class="list-kicker"><span>PROFILE</span><span>ALPEFE / POLAPER</span></div>
-          <div class="hairline-list">
-            <div class="hl-row">
-              <span class="hl-main">Handle</span>
-              <span class="hl-sub">alpefe / polaper</span>
-              <span class="hl-right">IDENTITY</span>
-            </div>
-            <div class="hl-row">
-              <span class="hl-main">Trade</span>
-              <span class="hl-sub">I do computer things</span>
-              <span class="hl-right">ENGINEER</span>
-            </div>
-            <div class="hl-row">
-              <span class="hl-main">Base</span>
-              <span class="hl-sub">42.8&deg;N, Spain</span>
-              <span class="hl-right">1016 HPA</span>
-            </div>
-            <div class="hl-row">
-              <span class="hl-main">Terrain</span>
-              <span class="hl-pill hl-pill--violet">ai</span>
-              <span class="hl-pill hl-pill--teal">healthtech</span>
-              <span class="hl-pill hl-pill--amber">data</span>
-              <span class="hl-pill hl-pill--coral">dev</span>
-              <span class="hl-pill hl-pill--sky">cybersecurity</span>
+    <!-- PART 2: THE BOARD (separated retro 90s Heisei photography board) -->
+    <section class="ab-board" id="board" aria-labelledby="ab-board-title">
+      <div class="ab-shell ab-shell--wide">
+        <header class="ab-board-head">
+          <div class="ab-board-heading">
+            <h2 id="ab-board-title" class="ab-board-title">The Board <em class="ab-accent">20 prints</em></h2>
+            <p class="ab-board-kicker">HORIZONTAL FRAMES &middot; TAP OR CLICK ANY PRINT TO VIEW LARGE</p>
+          </div>
+          <a class="ab-all-photos" href="../photos/">all 162 on /photos/ &rarr;</a>
+        </header>
+
+        <div class="ab-mosaic" data-ab-gallery>
+          <!-- Band 1: Compact-Camera Viewfinder Hero (8 cols) + Stacked White-Bordered Prints (4 cols x 2) -->
+          <div class="ab-band ab-band--hero-left">
+            <figure class="ab-frame ab-frame--lcd">
+              <button type="button" class="ab-trigger"
+                data-full="https://photos.alpefe.me/media/771774181a2a_full.webp"
+                data-title="Frame 65"
+                data-meta="Fujifilm X-T20 · 23mm · f/13 · 1.0s · ISO 1250"
+                data-index="01">
+                <span class="ab-lcd-screen">
+                  <img src="https://photos.alpefe.me/media/771774181a2a_grid.webp" alt="Long exposure of pedestrians moving across a bright pink and blue intersection at night" width="6000" height="4000" loading="lazy" decoding="async">
+                  <span class="ab-lcd-hud" aria-hidden="true">
+                    <span class="ab-lcd-corner ab-lcd-corner--tl"></span>
+                    <span class="ab-lcd-corner ab-lcd-corner--tr"></span>
+                    <span class="ab-lcd-corner ab-lcd-corner--bl"></span>
+                    <span class="ab-lcd-corner ab-lcd-corner--br"></span>
+                    <span class="ab-lcd-top"><span>01 / 20</span><span>FUJIFILM X-T20</span></span>
+                    <span class="ab-lcd-bottom">23mm &middot; f/13 &middot; 1.0s &middot; ISO 1250</span>
+                  </span>
+                </span>
+              </button>
+              <figcaption class="ab-cap ab-cap--lcd">
+                <span class="ab-cap-id">Frame 65</span>
+                <span class="ab-cap-meta">Fujifilm X-T20 &middot; 23mm &middot; f/13 &middot; 1.0s &middot; ISO 1250</span>
+              </figcaption>
+            </figure>
+
+            <div class="ab-stack">
+              <figure class="ab-frame ab-frame--lab">
+                <button type="button" class="ab-trigger"
+                  data-full="https://photos.alpefe.me/media/3cf4a9a3680f_full.webp"
+                  data-title="Frame 44"
+                  data-meta="Fujifilm X-T20 · 23mm · f/2 · 1/220s · ISO 1250"
+                  data-index="02">
+                  <span class="ab-media">
+                    <img src="https://photos.alpefe.me/media/3cf4a9a3680f_grid.webp" alt="Cyclist riding down a narrow Japanese shopping alley lit by shop signs" width="6000" height="4000" loading="lazy" decoding="async">
+                  </span>
+                </button>
+                <figcaption class="ab-cap">
+                  <span class="ab-cap-id">Frame 44</span>
+                  <span class="ab-cap-meta">Fujifilm X-T20 &middot; 23mm &middot; f/2 &middot; 1/220s &middot; ISO 1250</span>
+                </figcaption>
+              </figure>
+
+              <figure class="ab-frame ab-frame--lab">
+                <button type="button" class="ab-trigger"
+                  data-full="https://photos.alpefe.me/media/794eca18c629_full.webp"
+                  data-title="Frame 10"
+                  data-meta="Fujifilm X100VI · 23mm · f/7.1 · 1/480s · ISO 125"
+                  data-index="03">
+                  <span class="ab-media">
+                    <img src="https://photos.alpefe.me/media/794eca18c629_grid.webp" alt="Sunlit city rooftops and distant hills under a deep blue sky" width="7728" height="5152" loading="lazy" decoding="async">
+                  </span>
+                </button>
+                <figcaption class="ab-cap">
+                  <span class="ab-cap-id">Frame 10</span>
+                  <span class="ab-cap-meta">Fujifilm X100VI &middot; 23mm &middot; f/7.1 &middot; 1/480s &middot; ISO 125</span>
+                </figcaption>
+              </figure>
             </div>
           </div>
-        </div>
 
-        <div class="list-group">
-          <div class="list-kicker"><span>ELSEWHERE</span><span>DIRECT</span></div>
-          <div class="hairline-list">
-            <a class="hl-row" href="mailto:alexpf.me@gmail.com">
-              <span class="hl-main">Email</span>
-              <span class="hl-sub">alexpf.me@gmail.com</span>
-              <span class="hl-right">MAIL &nearr;</span>
-            </a>
-            <a class="hl-row" href="https://github.com/AlPeFe" rel="me noopener" target="_blank">
-              <span class="hl-main">GitHub</span>
-              <span class="hl-sub">@AlPeFe</span>
-              <span class="hl-right">CODE &nearr;</span>
-            </a>
-            <a class="hl-row" href="https://huggingface.co/polaper" rel="me noopener" target="_blank">
-              <span class="hl-main">Hugging Face</span>
-              <span class="hl-sub">@polaper</span>
-              <span class="hl-right">WEIGHTS &nearr;</span>
-            </a>
-            <a class="hl-row" href="https://x.com/alpefe_me" rel="me noopener" target="_blank">
-              <span class="hl-main">X</span>
-              <span class="hl-sub">@alpefe_me</span>
-              <span class="hl-right">POSTS &nearr;</span>
-            </a>
-            <a class="hl-row" href="https://www.instagram.com/alpefe.exe" rel="me noopener" target="_blank">
-              <span class="hl-main">Instagram</span>
-              <span class="hl-sub">@alpefe.exe</span>
-              <span class="hl-right">FRAMES &nearr;</span>
-            </a>
-            <a class="hl-row" href="https://www.linkedin.com/in/alex-p%C3%A9rez-ferreira-a790b0236/" rel="me noopener" target="_blank">
-              <span class="hl-main">LinkedIn</span>
-              <span class="hl-sub">Alex P&eacute;rez Ferreira</span>
-              <span class="hl-right">PROFILE &nearr;</span>
-            </a>
+          <!-- Band 2: Big White-Bordered Diptych (6 + 6) -->
+          <div class="ab-band ab-band--diptych">
+            <figure class="ab-frame ab-frame--lab">
+              <button type="button" class="ab-trigger"
+                data-full="https://photos.alpefe.me/media/618e039e9514_full.webp"
+                data-title="Frame 141"
+                data-meta="Fujifilm X-T20 · 35mm · f/16 · 1/30s · ISO 200"
+                data-index="04">
+                <span class="ab-media">
+                  <img src="https://photos.alpefe.me/media/618e039e9514_grid.webp" alt="Motion-panned orange Tokyo taxi streaking past a blurred street" width="6000" height="4000" loading="lazy" decoding="async">
+                </span>
+              </button>
+              <figcaption class="ab-cap">
+                <span class="ab-cap-id">Frame 141</span>
+                <span class="ab-cap-meta">Fujifilm X-T20 &middot; 35mm &middot; f/16 &middot; 1/30s &middot; ISO 200</span>
+              </figcaption>
+            </figure>
+
+            <figure class="ab-frame ab-frame--lab">
+              <button type="button" class="ab-trigger"
+                data-full="https://photos.alpefe.me/media/5709e810f97c_full.webp"
+                data-title="Frame 73"
+                data-meta="Fujifilm X-T20 · 23mm · f/5 · 1/3200s · ISO 3200"
+                data-index="05">
+                <span class="ab-media">
+                  <img src="https://photos.alpefe.me/media/5709e810f97c_grid.webp" alt="Small pale-blue corner storefront in Japan with tidy signage" width="5954" height="3969" loading="lazy" decoding="async">
+                </span>
+              </button>
+              <figcaption class="ab-cap">
+                <span class="ab-cap-id">Frame 73</span>
+                <span class="ab-cap-meta">Fujifilm X-T20 &middot; 23mm &middot; f/5 &middot; 1/3200s &middot; ISO 3200</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Band 3: Authentic 35mm Film Strip (real Fuji SP-3000 film scans) -->
+          <div class="ab-filmstrip" aria-label="35mm film strip scans">
+            <div class="ab-film-rebate" aria-hidden="true">
+              <span>FUJI PHOTO FILM CO., LTD. SP-3000</span>
+              <span>35MM &middot; F1000002&ndash;F1000021</span>
+            </div>
+            <div class="ab-film-track ab-film-track--top" aria-hidden="true"></div>
+            <div class="ab-film-frames">
+              <figure class="ab-frame ab-frame--film">
+                <button type="button" class="ab-trigger"
+                  data-full="https://photos.alpefe.me/media/8f6190ca89af_full.webp"
+                  data-title="F1000002"
+                  data-meta="Fuji Photo Film Co., Ltd. SP-3000"
+                  data-index="06">
+                  <span class="ab-media">
+                    <img src="https://photos.alpefe.me/media/8f6190ca89af_grid.webp" alt="35mm film scan of passengers inside a green-tinted commuter train car" width="1840" height="1232" loading="lazy" decoding="async">
+                  </span>
+                </button>
+                <figcaption class="ab-cap ab-cap--film">
+                  <span>06A &middot; F1000002</span>
+                  <span>SP-3000</span>
+                </figcaption>
+              </figure>
+
+              <figure class="ab-frame ab-frame--film">
+                <button type="button" class="ab-trigger"
+                  data-full="https://photos.alpefe.me/media/c8fc486ba152_full.webp"
+                  data-title="F1000012"
+                  data-meta="Fuji Photo Film Co., Ltd. SP-3000"
+                  data-index="07">
+                  <span class="ab-media">
+                    <img src="https://photos.alpefe.me/media/c8fc486ba152_grid.webp" alt="35mm film scan of a parked Tokyo taxi under warm night light" width="1840" height="1232" loading="lazy" decoding="async">
+                  </span>
+                </button>
+                <figcaption class="ab-cap ab-cap--film">
+                  <span>07A &middot; F1000012</span>
+                  <span>SP-3000</span>
+                </figcaption>
+              </figure>
+
+              <figure class="ab-frame ab-frame--film">
+                <button type="button" class="ab-trigger"
+                  data-full="https://photos.alpefe.me/media/f36222cedabd_full.webp"
+                  data-title="F1000018"
+                  data-meta="Fuji Photo Film Co., Ltd. SP-3000"
+                  data-index="08">
+                  <span class="ab-media">
+                    <img src="https://photos.alpefe.me/media/f36222cedabd_grid.webp" alt="35mm film scan of a green-lit underground tunnel with vertical strip lights" width="1840" height="1232" loading="lazy" decoding="async">
+                  </span>
+                </button>
+                <figcaption class="ab-cap ab-cap--film">
+                  <span>08A &middot; F1000018</span>
+                  <span>SP-3000</span>
+                </figcaption>
+              </figure>
+
+              <figure class="ab-frame ab-frame--film">
+                <button type="button" class="ab-trigger"
+                  data-full="https://photos.alpefe.me/media/e2f158eb76b2_full.webp"
+                  data-title="F1000021"
+                  data-meta="Fuji Photo Film Co., Ltd. SP-3000"
+                  data-index="09">
+                  <span class="ab-media">
+                    <img src="https://photos.alpefe.me/media/e2f158eb76b2_grid.webp" alt="35mm film scan of an elevated city highway overpass in crisp sunlight" width="1840" height="1232" loading="lazy" decoding="async">
+                  </span>
+                </button>
+                <figcaption class="ab-cap ab-cap--film">
+                  <span>09A &middot; F1000021</span>
+                  <span>SP-3000</span>
+                </figcaption>
+              </figure>
+            </div>
+            <div class="ab-film-track ab-film-track--bottom" aria-hidden="true"></div>
+          </div>
+
+          <!-- Band 4: Stacked Prints (4 cols x 2) + Viewfinder Hero (8 cols) -->
+          <div class="ab-band ab-band--hero-right">
+            <div class="ab-stack">
+              <figure class="ab-frame ab-frame--lab">
+                <button type="button" class="ab-trigger"
+                  data-full="https://photos.alpefe.me/media/e781f6a8a645_full.webp"
+                  data-title="Frame 147"
+                  data-meta="Sony SLT-A77V · 30mm · f/2.8 · 1/640s · ISO 100"
+                  data-index="10">
+                  <span class="ab-media">
+                    <img src="https://photos.alpefe.me/media/e781f6a8a645_grid.webp" alt="Close-up of a silver Nissan GT-R grille and Japanese license plate" width="5911" height="3709" loading="lazy" decoding="async">
+                  </span>
+                </button>
+                <figcaption class="ab-cap">
+                  <span class="ab-cap-id">Frame 147</span>
+                  <span class="ab-cap-meta">Sony SLT-A77V &middot; 30mm &middot; f/2.8 &middot; 1/640s &middot; ISO 100</span>
+                </figcaption>
+              </figure>
+
+              <figure class="ab-frame ab-frame--lab">
+                <button type="button" class="ab-trigger"
+                  data-full="https://photos.alpefe.me/media/e525a11ce5db_full.webp"
+                  data-title="Frame 74"
+                  data-meta="Fujifilm X-T20 · 23mm · f/5.6 · 1/950s · ISO 3200"
+                  data-index="11">
+                  <span class="ab-media">
+                    <img src="https://photos.alpefe.me/media/e525a11ce5db_grid.webp" alt="Row of red Japanese paper lanterns glowing beneath dark blue shop awning" width="5832" height="3787" loading="lazy" decoding="async">
+                  </span>
+                </button>
+                <figcaption class="ab-cap">
+                  <span class="ab-cap-id">Frame 74</span>
+                  <span class="ab-cap-meta">Fujifilm X-T20 &middot; 23mm &middot; f/5.6 &middot; 1/950s &middot; ISO 3200</span>
+                </figcaption>
+              </figure>
+            </div>
+
+            <figure class="ab-frame ab-frame--lcd">
+              <button type="button" class="ab-trigger"
+                data-full="https://photos.alpefe.me/media/bb0940451041_full.webp"
+                data-title="Frame 119"
+                data-meta="Fujifilm X-T20 · 35mm · f/1.4 · 1/30s · ISO 1600"
+                data-index="12">
+                <span class="ab-lcd-screen">
+                  <img src="https://photos.alpefe.me/media/bb0940451041_grid.webp" alt="Tokyo cityscape illuminated at dusk viewed from above" width="5902" height="3935" loading="lazy" decoding="async">
+                  <span class="ab-lcd-hud" aria-hidden="true">
+                    <span class="ab-lcd-corner ab-lcd-corner--tl"></span>
+                    <span class="ab-lcd-corner ab-lcd-corner--tr"></span>
+                    <span class="ab-lcd-corner ab-lcd-corner--bl"></span>
+                    <span class="ab-lcd-corner ab-lcd-corner--br"></span>
+                    <span class="ab-lcd-top"><span>12 / 20</span><span>FUJIFILM X-T20</span></span>
+                    <span class="ab-lcd-bottom">35mm &middot; f/1.4 &middot; 1/30s &middot; ISO 1600</span>
+                  </span>
+                </span>
+              </button>
+              <figcaption class="ab-cap ab-cap--lcd">
+                <span class="ab-cap-id">Frame 119</span>
+                <span class="ab-cap-meta">Fujifilm X-T20 &middot; 35mm &middot; f/1.4 &middot; 1/30s &middot; ISO 1600</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Band 5: Archival Contact Sheet Triptych (monochrome & form) -->
+          <div class="ab-contact" aria-label="Monochrome contact sheet row">
+            <div class="ab-contact-head" aria-hidden="true">
+              <span>CONTACT SHEET &middot; MONO &amp; FORM</span>
+              <span>FRAMES 13&ndash;15</span>
+            </div>
+            <div class="ab-band ab-band--triptych">
+              <figure class="ab-frame ab-frame--sheet">
+                <button type="button" class="ab-trigger"
+                  data-full="https://photos.alpefe.me/media/9422aa0d44d6_full.webp"
+                  data-title="Frame 66"
+                  data-meta="Fujifilm X-T20 · 23mm · f/9 · 1.0s · ISO 250"
+                  data-index="13">
+                  <span class="ab-media">
+                    <img src="https://photos.alpefe.me/media/9422aa0d44d6_grid.webp" alt="Black and white long exposure of pedestrians crossing a city street" width="6000" height="4000" loading="lazy" decoding="async">
+                  </span>
+                </button>
+                <figcaption class="ab-cap">
+                  <span class="ab-cap-id">Frame 66</span>
+                  <span class="ab-cap-meta">Fujifilm X-T20 &middot; 23mm &middot; f/9 &middot; 1.0s &middot; ISO 250</span>
+                </figcaption>
+              </figure>
+
+              <figure class="ab-frame ab-frame--sheet">
+                <button type="button" class="ab-trigger"
+                  data-full="https://photos.alpefe.me/media/7ae700fbc6d7_full.webp"
+                  data-title="Frame 82"
+                  data-meta="Fujifilm X-T20 · 35mm · f/3.6 · 1/1600s · ISO 6400"
+                  data-index="14">
+                  <span class="ab-media">
+                    <img src="https://photos.alpefe.me/media/7ae700fbc6d7_grid.webp" alt="Minimalist monochrome photograph of a sunlit white gallery ramp" width="5899" height="3933" loading="lazy" decoding="async">
+                  </span>
+                </button>
+                <figcaption class="ab-cap">
+                  <span class="ab-cap-id">Frame 82</span>
+                  <span class="ab-cap-meta">Fujifilm X-T20 &middot; 35mm &middot; f/3.6 &middot; 1/1600s &middot; ISO 6400</span>
+                </figcaption>
+              </figure>
+
+              <figure class="ab-frame ab-frame--sheet">
+                <button type="button" class="ab-trigger"
+                  data-full="https://photos.alpefe.me/media/7435cb712348_full.webp"
+                  data-title="Frame 140"
+                  data-meta="Fujifilm X-T20 · 35mm · f/1.4 · 1/180s · ISO 1000"
+                  data-index="15">
+                  <span class="ab-media">
+                    <img src="https://photos.alpefe.me/media/7435cb712348_grid.webp" alt="High-contrast black and white street scene in Tokyo with umbrellas" width="5842" height="3820" loading="lazy" decoding="async">
+                  </span>
+                </button>
+                <figcaption class="ab-cap">
+                  <span class="ab-cap-id">Frame 140</span>
+                  <span class="ab-cap-meta">Fujifilm X-T20 &middot; 35mm &middot; f/1.4 &middot; 1/180s &middot; ISO 1000</span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <!-- Band 6: Large Print Hero (8 cols) + Stacked White-Bordered Prints (4 cols x 2) -->
+          <div class="ab-band ab-band--hero-left">
+            <figure class="ab-frame ab-frame--lab">
+              <button type="button" class="ab-trigger"
+                data-full="https://photos.alpefe.me/media/b0acbcad5677_full.webp"
+                data-title="Frame 128"
+                data-meta="Fujifilm X-T20 · 35mm · f/1.4 · 1/300s · ISO 1250"
+                data-index="16">
+                <span class="ab-media">
+                  <img src="https://photos.alpefe.me/media/b0acbcad5677_grid.webp" alt="Wet stone alley at night reflecting glowing red and blue Japanese bar lanterns" width="6000" height="4000" loading="lazy" decoding="async">
+                </span>
+              </button>
+              <figcaption class="ab-cap">
+                <span class="ab-cap-id">Frame 128</span>
+                <span class="ab-cap-meta">Fujifilm X-T20 &middot; 35mm &middot; f/1.4 &middot; 1/300s &middot; ISO 1250</span>
+              </figcaption>
+            </figure>
+
+            <div class="ab-stack">
+              <figure class="ab-frame ab-frame--lab">
+                <button type="button" class="ab-trigger"
+                  data-full="https://photos.alpefe.me/media/fd9fc4b57aa8_full.webp"
+                  data-title="Frame 06"
+                  data-meta="Fujifilm X100VI · 23mm · f/3.2 · 1/125s · ISO 1000"
+                  data-index="17">
+                  <span class="ab-media">
+                    <img src="https://photos.alpefe.me/media/fd9fc4b57aa8_grid.webp" alt="Warm-lit indoor cafe with hanging plants and busy wooden tables" width="7728" height="5152" loading="lazy" decoding="async">
+                  </span>
+                </button>
+                <figcaption class="ab-cap">
+                  <span class="ab-cap-id">Frame 06</span>
+                  <span class="ab-cap-meta">Fujifilm X100VI &middot; 23mm &middot; f/3.2 &middot; 1/125s &middot; ISO 1000</span>
+                </figcaption>
+              </figure>
+
+              <figure class="ab-frame ab-frame--lab">
+                <button type="button" class="ab-trigger"
+                  data-full="https://photos.alpefe.me/media/f796f4f7909c_full.webp"
+                  data-title="Frame 84"
+                  data-meta="Fujifilm X-T20 · 18mm · f/3.2 · 1/480s · ISO 320"
+                  data-index="18">
+                  <span class="ab-media">
+                    <img src="https://photos.alpefe.me/media/f796f4f7909c_grid.webp" alt="Looking straight up through a geometric warm-stone courtyard into clear blue sky" width="6000" height="4000" loading="lazy" decoding="async">
+                  </span>
+                </button>
+                <figcaption class="ab-cap">
+                  <span class="ab-cap-id">Frame 84</span>
+                  <span class="ab-cap-meta">Fujifilm X-T20 &middot; 18mm &middot; f/3.2 &middot; 1/480s &middot; ISO 320</span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <!-- Band 7: Closing Wide Diptych (6 + 6) -->
+          <div class="ab-band ab-band--diptych">
+            <figure class="ab-frame ab-frame--lab">
+              <button type="button" class="ab-trigger"
+                data-full="https://photos.alpefe.me/media/362c231a2b83_full.webp"
+                data-title="Frame 153"
+                data-meta="Sony SLT-A77V · 30mm · f/2.8 · 1/20s · ISO 100"
+                data-index="19">
+                <span class="ab-media">
+                  <img src="https://photos.alpefe.me/media/362c231a2b83_grid.webp" alt="Chef grilling skewers over charcoal smoke inside an izakaya counter" width="6000" height="4000" loading="lazy" decoding="async">
+                </span>
+              </button>
+              <figcaption class="ab-cap">
+                <span class="ab-cap-id">Frame 153</span>
+                <span class="ab-cap-meta">Sony SLT-A77V &middot; 30mm &middot; f/2.8 &middot; 1/20s &middot; ISO 100</span>
+              </figcaption>
+            </figure>
+
+            <figure class="ab-frame ab-frame--lab">
+              <button type="button" class="ab-trigger"
+                data-full="https://photos.alpefe.me/media/f3c3a6b096bd_full.webp"
+                data-title="Frame 161"
+                data-meta="Sony ILCE-7 · 1/5000s · ISO 1250"
+                data-index="20">
+                <span class="ab-media">
+                  <img src="https://photos.alpefe.me/media/f3c3a6b096bd_grid.webp" alt="Airplane wing above soft clouds framed through a cabin window" width="6000" height="4000" loading="lazy" decoding="async">
+                </span>
+              </button>
+              <figcaption class="ab-cap">
+                <span class="ab-cap-id">Frame 161</span>
+                <span class="ab-cap-meta">Sony ILCE-7 &middot; 1/5000s &middot; ISO 1250</span>
+              </figcaption>
+            </figure>
           </div>
         </div>
       </div>
     </section>
-  </main>
 
-  <footer class="site-footer">
-    <div class="col-narrow footer-inner">
-      <span>plain html &middot; no frameworks &middot; alpefe / polaper</span>
-      <div class="wanderer-meter" title="Scroll progress">
-        <span class="wm-label" id="wmLabel">LVL 01 &middot; WANDERER</span>
-        <span class="wm-track"><span class="wm-fill" id="wmFill"></span></span>
+    <footer class="ab-foot">
+      <div class="ab-shell ab-shell--wide ab-foot-inner">
+        <p class="ab-foot-note">Alex &middot; alpefe / polaper &middot; 42.8&deg;N, Spain</p>
+        <div class="ab-foot-links">
+          <a href="../">home</a>
+          <a href="../photos/">all photos</a>
+          <a href="https://www.tiktok.com/@mjhrin/video/7418275017928084742" target="_blank" rel="noopener">hanni</a>
+          <a href="#top">back to top &uarr;</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Clean Retro Print-Mat Photo Viewer (scoped inside .about-page for clean PJAX leave) -->
+    <div class="ab-viewer" data-ab-viewer role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+      <div class="ab-viewer-backdrop" data-ab-close></div>
+      <div class="ab-viewer-window">
+        <div class="ab-viewer-bar">
+          <div class="ab-viewer-title">
+            <span class="ab-viewer-num" data-ab-v-index>01 / 20</span>
+            <span class="ab-viewer-sep" aria-hidden="true">&middot;</span>
+            <span data-ab-v-title>Frame</span>
+          </div>
+          <div class="ab-viewer-actions">
+            <button type="button" class="ab-vbtn" data-ab-prev aria-label="Previous photo">&larr; prev</button>
+            <button type="button" class="ab-vbtn" data-ab-next aria-label="Next photo">next &rarr;</button>
+            <button type="button" class="ab-vbtn ab-vbtn--close" data-ab-close aria-label="Close viewer">close &times;</button>
+          </div>
+        </div>
+        <figure class="ab-viewer-stage">
+          <div class="ab-viewer-imgwrap">
+            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" data-ab-v-img>
+          </div>
+          <figcaption class="ab-viewer-meta" data-ab-v-meta></figcaption>
+        </figure>
       </div>
     </div>
-  </footer>
-
-  <div class="softkey-dock">
-    <nav class="softkey-nav" aria-label="Primary">
-      <a href="../"><span class="sk-ic" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.5L8 2.8l5.5 4.7"/><path d="M4 6.8V13h8V6.8"/><rect x="6.6" y="9.4" width="2.8" height="3.6"/></svg></span>index</a>
-      <a href="../projects/"><span class="sk-ic" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4.5h4.2l1.4 1.5H14v7H2z"/></svg></span>projects</a>
-      <a href="../stack/"><span class="sk-ic" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="11" height="3.4" rx="1"/><rect x="2.5" y="6.3" width="11" height="3.4" rx="1"/><rect x="2.5" y="10.1" width="11" height="3.4" rx="1"/></svg></span>stack</a>
-      <a href="../gear/"><span class="sk-ic" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4.2" y="4.2" width="7.6" height="7.6" rx="1.4"/><path d="M6.2 2v2.2M9.8 2v2.2M6.2 11.8V14M9.8 11.8V14M2 6.2h2.2M2 9.8h2.2M11.8 6.2H14M11.8 9.8H14"/></svg></span>gear</a>
-      <a href="../photos/"><span class="sk-ic" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.2" width="12" height="8.8" rx="1.8"/><circle cx="8.6" cy="8.6" r="2.4"/><circle cx="4.6" cy="6.6" r="0.6" fill="currentColor" stroke="none"/></svg></span>photos</a>
-      <a href="../blog/"><span class="sk-ic" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="2.2" width="10" height="11.6" rx="1.4"/><path d="M5.5 5.6h5M5.5 8.2h5M5.5 10.8h3.2"/></svg></span>blog</a>
-      <a href="./" class="is-active" aria-current="page"><span class="sk-ic" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="5.6" r="2.5"/><path d="M3.2 13.4c.7-2.4 2.6-3.6 4.8-3.6s4.1 1.2 4.8 3.6"/></svg></span>about</a>
-    </nav>
-  </div>
+  </main>
 </div>
 
 </body>

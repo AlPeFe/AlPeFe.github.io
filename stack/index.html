@@ -3,45 +3,42 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Self-Hosted Stack &amp; Homelab — alpefe</title>
-<meta name="description" content="Homelab and AI stack running on Proxmox, Docker, Linux and an RTX 5070 Ti: local LLM inference, HanniPI agent loop, Asterisk VoIP and self-hosted services.">
-<meta name="theme-color" content="#d9dad3">
-<meta name="color-scheme" content="light only">
+<title>Self-Hosted Stack &amp; Homelab · alpefe</title>
+<meta name="description" content="Coding agents, agent skills, daily tools and homelab: T3 Code, Claude Code, Hermes, HanniPI, Proxmox, Docker and Linux.">
+<meta name="theme-color" content="#141513">
+<meta name="color-scheme" content="dark">
 <meta name="author" content="Alex Pérez Ferreira (alpefe)">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="alpefe">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Self-Hosted Stack &amp; Homelab — alpefe">
-<meta property="og:description" content="Homelab and AI stack running on Proxmox, Docker, Linux and an RTX 5070 Ti: local LLM inference, HanniPI agent loop, Asterisk VoIP and self-hosted services.">
+<meta property="og:title" content="Self-Hosted Stack &amp; Homelab · alpefe">
+<meta property="og:description" content="Coding agents, agent skills, daily tools and homelab: T3 Code, Claude Code, Hermes, HanniPI, Proxmox, Docker and Linux.">
 <meta property="og:url" content="https://alpefe.me/stack/">
 <meta property="og:image" content="https://alpefe.me/assets/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="alpefe / polaper — Alex Pérez Ferreira: .NET, AI, infrastructure and cybersecurity">
+<meta property="og:image:alt" content="alpefe / polaper: Alex Pérez Ferreira, .NET, AI, infrastructure and cybersecurity">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@alpefe_me">
 <meta name="twitter:creator" content="@alpefe_me">
-<meta name="twitter:title" content="Self-Hosted Stack &amp; Homelab — alpefe">
-<meta name="twitter:description" content="Homelab and AI stack running on Proxmox, Docker, Linux and an RTX 5070 Ti: local LLM inference, HanniPI agent loop, Asterisk VoIP and self-hosted services.">
+<meta name="twitter:title" content="Self-Hosted Stack &amp; Homelab · alpefe">
+<meta name="twitter:description" content="Coding agents, agent skills, daily tools and homelab: T3 Code, Claude Code, Hermes, HanniPI, Proxmox, Docker and Linux.">
 <meta name="twitter:image" content="https://alpefe.me/assets/og-card.png">
 <link rel="apple-touch-icon" href="../favicon.png">
-<link rel="preload" href="../assets/fonts/ark-pixel-12px-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../assets/fonts/OpenMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="canonical" href="https://alpefe.me/stack/">
-<link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg?v=4">
 <link rel="alternate icon" href="../favicon.ico?v=2">
-<link rel="stylesheet" href="../assets/site.css?v=59">
-<script src="../assets/theme.js?v=5"></script>
-<script src="../assets/nav.js" defer></script>
-<script src="../assets/site.js?v=13" defer></script>
+<link rel="preload" href="../assets/fonts/ark-pixel-12px-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css?v=84">
+<script src="../assets/nav.js?v=3" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  "name": "Self-Hosted Stack & Homelab — alpefe",
+  "name": "Self-Hosted Stack & Homelab · alpefe",
   "url": "https://alpefe.me/stack/",
-  "description": "Homelab and AI stack running on Proxmox, Docker, Linux and an RTX 5070 Ti.",
+  "description": "Coding agents, agent skills, daily tools and homelab.",
   "isPartOf": {
     "@id": "https://alpefe.me/#website"
   },
@@ -71,143 +68,111 @@
 <body>
 
 <div class="wrap">
-  <header class="site-header">
-    <div class="col-wide header-inner">
-      <div style="display:inline-flex;align-items:center;gap:12px;">
-        <a href="../" class="id-lockup" aria-label="alpefe.me home">
-          <span class="glyph-mark" aria-hidden="true">
-            <svg viewBox="0 0 32 32" width="30" height="30" fill="none">
-            <rect width="32" height="32" rx="8" fill="#1b1c19"/>
-            <rect x="7" y="7" width="4.5" height="4.5" rx="1" fill="#f4f4ef" opacity="0.35"/>
-            <rect x="13.75" y="7" width="4.5" height="4.5" rx="1" fill="#f4f4ef"/>
-            <rect x="20.5" y="7" width="4.5" height="4.5" rx="1" fill="#f2b8d8"/>
-            <rect x="7" y="13.75" width="4.5" height="4.5" rx="1" fill="#f4f4ef"/>
-            <rect x="13.75" y="13.75" width="4.5" height="4.5" rx="1" fill="#f2b8d8"/>
-            <rect x="20.5" y="13.75" width="4.5" height="4.5" rx="1" fill="#f4f4ef"/>
-            <rect x="7" y="20.5" width="4.5" height="4.5" rx="1" fill="#f4f4ef"/>
-            <rect x="13.75" y="20.5" width="4.5" height="4.5" rx="1" fill="#f4f4ef" opacity="0.35"/>
-            <rect x="20.5" y="20.5" width="4.5" height="4.5" rx="1" fill="#f4f4ef"/>
-          </svg>
-          </span>
-          <span class="id-text">
-            <strong>ALPEFE / POLAPER</strong>
-            <span>SOFTWARE &middot; SELF-HOSTED &middot; 42.8&deg;N</span>
-          </span>
-        </a>
-        <span class="route-badge">stack</span>
-      </div>
 
-      <div class="header-right">
-        <div class="keitai-status" aria-hidden="true">
-          <span class="sig-bars"><i></i><i></i><i></i><i></i></span>
-          <span id="sysClock">00<span class="sys-colon">:</span>00</span>
-        </div>
-        <button class="sfx-btn" type="button" aria-label="Toggle UI sound effects" aria-pressed="false" title="Toggle tactile sound (M)">sfx:off</button>
-      </div>
+  <header class="site-header">
+    <div class="col">
+      <a class="brand" href="../">alpefe</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a class="nav-link" href="../projects/">projects</a>
+        <a class="nav-link" href="../photos/">photos</a>
+        <a class="nav-link" href="../blog/">blog</a>
+        <a class="nav-link is-active" href="./" aria-current="page">stack</a>
+        <a class="nav-link" href="../gear/">gear</a>
+        <a class="nav-link" href="../about/">about</a>
+      </nav>
     </div>
   </header>
 
   <main>
-    <section class="sub-hero">
-      <div class="col-narrow">
-        <div class="list-kicker"><span>INPUT_04 // INFRASTRUCTURE</span><span>OWN HARDWARE</span></div>
-        <h1 class="sub-h1">Stack</h1>
-        <p class="hero-intro">Everything runs on my own hardware: Proxmox, Docker, Linux. Models included.</p>
+    <div class="col stack">
+      <div class="stack-head">
+        <h1 class="title">stack</h1>
+        <p class="lead">The agents I use, the skills I wrote for them and the machines underneath. Everything runs on my own hardware.</p>
       </div>
-    </section>
 
-    <section class="lower-section">
-      <div class="col-narrow">
-        <div class="list-group">
-          <div class="list-kicker"><span>01 // BASE</span><span>ON-PREM</span></div>
-          <div class="hairline-list">
-            <div class="hl-row hl-row--tall">
-              <span class="hl-stack"><strong>proxmox</strong><small>One box, many VMs; everything virtualized, nothing rented.</small></span>
-              <span class="hl-pill hl-pill--teal">hypervisor</span>
-            </div>
-            <div class="hl-row hl-row--tall">
-              <span class="hl-stack"><strong>docker</strong><small>Every service in a container, one compose file each, nothing snowflaked.</small></span>
-              <span class="hl-pill hl-pill--sky">containers</span>
-            </div>
-            <div class="hl-row hl-row--tall">
-              <span class="hl-stack"><strong>linux</strong><small>Servers, services and the odd experiment.</small></span>
-              <span class="hl-pill hl-pill--lime">host</span>
-            </div>
-            <div class="hl-row hl-row--tall">
-              <span class="hl-stack"><strong>win server</strong><small>Where the .NET and SQL Server side lives.</small></span>
-              <span class="hl-pill hl-pill--ink">.net / sql</span>
-            </div>
-            <div class="hl-row hl-row--tall">
-              <span class="hl-stack"><strong>self-hosted</strong><small>My hardware, my data, my backups &mdash; no cloud account in between.</small></span>
-              <span class="hl-pill hl-pill--amber">local</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="list-group">
-          <div class="list-kicker"><span>02 // AI LOOP</span><span>LOCAL + API</span></div>
-          <div class="hairline-list">
-            <div class="hl-row hl-row--tall">
-              <span class="hl-stack"><strong>hermes</strong><small>The models I run day to day, through the Nous Research API (DeepSeek and friends).</small></span>
-              <span class="hl-pill hl-pill--violet">models</span>
-            </div>
-            <div class="hl-row hl-row--tall">
-              <span class="hl-stack"><strong>hannipi</strong><small>My own coding-agent harness: terminal sessions, tools, skills and the chores that keep this site alive.</small></span>
-              <span class="hl-pill hl-pill--ink">harness</span>
-            </div>
-            <div class="hl-row hl-row--tall">
-              <span class="hl-stack"><strong>hannigram</strong><small>Persistent memory for agents &mdash; what was decided survives the session.</small></span>
-              <span class="hl-pill hl-pill--teal">memory</span>
-            </div>
-            <div class="hl-row hl-row--tall">
-              <span class="hl-stack"><strong>opencode</strong><small>The agent runtime for parallel sessions, worktrees and the odd side quest.</small></span>
-              <span class="hl-pill hl-pill--amber">runtime</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="list-group">
-          <div class="list-kicker"><span>03 // LANGUAGES</span><span>DAILY DRIVERS</span></div>
-          <div class="lang-strip">
-            <span>c#</span>
-            <span>rust</span>
-            <span>kotlin</span>
-            <span>typescript</span>
-            <span>python</span>
-            <span>shell</span>
-          </div>
-        </div>
+      <div class="band">
+        <section class="s-harness">
+          <h2>harnesses</h2>
+          <ul>
+          <li><strong><a href="https://github.com/pingdotgg/t3code" target="_blank" rel="noopener">T3 Code</a></strong><span>Where I drive my agents: threads, worktrees and subagents across providers.</span></li>
+          <li><strong>Claude Code</strong><span>Anthropic's coding agent, in the terminal and inside T3 Code.</span></li>
+          <li><strong>Antigravity</strong><span>Google's agent, for the Gemini models.</span></li>
+          <li><strong><a href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noopener">Hermes</a></strong><span>Runs my everyday models through the Nous Research API.</span></li>
+          <li><strong><a href="https://github.com/AlPeFe/HanniPI" target="_blank" rel="noopener">HanniPI</a></strong><span>My fork of pi, with my own tools and skills.</span></li>
+          <li><strong>OpenCode</strong><span>Parallel sessions, worktrees and side quests.</span></li>
+          <li><strong>Orca</strong><span>Worker agents, each in its own workspace.</span></li>
+          <li><strong><a href="../projects/#hannigram">hannigram</a></strong><span>Memory for agents, so decisions outlive the session.</span></li>
+          </ul>
+        </section>
+        <section class="s-agents">
+          <h2>how my agents work</h2>
+          <ul>
+          <li><strong><a href="https://github.com/AlPeFe/agent-skills/tree/main/skills/polaper-mode" target="_blank" rel="noopener">polaper-mode</a></strong><span>Autonomous work: split the goal, delegate, verify with evidence.</span></li>
+          <li><strong><a href="https://github.com/AlPeFe/agent-skills/tree/main/skills/ask-when-unclear" target="_blank" rel="noopener">ask-when-unclear</a></strong><span>Ask before building when a wrong guess means rework.</span></li>
+          <li><strong><a href="https://github.com/AlPeFe/agent-skills/tree/main/skills/decision-records" target="_blank" rel="noopener">decision-records</a></strong><span>Each technical decision gets its own ADR file.</span></li>
+          <li><strong><a href="https://github.com/AlPeFe/agent-skills/tree/main/skills/research" target="_blank" rel="noopener">research</a></strong><span>Web and GitHub research from primary sources, without paid APIs.</span></li>
+          <li><strong><a href="https://github.com/AlPeFe/agent-skills/tree/main/skills/unslop" target="_blank" rel="noopener">unslop</a></strong><span>Removes AI writing patterns from Spanish and English prose.</span></li>
+          <li><strong><a href="https://github.com/AlPeFe/agent-skills/tree/main/skills/brand-guidelines" target="_blank" rel="noopener">brand-guidelines</a></strong><span>Loads and checks brand tokens before touching UI.</span></li>
+          <li><strong><a href="https://github.com/AlPeFe/agent-skills/tree/main/skills/visual-change-variants" target="_blank" rel="noopener">visual-change-variants</a></strong><span>Previews several options when a visual request is vague.</span></li>
+          <li><strong><a href="https://github.com/AlPeFe/HanniPI/tree/HEAD/.pi/skills/sodd" target="_blank" rel="noopener">sodd</a></strong><span>A small development protocol that survives context cuts.</span></li>
+          <li><strong><a href="https://github.com/AlPeFe/hanni-obsidian-workflow" target="_blank" rel="noopener">hanni-obsidian-workflow</a></strong><span>Runs projects from an Obsidian canvas.</span></li>
+          </ul>
+        </section>
       </div>
-    </section>
+
+      <div class="band">
+        <section class="s-keep">
+          <h2>capture and keep</h2>
+          <ul>
+          <li><strong><a href="https://github.com/AlPeFe/ozure" target="_blank" rel="noopener">ozure</a></strong><span>Reads and writes Fujifilm C1 to C7 recipes over USB.</span></li>
+          <li><strong><a href="https://github.com/AlPeFe/snapart" target="_blank" rel="noopener">snapart</a></strong><span>Archives a web page into a portable .snap file.</span></li>
+          <li><strong><a href="https://github.com/AlPeFe/tsuyu" target="_blank" rel="noopener">tsuyu</a></strong><span>Saves and searches my bookmark archive.</span></li>
+          <li><strong><a href="https://github.com/AlPeFe/revetlla" target="_blank" rel="noopener">revetlla</a></strong><span>Finds events in Catalonia and Andorra by date.</span></li>
+          <li><strong><a href="https://github.com/AlPeFe/agent-skills/tree/main/skills/ayn-thor" target="_blank" rel="noopener">ayn-thor</a></strong><span>Sets up and audits an AYN Thor handheld over ADB.</span></li>
+          <li><strong><a href="https://github.com/AlPeFe/agent-skills/tree/main/skills/qbittorrent-selective" target="_blank" rel="noopener">qbittorrent-selective</a></strong><span>Downloads single files out of a multi-file torrent.</span></li>
+          <li><strong><a href="https://github.com/AlPeFe/agent-skills/tree/main/skills/minerva-archive" target="_blank" rel="noopener">minerva-archive</a></strong><span>Finds one game in Minerva Archive by language and downloads only that file.</span></li>
+          </ul>
+        </section>
+        <section class="s-work">
+          <h2>for work</h2>
+          <ul>
+          <li><strong>devflow-spec</strong> <small>private</small><span>Turns a ticket into a technical spec with its open questions.</span></li>
+          <li><strong>devflow-feature</strong> <small>private</small><span>Implements an approved spec in a clean session.</span></li>
+          <li><strong>devflow-ship</strong> <small>private</small><span>Builds, tests and reviews the diff before the pull request.</span></li>
+          <li><strong>ops queries</strong> <small>private</small><span>Answers daily operations questions by chaining query tools.</span></li>
+          <li><strong>safe writes</strong> <small>private</small><span>The steps an agent must follow before it changes data.</span></li>
+          <li><strong>kpi reports</strong> <small>private</small><span>Reports that state how each figure was computed.</span></li>
+          </ul>
+        </section>
+      </div>
+
+      <div class="band">
+        <section class="s-3d">
+          <h2>3d and games</h2>
+          <ul>
+          <li><strong><a href="https://github.com/AlPeFe/agent-skills/tree/main/skills/3d-character" target="_blank" rel="noopener">3d-character</a></strong><span>PSX and 3DS style characters in Blender and Godot.</span></li>
+          <li><strong><a href="https://github.com/AlPeFe/agent-skills/tree/main/skills/3d-environment" target="_blank" rel="noopener">3d-environment</a></strong><span>Japanese city streets and bus routes in the same style.</span></li>
+          <li><strong>godot-route-and-qa</strong> <small>private</small><span>New railway routes in Godot, with offscreen visual QA.</span></li>
+          <li><strong>hd-psx-blender-assets</strong> <small>private</small><span>Late 90s style buildings and trees in Blender.</span></li>
+          </ul>
+        </section>
+        <section class="s-desk">
+          <h2>on the desk</h2>
+          <p class="big">CachyOS with KDE Plasma, kitty and fish, Zen, Obsidian, Kate, Godot, Blender and <a href="../projects/#pengdol">Pengdol</a>.</p>
+        </section>
+        <section class="s-under">
+          <h2>underneath</h2>
+          <p class="big">Proxmox, Docker, Linux and Windows Server.</p>
+          <p class="big langs">C#, Rust, Kotlin, TypeScript, Python, shell.</p>
+        </section>
+      </div>
+    </div>
   </main>
 
   <footer class="site-footer">
-    <div class="col-narrow footer-inner">
-      <div class="foot-links">
-        <a href="mailto:alexpf.me@gmail.com">email</a>
-        <a href="https://github.com/AlPeFe" rel="me">github</a>
-        <a href="https://huggingface.co/polaper" rel="me">huggingface</a>
-        <a href="https://x.com/alpefe_me" rel="me">x</a>
-        <a href="https://www.instagram.com/alpefe.exe" rel="me">instagram</a>
-      </div>
-      <div class="wanderer-meter" title="Scroll progress">
-        <span class="wm-label" id="wmLabel">LVL 01 &middot; WANDERER</span>
-        <span class="wm-track"><span class="wm-fill" id="wmFill"></span></span>
-      </div>
-    </div>
+    <div class="col"><a href="https://github.com/AlPeFe" rel="me noopener" target="_blank">GitHub</a><a href="https://huggingface.co/polaper" rel="me noopener" target="_blank">Hugging Face</a><a href="https://www.linkedin.com/in/alex-p%C3%A9rez-ferreira-a790b0236/" rel="me noopener" target="_blank">LinkedIn</a><a href="https://x.com/alpefe_me" rel="me noopener" target="_blank">X</a><a href="https://www.instagram.com/alpefe.exe" rel="me noopener" target="_blank">Instagram</a><a href="mailto:alexpf.me@gmail.com">Email</a><a href="/llms.txt">llms.txt</a></div>
   </footer>
 
-  <div class="softkey-dock">
-    <nav class="softkey-nav" aria-label="Primary">
-      <a href="../"><span class="sk-ic" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.5L8 2.8l5.5 4.7"/><path d="M4 6.8V13h8V6.8"/><rect x="6.6" y="9.4" width="2.8" height="3.6"/></svg></span>index</a>
-      <a href="../projects/"><span class="sk-ic" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4.5h4.2l1.4 1.5H14v7H2z"/></svg></span>projects</a>
-      <a href="./" class="is-active" aria-current="page"><span class="sk-ic" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="11" height="3.4" rx="1"/><rect x="2.5" y="6.3" width="11" height="3.4" rx="1"/><rect x="2.5" y="10.1" width="11" height="3.4" rx="1"/></svg></span>stack</a>
-      <a href="../gear/"><span class="sk-ic" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4.2" y="4.2" width="7.6" height="7.6" rx="1.4"/><path d="M6.2 2v2.2M9.8 2v2.2M6.2 11.8V14M9.8 11.8V14M2 6.2h2.2M2 9.8h2.2M11.8 6.2H14M11.8 9.8H14"/></svg></span>gear</a>
-      <a href="../photos/"><span class="sk-ic" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.2" width="12" height="8.8" rx="1.8"/><circle cx="8.6" cy="8.6" r="2.4"/><circle cx="4.6" cy="6.6" r="0.6" fill="currentColor" stroke="none"/></svg></span>photos</a>
-      <a href="../blog/"><span class="sk-ic" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="2.2" width="10" height="11.6" rx="1.4"/><path d="M5.5 5.6h5M5.5 8.2h5M5.5 10.8h3.2"/></svg></span>blog</a>
-      <a href="../about/"><span class="sk-ic" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="5.6" r="2.5"/><path d="M3.2 13.4c.7-2.4 2.6-3.6 4.8-3.6s4.1 1.2 4.8 3.6"/></svg></span>about</a>
-    </nav>
-  </div>
 </div>
 
 </body>

@@ -3,259 +3,293 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Projects — alpefe (Alex Pérez Ferreira)</title>
-<meta name="description" content="Open-source tools, AI agent memory (HanniGram, HanniPI), MCP servers, Rust CLIs (hantho, kivotos), Fujifilm X100VI PTP apps and ESP32 hardware by Alex Pérez Ferreira.">
-<meta name="theme-color" content="#d9dad3">
-<meta name="color-scheme" content="light only">
+<title>Projects · alpefe (Alex Pérez Ferreira)</title>
+<meta name="description" content="Open-source tools, AI agent memory (HanniGram, HanniPI), MCP servers, Rust CLIs (hantho, kivotos, rafaga, pengdol), Fujifilm X100VI PTP apps and ESP32 hardware by Alex Pérez Ferreira.">
+<meta name="theme-color" content="#141513">
+<meta name="color-scheme" content="dark">
 <meta name="author" content="Alex Pérez Ferreira (alpefe)">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="alpefe">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Projects — alpefe (Alex Pérez Ferreira)">
-<meta property="og:description" content="Open-source tools, AI agent memory (HanniGram, HanniPI), MCP servers, Rust CLIs (hantho, kivotos), Fujifilm X100VI PTP apps and ESP32 hardware by Alex Pérez Ferreira.">
+<meta property="og:title" content="Projects · alpefe (Alex Pérez Ferreira)">
+<meta property="og:description" content="Open-source tools, AI agent memory (HanniGram, HanniPI), MCP servers, Rust CLIs (hantho, kivotos, rafaga, pengdol), Fujifilm X100VI PTP apps and ESP32 hardware by Alex Pérez Ferreira.">
 <meta property="og:url" content="https://alpefe.me/projects/">
 <meta property="og:image" content="https://alpefe.me/assets/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="alpefe / polaper — Alex Pérez Ferreira: .NET, AI, infrastructure and cybersecurity">
+<meta property="og:image:alt" content="alpefe / polaper: Alex Pérez Ferreira, .NET, AI, infrastructure and cybersecurity">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@alpefe_me">
 <meta name="twitter:creator" content="@alpefe_me">
-<meta name="twitter:title" content="Projects — alpefe (Alex Pérez Ferreira)">
-<meta name="twitter:description" content="Open-source tools, AI agent memory (HanniGram, HanniPI), MCP servers, Rust CLIs (hantho, kivotos), Fujifilm X100VI PTP apps and ESP32 hardware by Alex Pérez Ferreira.">
+<meta name="twitter:title" content="Projects · alpefe (Alex Pérez Ferreira)">
+<meta name="twitter:description" content="Open-source tools, AI agent memory (HanniGram, HanniPI), MCP servers, Rust CLIs (hantho, kivotos, rafaga, pengdol), Fujifilm X100VI PTP apps and ESP32 hardware by Alex Pérez Ferreira.">
 <meta name="twitter:image" content="https://alpefe.me/assets/og-card.png">
 <link rel="apple-touch-icon" href="../favicon.png">
-<link rel="preload" href="../assets/fonts/ark-pixel-12px-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../assets/fonts/OpenMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="canonical" href="https://alpefe.me/projects/">
 <link rel="alternate" type="text/markdown" title="LLMs index" href="/llms.txt">
 <link rel="alternate" type="application/json" title="Projects catalog" href="/projects.json">
-<link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg?v=4">
 <link rel="alternate icon" href="../favicon.ico?v=2">
-<link rel="stylesheet" href="../assets/site.css?v=59">
+<link rel="preload" href="../assets/fonts/ark-pixel-12px-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css?v=84">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
-  "name": "Projects — alpefe",
+  "name": "Projects · alpefe",
   "url": "https://alpefe.me/projects/",
+  "isPartOf": { "@id": "https://alpefe.me/#website" },
+  "author": { "@id": "https://alpefe.me/#person" },
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://alpefe.me/" },
+      { "@type": "ListItem", "position": 2, "name": "Projects", "item": "https://alpefe.me/projects/" }
+    ]
+  },
   "mainEntity": {
     "@type": "ItemList",
-    "numberOfItems": 10,
+    "numberOfItems": 19,
     "itemListElement": [
-      { "@type": "SoftwareSourceCode", "position": 1, "name": "sana-style-project", "codeRepository": "https://github.com/AlPeFe/sana-style-project", "programmingLanguage": "Python", "description": "End-to-end LoRA training and weight fusion on SANA-Sprint 0.6B." },
-      { "@type": "SoftwareSourceCode", "position": 2, "name": "HanniPI", "codeRepository": "https://github.com/AlPeFe/HanniPI", "description": "AI agent toolkit with unified LLM API, agent loop, TUI and coding agent CLI." },
-      { "@type": "SoftwareSourceCode", "position": 3, "name": "HanniGram", "codeRepository": "https://github.com/AlPeFe/HanniGram", "programmingLanguage": "C#", "description": "Persistent project memory for AI coding agents backed by SQLite, FTS5 and an HTTP API." },
-      { "@type": "SoftwareSourceCode", "position": 4, "name": "hermes-asterisk-voip", "codeRepository": "https://github.com/AlPeFe/hermes-asterisk-voip", "programmingLanguage": "C#", "description": "LAN voice pipeline connecting AI agents to Asterisk VoIP and softphones via TTS." },
-      { "@type": "SoftwareSourceCode", "position": 5, "name": "SqlServerMcp", "codeRepository": "https://github.com/AlPeFe/SqlServerMcp", "programmingLanguage": "C#", "description": "MCP server exposing SQL Server schemas and business rules as contextual resources for LLMs." },
-      { "@type": "SoftwareSourceCode", "position": 6, "name": "fuji-ptp-android", "codeRepository": "https://github.com/AlPeFe/fuji-ptp-android", "programmingLanguage": "Kotlin", "description": "Android app to read and write Custom Recipes on the Fujifilm X100VI over USB PTP." },
-      { "@type": "SoftwareSourceCode", "position": 7, "name": "ozure", "codeRepository": "https://github.com/AlPeFe/ozure", "programmingLanguage": "Python", "description": "CLI and agent skill to push Fujifilm film recipes directly to camera C1-C7 slots over USB." },
-      { "@type": "SoftwareSourceCode", "position": 8, "name": "hantho", "codeRepository": "https://github.com/AlPeFe/hantho", "programmingLanguage": "Rust", "description": "Terminal manga reader with Sixel/Kitty graphics, Mihon extensions and AniList sync." },
-      { "@type": "SoftwareSourceCode", "position": 9, "name": "kivotos", "codeRepository": "https://github.com/AlPeFe/kivotos", "programmingLanguage": "Rust", "description": "Local-first ROM library manager and LAN download server packaged as a single binary." },
-      { "@type": "SoftwareSourceCode", "position": 10, "name": "HanniMe", "codeRepository": "https://github.com/AlPeFe/HanniMe", "programmingLanguage": "C#", "description": "Reusable OpenID Connect and OAuth 2.0 identity server with an admin panel on .NET 10." }
+      { "@type": "SoftwareSourceCode", "position": 1, "name": "fuji-ptp-android", "codeRepository": "https://github.com/AlPeFe/fuji-ptp-android", "programmingLanguage": "Kotlin", "description": "Android app to read and write Custom Recipes on the Fujifilm X100VI over USB PTP." },
+      { "@type": "SoftwareSourceCode", "position": 2, "name": "rafaga", "codeRepository": "https://github.com/AlPeFe/rafaga", "programmingLanguage": "Rust", "description": "Read-only Fujifilm .RAF and JPEG image viewer for Linux with zero-chrome HUD hidden by default." },
+      { "@type": "SoftwareSourceCode", "position": 3, "name": "ozure", "codeRepository": "https://github.com/AlPeFe/ozure", "programmingLanguage": "Python", "description": "CLI and agent skill to push Fujifilm film recipes directly to camera C1-C7 slots over USB." },
+      { "@type": "SoftwareSourceCode", "position": 4, "name": "sana-style-project", "codeRepository": "https://github.com/AlPeFe/sana-style-project", "programmingLanguage": "Python", "description": "End-to-end LoRA training and weight fusion on SANA-Sprint 0.6B." },
+      { "@type": "SoftwareSourceCode", "position": 5, "name": "x5h-printer", "codeRepository": "https://github.com/AlPeFe/x5h-printer", "programmingLanguage": "Rust", "description": "Rust library, CLI, MCP server and web UI driving 58mm X5h Bluetooth thermal printers with Atkinson dithering." },
+      { "@type": "SoftwareSourceCode", "position": 6, "name": "pengdol", "codeRepository": "https://github.com/AlPeFe/pengdol", "programmingLanguage": "Rust", "description": "Lightweight Wayland layer-shell radial launcher written in Rust and Cairo under 0.5 MiB PSS." },
+      { "@type": "SoftwareSourceCode", "position": 7, "name": "mascota-esp32", "codeRepository": "https://github.com/AlPeFe/mascota-esp32", "programmingLanguage": "C", "description": "PS1-style low-poly ESP32 desk pet reacting to live PC resource telemetry." },
+      { "@type": "SoftwareSourceCode", "position": 8, "name": "xiaomi-tv-debloat", "codeRepository": "https://github.com/AlPeFe/xiaomi-tv-debloat", "programmingLanguage": "Shell", "description": "Reversible ADB debloat script for Xiaomi Mi TV freeing RAM and storage." },
+      { "@type": "SoftwareSourceCode", "position": 9, "name": "HanniGram", "codeRepository": "https://github.com/AlPeFe/HanniGram", "programmingLanguage": "C#", "description": "Persistent project memory for AI coding agents backed by SQLite, FTS5 and an HTTP API." },
+      { "@type": "SoftwareSourceCode", "position": 10, "name": "HanniPI", "codeRepository": "https://github.com/AlPeFe/HanniPI", "description": "AI agent toolkit with unified LLM API, agent loop, TUI and coding agent CLI." },
+      { "@type": "SoftwareSourceCode", "position": 11, "name": "hermes-asterisk-voip", "codeRepository": "https://github.com/AlPeFe/hermes-asterisk-voip", "programmingLanguage": "C#", "description": "LAN voice pipeline connecting AI agents to Asterisk VoIP and softphones via TTS." },
+      { "@type": "SoftwareSourceCode", "position": 12, "name": "SqlServerMcp", "codeRepository": "https://github.com/AlPeFe/SqlServerMcp", "programmingLanguage": "C#", "description": "MCP server exposing SQL Server schemas and business rules as contextual resources for LLMs." },
+      { "@type": "SoftwareSourceCode", "position": 13, "name": "kivotos", "codeRepository": "https://github.com/AlPeFe/kivotos", "programmingLanguage": "Rust", "description": "Local-first ROM library manager and LAN download server packaged as a single binary." },
+      { "@type": "SoftwareSourceCode", "position": 14, "name": "hantho", "codeRepository": "https://github.com/AlPeFe/hantho", "programmingLanguage": "Rust", "description": "Terminal manga reader with Sixel/Kitty graphics, Mihon extensions and AniList sync." },
+      { "@type": "SoftwareSourceCode", "position": 15, "name": "velo", "codeRepository": "https://github.com/AlPeFe/velo", "programmingLanguage": "JavaScript", "description": "Minimal 296px Manifest V3 browser extension bundling local Brand v2 tokens and fonts with zero CDN." },
+      { "@type": "SoftwareSourceCode", "position": 16, "name": "tsuyu", "codeRepository": "https://github.com/AlPeFe/tsuyu", "programmingLanguage": "C#", "description": "Multi-platform web, Android and Firefox extension tool running .NET 10 and Rust ONNX pipelines." },
+      { "@type": "SoftwareSourceCode", "position": 17, "name": "nagoya-3ds-assets", "codeRepository": "https://github.com/AlPeFe/nagoya-3ds-assets", "programmingLanguage": "Python", "description": "Low-poly 3D urban asset pipeline and visual style guide targeting PS2 and Nintendo 3DS PICA200 budgets." },
+      { "@type": "SoftwareSourceCode", "position": 18, "name": "HanniMe", "codeRepository": "https://github.com/AlPeFe/HanniMe", "programmingLanguage": "C#", "description": "Reusable OpenID Connect and OAuth 2.0 identity server with an admin panel on .NET 10." },
+      { "@type": "SoftwareSourceCode", "position": 19, "name": "snapart", "codeRepository": "https://github.com/AlPeFe/snapart", "description": "Portable web snapshots as content-addressed, atomic ZIP artifacts servable without extraction." }
     ]
   }
 }
 </script>
-<script src="../assets/theme.js?v=5"></script>
-<script src="../assets/nav.js" defer></script>
-<script src="../assets/site.js?v=13" defer></script>
+<script src="../assets/nav.js?v=3" defer></script>
+<script src="../assets/projects.js?v=1" defer data-pjax-script></script>
 </head>
 <body>
 
 <div class="wrap">
-  <header class="site-header">
-    <div class="col-wide header-inner">
-      <div style="display:inline-flex;align-items:center;gap:12px;">
-        <a href="../" class="id-lockup" aria-label="alpefe.me home">
-          <span class="glyph-mark" aria-hidden="true">
-            <svg viewBox="0 0 32 32" width="30" height="30" fill="none">
-            <rect width="32" height="32" rx="8" fill="#1b1c19"/>
-            <rect x="7" y="7" width="4.5" height="4.5" rx="1" fill="#f4f4ef" opacity="0.35"/>
-            <rect x="13.75" y="7" width="4.5" height="4.5" rx="1" fill="#f4f4ef"/>
-            <rect x="20.5" y="7" width="4.5" height="4.5" rx="1" fill="#f2b8d8"/>
-            <rect x="7" y="13.75" width="4.5" height="4.5" rx="1" fill="#f4f4ef"/>
-            <rect x="13.75" y="13.75" width="4.5" height="4.5" rx="1" fill="#f2b8d8"/>
-            <rect x="20.5" y="13.75" width="4.5" height="4.5" rx="1" fill="#f4f4ef"/>
-            <rect x="7" y="20.5" width="4.5" height="4.5" rx="1" fill="#f4f4ef"/>
-            <rect x="13.75" y="20.5" width="4.5" height="4.5" rx="1" fill="#f4f4ef" opacity="0.35"/>
-            <rect x="20.5" y="20.5" width="4.5" height="4.5" rx="1" fill="#f4f4ef"/>
-          </svg>
-          </span>
-          <span class="id-text">
-            <strong>ALPEFE / POLAPER</strong>
-            <span>SOFTWARE &middot; SELF-HOSTED &middot; 42.8&deg;N</span>
-          </span>
-        </a>
-        <span class="route-badge">projects</span>
-      </div>
 
-      <div class="header-right">
-        <div class="keitai-status" aria-hidden="true">
-          <span class="sig-bars"><i></i><i></i><i></i><i></i></span>
-          <span id="sysClock">00<span class="sys-colon">:</span>00</span>
-        </div>
-        <button class="sfx-btn" type="button" aria-label="Toggle UI sound effects" aria-pressed="false" title="Toggle tactile sound (M)">sfx:off</button>
-      </div>
+  <header class="site-header">
+    <div class="col">
+      <a class="brand" href="../">alpefe</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a class="nav-link is-active" href="./" aria-current="page">projects</a>
+        <a class="nav-link" href="../photos/">photos</a>
+        <a class="nav-link" href="../blog/">blog</a>
+        <a class="nav-link" href="../stack/">stack</a>
+        <a class="nav-link" href="../gear/">gear</a>
+        <a class="nav-link" href="../about/">about</a>
+      </nav>
     </div>
   </header>
 
   <main>
-    <section class="sub-hero">
-      <div class="col-narrow">
-        <div class="list-kicker"><span>INPUT_02 // PROJECT INDEX</span><span>17 ENTRIES</span></div>
-        <h1 class="sub-h1">Projects</h1>
-        <p class="hero-intro">A curated selection of tools, AI agents, systems and hardware builds &mdash; public and private.</p>
-        <div class="filter-pills" role="group" aria-label="Filter projects">
-          <button type="button" class="fp-btn is-active" data-pf="all">all (17)</button>
-          <button type="button" class="fp-btn" data-pf="ai">ai &amp; agents (6)</button>
-          <button type="button" class="fp-btn" data-pf="systems">systems &amp; hw (7)</button>
-          <button type="button" class="fp-btn" data-pf="private">private (4)</button>
-        </div>
-      </div>
-    </section>
-
-    <section class="grid-band grid-band--compact" aria-label="Quick vertical project index">
-      <div class="col-wide">
-        <div class="adam-spine">
-          <a href="https://github.com/AlPeFe/sana-style-project" target="_blank" rel="noopener">sana-style <span class="hl-pill hl-pill--violet">01 PyTorch</span></a>
-          <a href="https://github.com/AlPeFe/HanniPI" target="_blank" rel="noopener">HanniPI <span class="hl-pill hl-pill--ink">02 Agent</span></a>
-          <a href="https://github.com/AlPeFe/HanniGram" target="_blank" rel="noopener">HanniGram <span class="hl-pill hl-pill--teal">03 SQLite</span></a>
-          <a href="https://github.com/AlPeFe/hermes-asterisk-voip" target="_blank" rel="noopener">hermes-voip <span class="hl-pill hl-pill--teal">04 VoIP</span></a>
-          <a href="https://github.com/AlPeFe/SqlServerMcp" target="_blank" rel="noopener">SqlServerMcp <span class="hl-pill hl-pill--violet">05 MCP</span></a>
-          <a href="https://github.com/AlPeFe/fuji-ptp-android" target="_blank" rel="noopener">fuji-ptp <span class="hl-pill hl-pill--amber">07 Kotlin</span></a>
-          <a href="https://github.com/AlPeFe/ozure" target="_blank" rel="noopener">ozure <span class="hl-pill hl-pill--amber">08 Python</span></a>
-          <a href="https://github.com/AlPeFe/hantho" target="_blank" rel="noopener">hantho <span class="hl-pill hl-pill--coral">09 Rust</span></a>
-          <a href="https://github.com/AlPeFe/kivotos" target="_blank" rel="noopener">kivotos <span class="hl-pill hl-pill--coral">10 Rust</span></a>
-          <a href="https://github.com/AlPeFe/HanniMe" target="_blank" rel="noopener">HanniMe <span class="hl-pill hl-pill--teal">11 .NET</span></a>
-          <a href="https://github.com/AlPeFe/mascota-esp32" target="_blank" rel="noopener">mascota-esp32 <span class="hl-pill hl-pill--lime">12 ESP32</span></a>
-          <a href="#x5h-printer">x5h-printer <span class="hl-pill hl-pill--sky">15 Private</span></a>
-          <a href="#snapart">snapart <span class="hl-pill hl-pill--sky">16 Private</span></a>
-        </div>
-      </div>
-    </section>
-
-    <section class="lower-section">
-      <div class="col-narrow">
-        <div class="hairline-list" id="projList">
-          <a class="hl-row hl-row--tall" data-cat="ai" href="https://github.com/AlPeFe/sana-style-project" target="_blank" rel="noopener">
-            <span class="hl-num">01</span>
-            <span class="hl-stack"><strong>sana-style-project</strong><small>End-to-end LoRA training and weight fusion on SANA-Sprint 0.6B (20-step Teacher &amp; 2&ndash;4 step Sprint) for an always-on maximalist style, with multi-epoch evals, ADRs and Hugging Face weights.</small></span>
-            <span class="hl-pill hl-pill--violet">PyTorch / HF</span>
-          </a>
-          <a class="hl-row hl-row--tall" data-cat="ai" href="https://github.com/AlPeFe/HanniPI" target="_blank" rel="noopener">
-            <span class="hl-num">02</span>
-            <span class="hl-stack"><strong>HanniPI</strong><small>AI agent toolkit with unified LLM API, agent loop, TUI and coding agent CLI.</small></span>
-            <span class="hl-pill hl-pill--ink">toolkit</span>
-          </a>
-          <a class="hl-row hl-row--tall" data-cat="ai" href="https://github.com/AlPeFe/HanniGram" target="_blank" rel="noopener">
-            <span class="hl-num">03</span>
-            <span class="hl-stack"><strong>HanniGram</strong><small>Persistent project memory for AI coding agents backed by SQLite, FTS5 and an HTTP API.</small></span>
-            <span class="hl-pill hl-pill--teal">C#</span>
-          </a>
-          <a class="hl-row hl-row--tall" data-cat="ai" href="https://github.com/AlPeFe/hermes-asterisk-voip" target="_blank" rel="noopener">
-            <span class="hl-num">04</span>
-            <span class="hl-stack"><strong>hermes-asterisk-voip</strong><small>LAN voice pipeline connecting AI agents to Asterisk VoIP and softphones via TTS.</small></span>
-            <span class="hl-pill hl-pill--teal">C#</span>
-          </a>
-          <a class="hl-row hl-row--tall" data-cat="ai" href="https://github.com/AlPeFe/SqlServerMcp" target="_blank" rel="noopener">
-            <span class="hl-num">05</span>
-            <span class="hl-stack"><strong>SqlServerMcp</strong><small>MCP server exposing SQL Server schemas and business rules as contextual resources for LLMs.</small></span>
-            <span class="hl-pill hl-pill--violet">C# / MCP</span>
-          </a>
-          <div class="hl-row hl-row--tall" data-cat="ai">
-            <span class="hl-num">06</span>
-            <span class="hl-stack"><strong>gam-mcp</strong><small>Vendor-neutral MCP tooling for medical transport &mdash; lets AI agents query live services, scheduled transfers and operational statistics on GAM in natural language.</small></span>
-            <span class="hl-pill hl-pill--sky">private</span>
+    <div class="col">
+      <h1 class="title">projects</h1>
+      <p class="lead">Open-source tools, AI agent systems, camera utilities and hardware builds. Pick a name to see it.</p>
+      <ul class="plist">
+        <li><h2 class="kicker">optics &amp; imaging</h2></li>
+<li>
+          <button type="button" class="pname" id="fuji-ptp-android" aria-expanded="true" aria-controls="d-fuji-ptp-android">fuji-ptp-android</button>
+          <div class="pdetail is-open" id="d-fuji-ptp-android">
+            <p>Android app to read and write Custom Recipes on the Fujifilm X100VI over USB PTP.</p>
+            <div class="meta"><span>Kotlin / USB PTP</span><a href="https://github.com/AlPeFe/fuji-ptp-android" target="_blank" rel="noopener">source on GitHub &#8599;</a></div>
+            <div class="shots is-tall"><img src="../assets/shots/fuji-ptp-android-1.webp" width="540" height="1072" alt="fuji-ptp-android screenshot" loading="lazy"><img src="../assets/shots/fuji-ptp-android-2.webp" width="540" height="1072" alt="fuji-ptp-android screenshot" loading="lazy"><img src="../assets/shots/fuji-ptp-android-3.webp" width="540" height="1072" alt="fuji-ptp-android screenshot" loading="lazy"></div>
           </div>
-          <a class="hl-row hl-row--tall" data-cat="systems" href="https://github.com/AlPeFe/fuji-ptp-android" target="_blank" rel="noopener">
-            <span class="hl-num">07</span>
-            <span class="hl-stack"><strong>fuji-ptp-android</strong><small>Android app to read and write Custom Recipes on the Fujifilm X100VI over USB PTP.</small></span>
-            <span class="hl-pill hl-pill--amber">Kotlin</span>
-          </a>
-          <a class="hl-row hl-row--tall" data-cat="systems" href="https://github.com/AlPeFe/ozure" target="_blank" rel="noopener">
-            <span class="hl-num">08</span>
-            <span class="hl-stack"><strong>ozure</strong><small>CLI and agent skill to push Fujifilm film recipes directly to camera C1&ndash;C7 slots over USB.</small></span>
-            <span class="hl-pill hl-pill--amber">Python</span>
-          </a>
-          <a class="hl-row hl-row--tall" data-cat="systems" href="https://github.com/AlPeFe/hantho" target="_blank" rel="noopener">
-            <span class="hl-num">09</span>
-            <span class="hl-stack"><strong>hantho</strong><small>Terminal manga reader with Sixel/Kitty graphics, Mihon extensions and AniList sync.</small></span>
-            <span class="hl-pill hl-pill--coral">Rust</span>
-          </a>
-          <a class="hl-row hl-row--tall" data-cat="systems" href="https://github.com/AlPeFe/kivotos" target="_blank" rel="noopener">
-            <span class="hl-num">10</span>
-            <span class="hl-stack"><strong>kivotos</strong><small>Local-first ROM library manager and LAN download server packaged as a single binary.</small></span>
-            <span class="hl-pill hl-pill--coral">Rust</span>
-          </a>
-          <a class="hl-row hl-row--tall" data-cat="systems" href="https://github.com/AlPeFe/HanniMe" target="_blank" rel="noopener">
-            <span class="hl-num">11</span>
-            <span class="hl-stack"><strong>HanniMe</strong><small>Reusable OpenID Connect and OAuth 2.0 identity server with an admin panel on .NET 10.</small></span>
-            <span class="hl-pill hl-pill--teal">C# / .NET 10</span>
-          </a>
-          <a class="hl-row hl-row--tall" data-cat="systems" href="https://github.com/AlPeFe/mascota-esp32" target="_blank" rel="noopener">
-            <span class="hl-num">12</span>
-            <span class="hl-stack"><strong>mascota-esp32</strong><small>PS1-style low-poly ESP32 desk pet that reacts to live PC resource usage.</small></span>
-            <span class="hl-pill hl-pill--lime">C / ESP32</span>
-          </a>
-          <a class="hl-row hl-row--tall" data-cat="systems" href="https://github.com/AlPeFe/xiaomi-tv-debloat" target="_blank" rel="noopener">
-            <span class="hl-num">13</span>
-            <span class="hl-stack"><strong>xiaomi-tv-debloat</strong><small>Reversible ADB debloat script for Xiaomi Mi TV freeing RAM and storage.</small></span>
-            <span class="hl-pill hl-pill--ink">Shell</span>
-          </a>
-          <div class="hl-row hl-row--tall" data-cat="private">
-            <span class="hl-num">14</span>
-            <span class="hl-stack"><strong>tsnu-plataforma</strong><small>On-prem fleet, compliance and staff management platform for medical transport.</small></span>
-            <span class="hl-pill hl-pill--sky">private</span>
+        </li>
+<li>
+          <button type="button" class="pname" id="rafaga" aria-expanded="false" aria-controls="d-rafaga">rafaga</button>
+          <div class="pdetail" id="d-rafaga">
+            <p>Read-only Fujifilm .RAF and JPEG image viewer for Linux with zero-chrome HUD hidden by default.</p>
+            <div class="meta"><span>Rust / egui</span><a href="https://github.com/AlPeFe/rafaga" target="_blank" rel="noopener">source on GitHub &#8599;</a></div>
+            
           </div>
-          <div class="hl-row hl-row--tall" data-cat="private" id="x5h-printer">
-            <span class="hl-num">15</span>
-            <span class="hl-stack"><strong>x5h-printer</strong><small>Rust library and web UI to drive X5h Bluetooth thermal printers without the proprietary app.</small></span>
-            <span class="hl-pill hl-pill--sky">private</span>
+        </li>
+<li>
+          <button type="button" class="pname" id="ozure" aria-expanded="false" aria-controls="d-ozure">ozure</button>
+          <div class="pdetail" id="d-ozure">
+            <p>CLI and agent skill to push Fujifilm film recipes directly to camera C1-C7 slots over USB.</p>
+            <div class="meta"><span>Python / CLI</span><a href="https://github.com/AlPeFe/ozure" target="_blank" rel="noopener">source on GitHub &#8599;</a></div>
+            <div class="shots"><img src="../assets/shots/ozure-1.webp" width="960" height="560" alt="ozure screenshot" loading="lazy"></div>
           </div>
-          <div class="hl-row hl-row--tall" data-cat="private" id="snapart">
-            <span class="hl-num">16</span>
-            <span class="hl-stack"><strong>snapart</strong><small>Portable web snapshots as content-addressed, atomic ZIP artifacts servable without extraction.</small></span>
-            <span class="hl-pill hl-pill--sky">private</span>
+        </li>
+<li>
+          <button type="button" class="pname" id="sana-style-project" aria-expanded="false" aria-controls="d-sana-style-project">sana-style-project</button>
+          <div class="pdetail" id="d-sana-style-project">
+            <p>LoRA training and weight fusion on SANA-Sprint 0.6B with multi-epoch evals, ADRs and Hugging Face weights.</p>
+            <div class="meta"><span>PyTorch / HF</span><a href="https://github.com/AlPeFe/sana-style-project" target="_blank" rel="noopener">source on GitHub &#8599;</a></div>
+            <div class="shots"><img src="../assets/shots/sana-style-project-1.webp" width="1024" height="1024" alt="sana-style-project screenshot" loading="lazy"><img src="../assets/shots/sana-style-project-2.webp" width="1600" height="343" alt="sana-style-project screenshot" loading="lazy"></div>
           </div>
-          <div class="hl-row hl-row--tall" data-cat="private">
-            <span class="hl-num">17</span>
-            <span class="hl-stack"><strong>alpefe-music-stack</strong><small>Self-hosted music pipeline with deduplicated downloads, Navidrome, AudioMuse-AI and daily NAS sync.</small></span>
-            <span class="hl-pill hl-pill--sky">private</span>
+        </li>
+<li><h2 class="kicker">devices &amp; desktop</h2></li>
+<li>
+          <button type="button" class="pname" id="x5h-printer" aria-expanded="false" aria-controls="d-x5h-printer">x5h-printer</button>
+          <div class="pdetail" id="d-x5h-printer">
+            <p>Rust library, CLI, MCP server and web UI driving 58mm X5h Bluetooth thermal printers with Atkinson dithering.</p>
+            <div class="meta"><span>Rust / BLE</span><a href="https://github.com/AlPeFe/x5h-printer" target="_blank" rel="noopener">source on GitHub &#8599;</a></div>
+            
           </div>
-        </div>
-      </div>
-    </section>
+        </li>
+<li>
+          <button type="button" class="pname" id="pengdol" aria-expanded="false" aria-controls="d-pengdol">pengdol</button>
+          <div class="pdetail" id="d-pengdol">
+            <p>Lightweight Wayland layer-shell radial launcher written in Rust and Cairo under 0.5 MiB PSS.</p>
+            <div class="meta"><span>Rust / Wayland</span><a href="https://github.com/AlPeFe/pengdol" target="_blank" rel="noopener">source on GitHub &#8599;</a></div>
+            <div class="shots"><img src="../assets/shots/pengdol-1.webp" width="360" height="360" alt="pengdol screenshot" loading="lazy"><img src="../assets/shots/pengdol-2.webp" width="1200" height="645" alt="pengdol screenshot" loading="lazy"></div>
+          </div>
+        </li>
+<li>
+          <button type="button" class="pname" id="mascota-esp32" aria-expanded="false" aria-controls="d-mascota-esp32">mascota-esp32</button>
+          <div class="pdetail" id="d-mascota-esp32">
+            <p>PS1-style low-poly ESP32 desk pet reacting to live PC resource telemetry.</p>
+            <div class="meta"><span>C / ESP32</span><a href="https://github.com/AlPeFe/mascota-esp32" target="_blank" rel="noopener">source on GitHub &#8599;</a></div>
+            <div class="shots is-tall"><img class="is-pixel" src="../assets/shots/mascota-esp32-1.gif" width="480" height="640" alt="mascota-esp32 screenshot" loading="lazy"><img class="is-pixel" src="../assets/shots/mascota-esp32-2.webp" width="240" height="320" alt="mascota-esp32 screenshot" loading="lazy"></div>
+          </div>
+        </li>
+<li>
+          <button type="button" class="pname" id="xiaomi-tv-debloat" aria-expanded="false" aria-controls="d-xiaomi-tv-debloat">xiaomi-tv-debloat</button>
+          <div class="pdetail" id="d-xiaomi-tv-debloat">
+            <p>Reversible ADB debloat script for Xiaomi Mi TV freeing RAM and storage.</p>
+            <div class="meta"><span>Shell / ADB</span><a href="https://github.com/AlPeFe/xiaomi-tv-debloat" target="_blank" rel="noopener">source on GitHub &#8599;</a></div>
+            
+          </div>
+        </li>
+<li><h2 class="kicker">ai agents &amp; mcp</h2></li>
+<li>
+          <button type="button" class="pname" id="hannigram" aria-expanded="false" aria-controls="d-hannigram">HanniGram</button>
+          <div class="pdetail" id="d-hannigram">
+            <p>Persistent project memory for AI coding agents backed by SQLite, FTS5 and an HTTP API.</p>
+            <div class="meta"><span>C# / SQLite</span><a href="https://github.com/AlPeFe/HanniGram" target="_blank" rel="noopener">source on GitHub &#8599;</a></div>
+            <div class="shots is-small"><img src="../assets/shots/hannigram-1.webp" width="560" height="560" alt="HanniGram screenshot" loading="lazy"></div>
+          </div>
+        </li>
+<li>
+          <button type="button" class="pname" id="hannipi" aria-expanded="false" aria-controls="d-hannipi">HanniPI</button>
+          <div class="pdetail" id="d-hannipi">
+            <p>AI agent toolkit with unified LLM API, agent loop, TUI and coding agent CLI.</p>
+            <div class="meta"><span>AI Toolkit</span><a href="https://github.com/AlPeFe/HanniPI" target="_blank" rel="noopener">source on GitHub &#8599;</a></div>
+            <div class="shots is-small"><img class="is-pixel" src="../assets/shots/hannipi-1.webp" width="240" height="192" alt="HanniPI screenshot" loading="lazy"></div>
+          </div>
+        </li>
+<li>
+          <button type="button" class="pname" id="hermes-asterisk-voip" aria-expanded="false" aria-controls="d-hermes-asterisk-voip">hermes-asterisk-voip</button>
+          <div class="pdetail" id="d-hermes-asterisk-voip">
+            <p>LAN voice pipeline connecting AI agents to Asterisk VoIP and softphones via TTS.</p>
+            <div class="meta"><span>C# / VoIP</span><a href="https://github.com/AlPeFe/hermes-asterisk-voip" target="_blank" rel="noopener">source on GitHub &#8599;</a></div>
+            
+          </div>
+        </li>
+<li>
+          <button type="button" class="pname" id="sqlservermcp" aria-expanded="false" aria-controls="d-sqlservermcp">SqlServerMcp</button>
+          <div class="pdetail" id="d-sqlservermcp">
+            <p>MCP server exposing SQL Server schemas and business rules as contextual resources for LLMs.</p>
+            <div class="meta"><span>C# / MCP</span><a href="https://github.com/AlPeFe/SqlServerMcp" target="_blank" rel="noopener">source on GitHub &#8599;</a></div>
+            
+          </div>
+        </li>
+<li>
+          <button type="button" class="pname" id="gam-mcp" aria-expanded="false" aria-controls="d-gam-mcp">gam-mcp <small>private</small></button>
+          <div class="pdetail" id="d-gam-mcp">
+            <p>Vendor-neutral MCP tooling for medical transport querying live services and operational statistics on GAM.</p>
+            <div class="meta"><span>MCP / Healthtech</span><span>private repository</span></div>
+            
+          </div>
+        </li>
+<li><h2 class="kicker">archive &amp; platforms</h2></li>
+<li>
+          <button type="button" class="pname" id="kivotos" aria-expanded="false" aria-controls="d-kivotos">kivotos</button>
+          <div class="pdetail" id="d-kivotos">
+            <p>Local-first ROM library manager and LAN download server packaged as a single binary.</p>
+            <div class="meta"><span>Rust / Svelte</span><a href="https://github.com/AlPeFe/kivotos" target="_blank" rel="noopener">source on GitHub &#8599;</a></div>
+            
+          </div>
+        </li>
+<li>
+          <button type="button" class="pname" id="hantho" aria-expanded="false" aria-controls="d-hantho">hantho</button>
+          <div class="pdetail" id="d-hantho">
+            <p>Terminal manga reader with Sixel/Kitty graphics, Mihon extensions and AniList sync.</p>
+            <div class="meta"><span>Rust / TUI</span><a href="https://github.com/AlPeFe/hantho" target="_blank" rel="noopener">source on GitHub &#8599;</a></div>
+            <div class="shots"><img src="../assets/shots/hantho-1.webp" width="1228" height="648" alt="hantho screenshot" loading="lazy"><img src="../assets/shots/hantho-2.webp" width="1228" height="648" alt="hantho screenshot" loading="lazy"><img src="../assets/shots/hantho-3.webp" width="1228" height="648" alt="hantho screenshot" loading="lazy"></div>
+          </div>
+        </li>
+<li>
+          <button type="button" class="pname" id="velo" aria-expanded="false" aria-controls="d-velo">velo</button>
+          <div class="pdetail" id="d-velo">
+            <p>Minimal 296px Manifest V3 browser extension bundling local brand tokens and fonts with zero CDN.</p>
+            <div class="meta"><span>JS / MV3</span><a href="https://github.com/AlPeFe/velo" target="_blank" rel="noopener">source on GitHub &#8599;</a></div>
+            <div class="shots"><img src="../assets/shots/velo-1.webp" width="1100" height="596" alt="velo screenshot" loading="lazy"></div>
+          </div>
+        </li>
+<li>
+          <button type="button" class="pname" id="tsuyu" aria-expanded="false" aria-controls="d-tsuyu">tsuyu</button>
+          <div class="pdetail" id="d-tsuyu">
+            <p>Multi-platform web, Android and Firefox extension tool running .NET 10 and Rust ONNX pipelines.</p>
+            <div class="meta"><span>.NET 10 / Rust</span><a href="https://github.com/AlPeFe/tsuyu" target="_blank" rel="noopener">source on GitHub &#8599;</a></div>
+            <div class="shots"><img src="../assets/shots/tsuyu-1.webp" width="1500" height="938" alt="tsuyu screenshot" loading="lazy"></div>
+          </div>
+        </li>
+<li>
+          <button type="button" class="pname" id="nagoya-3ds-assets" aria-expanded="false" aria-controls="d-nagoya-3ds-assets">nagoya-3ds-assets</button>
+          <div class="pdetail" id="d-nagoya-3ds-assets">
+            <p>Low-poly 3D urban asset pipeline and visual style guide targeting PS2 and Nintendo 3DS PICA200 budgets.</p>
+            <div class="meta"><span>Blender / 3D</span><a href="https://github.com/AlPeFe/nagoya-3ds-assets" target="_blank" rel="noopener">source on GitHub &#8599;</a></div>
+            <div class="shots"><img src="../assets/shots/nagoya-3ds-assets-1.webp" width="1200" height="675" alt="nagoya-3ds-assets screenshot" loading="lazy"><img src="../assets/shots/nagoya-3ds-assets-2.webp" width="1200" height="675" alt="nagoya-3ds-assets screenshot" loading="lazy"></div>
+          </div>
+        </li>
+<li>
+          <button type="button" class="pname" id="hannime" aria-expanded="false" aria-controls="d-hannime">HanniMe</button>
+          <div class="pdetail" id="d-hannime">
+            <p>Reusable OpenID Connect and OAuth 2.0 identity server with an admin panel on .NET 10.</p>
+            <div class="meta"><span>C# / .NET 10</span><a href="https://github.com/AlPeFe/HanniMe" target="_blank" rel="noopener">source on GitHub &#8599;</a></div>
+            
+          </div>
+        </li>
+<li>
+          <button type="button" class="pname" id="snapart" aria-expanded="false" aria-controls="d-snapart">snapart</button>
+          <div class="pdetail" id="d-snapart">
+            <p>Portable web snapshots as content-addressed, atomic ZIP artifacts servable without extraction.</p>
+            <div class="meta"><span>ZIP / Archive</span><a href="https://github.com/AlPeFe/snapart" target="_blank" rel="noopener">source on GitHub &#8599;</a></div>
+            <div class="shots"><img src="../assets/shots/snapart-1.webp" width="760" height="428" alt="snapart screenshot" loading="lazy"></div>
+          </div>
+        </li>
+<li>
+          <button type="button" class="pname" id="tsnu-plataforma" aria-expanded="false" aria-controls="d-tsnu-plataforma">tsnu-plataforma <small>private</small></button>
+          <div class="pdetail" id="d-tsnu-plataforma">
+            <p>On-prem fleet, compliance and staff management platform for medical transport.</p>
+            <div class="meta"><span>.NET / On-Prem</span><span>private repository</span></div>
+            
+          </div>
+        </li>
+<li>
+          <button type="button" class="pname" id="alpefe-music-stack" aria-expanded="false" aria-controls="d-alpefe-music-stack">alpefe-music-stack <small>private</small></button>
+          <div class="pdetail" id="d-alpefe-music-stack">
+            <p>Self-hosted music pipeline with deduplicated downloads, Navidrome, AudioMuse-AI and daily NAS sync.</p>
+            <div class="meta"><span>Navidrome / Docker</span><span>private repository</span></div>
+            
+          </div>
+        </li>
+      </ul>
+    </div>
+    <noscript><style>.pdetail { display: block; position: static; } .plist, .plist > li { display: block; }</style></noscript>
   </main>
 
   <footer class="site-footer">
-    <div class="col-narrow footer-inner">
-      <div class="foot-links">
-        <a href="mailto:alexpf.me@gmail.com">email</a>
-        <a href="https://github.com/AlPeFe" rel="me">github</a>
-        <a href="https://huggingface.co/polaper" rel="me">huggingface</a>
-        <a href="https://x.com/alpefe_me" rel="me">x</a>
-        <a href="https://www.instagram.com/alpefe.exe" rel="me">instagram</a>
-      </div>
-      <div class="wanderer-meter" title="Scroll progress">
-        <span class="wm-label" id="wmLabel">LVL 01 &middot; WANDERER</span>
-        <span class="wm-track"><span class="wm-fill" id="wmFill"></span></span>
-      </div>
-    </div>
+    <div class="col"><a href="https://github.com/AlPeFe" rel="me noopener" target="_blank">GitHub</a><a href="https://huggingface.co/polaper" rel="me noopener" target="_blank">Hugging Face</a><a href="https://www.linkedin.com/in/alex-p%C3%A9rez-ferreira-a790b0236/" rel="me noopener" target="_blank">LinkedIn</a><a href="https://x.com/alpefe_me" rel="me noopener" target="_blank">X</a><a href="https://www.instagram.com/alpefe.exe" rel="me noopener" target="_blank">Instagram</a><a href="mailto:alexpf.me@gmail.com">Email</a><a href="/llms.txt">llms.txt</a></div>
   </footer>
 
-  <div class="softkey-dock">
-    <nav class="softkey-nav" aria-label="Primary">
-      <a href="../"><span class="sk-ic" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.5L8 2.8l5.5 4.7"/><path d="M4 6.8V13h8V6.8"/><rect x="6.6" y="9.4" width="2.8" height="3.6"/></svg></span>index</a>
-      <a href="./" class="is-active" aria-current="page"><span class="sk-ic" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4.5h4.2l1.4 1.5H14v7H2z"/></svg></span>projects</a>
-      <a href="../stack/"><span class="sk-ic" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="11" height="3.4" rx="1"/><rect x="2.5" y="6.3" width="11" height="3.4" rx="1"/><rect x="2.5" y="10.1" width="11" height="3.4" rx="1"/></svg></span>stack</a>
-      <a href="../gear/"><span class="sk-ic" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4.2" y="4.2" width="7.6" height="7.6" rx="1.4"/><path d="M6.2 2v2.2M9.8 2v2.2M6.2 11.8V14M9.8 11.8V14M2 6.2h2.2M2 9.8h2.2M11.8 6.2H14M11.8 9.8H14"/></svg></span>gear</a>
-      <a href="../photos/"><span class="sk-ic" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.2" width="12" height="8.8" rx="1.8"/><circle cx="8.6" cy="8.6" r="2.4"/><circle cx="4.6" cy="6.6" r="0.6" fill="currentColor" stroke="none"/></svg></span>photos</a>
-      <a href="../blog/"><span class="sk-ic" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="2.2" width="10" height="11.6" rx="1.4"/><path d="M5.5 5.6h5M5.5 8.2h5M5.5 10.8h3.2"/></svg></span>blog</a>
-      <a href="../about/"><span class="sk-ic" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="5.6" r="2.5"/><path d="M3.2 13.4c.7-2.4 2.6-3.6 4.8-3.6s4.1 1.2 4.8 3.6"/></svg></span>about</a>
-    </nav>
-  </div>
 </div>
 
 </body>

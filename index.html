@@ -3,38 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>alpefe — Alex Pérez Ferreira · .NET, AI, Infrastructure &amp; Cybersecurity</title>
+<title>alpefe · Alex Pérez Ferreira · .NET, AI, Infrastructure &amp; Cybersecurity</title>
 <meta name="description" content="Personal site of Alex Pérez Ferreira (alpefe / polaper): .NET engineer focused on AI agents, MCP tooling, self-hosted Linux infrastructure, Rust, cybersecurity and Fujifilm X100VI photography.">
-<meta name="theme-color" content="#d9dad3">
-<meta name="color-scheme" content="light only">
+<meta name="theme-color" content="#141513">
+<meta name="color-scheme" content="dark">
 <meta name="author" content="Alex Pérez Ferreira (alpefe)">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="alpefe">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="alpefe — Alex Pérez Ferreira · .NET, AI, Infrastructure &amp; Cybersecurity">
+<meta property="og:title" content="alpefe · Alex Pérez Ferreira · .NET, AI, Infrastructure &amp; Cybersecurity">
 <meta property="og:description" content="Personal site of Alex Pérez Ferreira (alpefe / polaper): .NET engineer focused on AI agents, MCP tooling, self-hosted Linux infrastructure, Rust, cybersecurity and Fujifilm X100VI photography.">
 <meta property="og:url" content="https://alpefe.me/">
 <meta property="og:image" content="https://alpefe.me/assets/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="alpefe / polaper — Alex Pérez Ferreira: .NET, AI, infrastructure and cybersecurity">
+<meta property="og:image:alt" content="alpefe / polaper: Alex Pérez Ferreira, .NET, AI, infrastructure and cybersecurity">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@alpefe_me">
 <meta name="twitter:creator" content="@alpefe_me">
-<meta name="twitter:title" content="alpefe — Alex Pérez Ferreira · .NET, AI, Infrastructure &amp; Cybersecurity">
+<meta name="twitter:title" content="alpefe · Alex Pérez Ferreira · .NET, AI, Infrastructure &amp; Cybersecurity">
 <meta name="twitter:description" content="Personal site of Alex Pérez Ferreira (alpefe / polaper): .NET engineer focused on AI agents, MCP tooling, self-hosted Linux infrastructure, Rust, cybersecurity and Fujifilm X100VI photography.">
 <meta name="twitter:image" content="https://alpefe.me/assets/og-card.png">
 <link rel="apple-touch-icon" href="favicon.png">
-<link rel="preload" href="assets/fonts/ark-pixel-12px-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/OpenMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="canonical" href="https://alpefe.me/">
 <link rel="alternate" type="text/markdown" title="LLMs index" href="/llms.txt">
 <link rel="alternate" type="application/json" title="Projects catalog" href="/projects.json">
 <link rel="alternate" type="application/atom+xml" title="alpefe notes" href="/feed.xml">
-<link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
-<link rel="alternate icon" href="favicon.ico?v=2">
-<link rel="stylesheet" href="assets/site.css?v=59">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=4">
+<link rel="alternate icon" href="favicon.ico?v=3">
+<link rel="preload" href="assets/fonts/ark-pixel-12px-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v=84">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -68,315 +67,27 @@
   ]
 }
 </script>
-<script src="assets/theme.js?v=5"></script>
-<script src="assets/nav.js" defer></script>
-<script src="assets/site.js?v=13" defer></script>
+<script src="assets/nav.js?v=3" defer></script>
 </head>
 <body>
 
-<div class="boot-screen" id="bootScreen" aria-hidden="true">
-  <div class="boot-inner">
-    <svg class="boot-mark" viewBox="0 0 32 32" width="46" height="46" fill="none">
-      <rect width="32" height="32" rx="8" fill="#1b1c19"/>
-      <rect x="7" y="7" width="4.5" height="4.5" rx="1" fill="#f4f4ef" opacity="0.35"/>
-      <rect x="13.75" y="7" width="4.5" height="4.5" rx="1" fill="#f4f4ef"/>
-      <rect class="boot-pink" x="20.5" y="7" width="4.5" height="4.5" rx="1" fill="#f2b8d8"/>
-      <rect x="7" y="13.75" width="4.5" height="4.5" rx="1" fill="#f4f4ef"/>
-      <rect class="boot-pink" x="13.75" y="13.75" width="4.5" height="4.5" rx="1" fill="#f2b8d8"/>
-      <rect x="20.5" y="13.75" width="4.5" height="4.5" rx="1" fill="#f4f4ef"/>
-      <rect x="7" y="20.5" width="4.5" height="4.5" rx="1" fill="#f4f4ef"/>
-      <rect x="13.75" y="20.5" width="4.5" height="4.5" rx="1" fill="#f4f4ef" opacity="0.35"/>
-      <rect x="20.5" y="20.5" width="4.5" height="4.5" rx="1" fill="#f4f4ef"/>
-    </svg>
-    <div class="boot-word">
-      <span>P</span><span>o</span><span>l</span><span>a</span><span>p</span><span>e</span><span>r</span>
-    </div>
-    <div class="boot-bar"><span class="boot-shine"></span></div>
-    <div class="boot-sub">ALPEFE.ME &middot; 42.8&deg;N</div>
-  </div>
-</div>
-
 <div class="wrap">
-  <header class="site-header">
-    <div class="col-wide header-inner">
-      <div style="display:inline-flex;align-items:center;gap:12px;">
-        <a href="./" class="id-lockup" aria-label="alpefe.me home">
-          <span class="glyph-mark" aria-hidden="true">
-            <svg viewBox="0 0 32 32" width="30" height="30" fill="none">
-            <rect width="32" height="32" rx="8" fill="#1b1c19"/>
-            <rect x="7" y="7" width="4.5" height="4.5" rx="1" fill="#f4f4ef" opacity="0.35"/>
-            <rect x="13.75" y="7" width="4.5" height="4.5" rx="1" fill="#f4f4ef"/>
-            <rect x="20.5" y="7" width="4.5" height="4.5" rx="1" fill="#f2b8d8"/>
-            <rect x="7" y="13.75" width="4.5" height="4.5" rx="1" fill="#f4f4ef"/>
-            <rect x="13.75" y="13.75" width="4.5" height="4.5" rx="1" fill="#f2b8d8"/>
-            <rect x="20.5" y="13.75" width="4.5" height="4.5" rx="1" fill="#f4f4ef"/>
-            <rect x="7" y="20.5" width="4.5" height="4.5" rx="1" fill="#f4f4ef"/>
-            <rect x="13.75" y="20.5" width="4.5" height="4.5" rx="1" fill="#f4f4ef" opacity="0.35"/>
-            <rect x="20.5" y="20.5" width="4.5" height="4.5" rx="1" fill="#f4f4ef"/>
-          </svg>
-          </span>
-          <span class="id-text">
-            <strong>ALPEFE / POLAPER</strong>
-            <span>SOFTWARE &middot; SELF-HOSTED &middot; 42.8&deg;N</span>
-          </span>
-        </a>
-        <span class="route-badge">index</span>
-      </div>
 
-      <div class="header-right">
-        <div class="keitai-status" aria-hidden="true">
-          <span class="sig-bars"><i></i><i></i><i></i><i></i></span>
-          <span id="sysClock">00<span class="sys-colon">:</span>00</span>
-        </div>
-        <button class="sfx-btn" type="button" aria-label="Toggle UI sound effects" aria-pressed="false" title="Toggle tactile sound (M)">sfx:off</button>
-      </div>
-    </div>
-  </header>
-
-  <main>
-    <section class="ds-upper" aria-label="Introduction and optics">
-      <div class="col-wide ds-upper-grid">
-        <div class="ds-hero-col">
-          <div class="hero-leader" aria-hidden="true">
-            <span class="ds-status-dot"></span>
-            <span class="hl-word">alpefe</span>
-            <span class="hl-line"></span>
-            <span class="hl-pixel" id="pixelTicker">COMPUTERS</span>
-          </div>
-
-          <h1 class="hero-h1">
-            I like computers.<span class="cursor-blink" aria-hidden="true"></span>
-          </h1>
-
-          <p class="hero-intro">
-            .NET engineer by trade, mostly focused on AI, infrastructure and cybersecurity these days, learning whatever catches my eye.
-          </p>
-        </div>
-
-        <div class="screen-frame">
-          <a href="photos/" class="screen-viewport" aria-label="Open photography gallery">
-            <img
-              id="heroPhoto"
-              src="https://photos.alpefe.me/media/8f6190ca89af_grid.webp"
-              alt="Green train window film photograph"
-              loading="eager"
-              decoding="async"
-              onerror="this.onerror=null;this.src='assets/photo-placeholder.svg'"
-            >
-            <div class="screen-hud" aria-hidden="true">
-              <div class="screen-hud-top">
-                <span id="hudFrame">FIG.01 &middot; X100VI</span>
-                <span>CUSTOM RECIPES</span>
-              </div>
-              <div class="screen-hud-bot">
-                <span id="photoCaption">Fig. 01 &mdash; F1000002 (Fuji Photo Film Co., Ltd. SP-3000)</span>
-                <span><span id="frameCount">162</span> FRAMES</span>
-              </div>
-            </div>
-          </a>
-
-          <div class="screen-controls">
-            <div class="frame-pills" role="group" aria-label="Select featured photo">
-              <button type="button" class="strip-dot is-active" data-frame="0">01</button>
-              <button type="button" class="strip-dot" data-frame="1">02</button>
-              <button type="button" class="strip-dot" data-frame="2">03</button>
-              <button type="button" class="strip-dot" data-frame="3">04</button>
-              <button type="button" class="strip-dot" data-frame="4">05</button>
-            </div>
-            <a href="photos/" class="screen-gallery-link">gallery &nearr;</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <div class="ds-hinge">
-      <div class="col-wide ds-hinge-inner">
-        <div class="folder-tabs" id="folderTabs" role="tablist" aria-label="Project categories">
-          <button type="button" class="tab-btn is-on" data-cat="featured" role="tab" aria-selected="true">featured</button>
-          <button type="button" class="tab-btn" data-cat="ai" role="tab" aria-selected="false">ai</button>
-          <button type="button" class="tab-btn" data-cat="systems" role="tab" aria-selected="false">systems</button>
-        </div>
-        <span class="hinge-groove" aria-hidden="true"></span>
-        <div class="hinge-nav">
-          <span class="slot-count" id="sCount">01 / 06</span>
-          <button type="button" class="shoulder-pill" id="btnPrev" aria-label="Previous project">&lsaquo; prev</button>
-          <button type="button" class="shoulder-pill" id="btnNext" aria-label="Next project">next &rsaquo;</button>
-        </div>
-      </div>
-    </div>
-
-    <section class="grid-band" aria-label="Selected projects, notes and setup">
-      <div class="col-wide ds-deck">
-        <div class="stage-bezel" id="cartBanner">
-          <div class="stage-screen">
-            <div class="stage-glow" id="cGlow" style="background:radial-gradient(circle at 12% 50%, rgba(244,211,94,0.24), transparent 52%);" aria-hidden="true"></div>
-            <div class="stage-dots" aria-hidden="true"></div>
-            <div class="stage-icon-slot" id="cIconSlot" aria-hidden="true">
-              <div class="stage-ic tile-icon--fuji">
-                <svg viewBox="0 0 32 32" width="30" height="30" fill="none"><rect x="4" y="8" width="24" height="17" rx="3" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="16.5" r="5" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="12" r="1.4" fill="currentColor"/></svg>
-              </div>
-            </div>
-            <div class="stage-copy">
-              <div class="stage-kicker" id="cKicker">01 &middot; OPT &middot; ANDROID / USB PTP</div>
-              <div class="stage-title" id="cTitle">fuji-ptp-android</div>
-              <div class="stage-desc" id="cDesc">Read and write Fujifilm X100VI Custom Recipes over USB PTP.</div>
-            </div>
-            <div class="stage-act">
-              <span class="hl-pill hl-pill--amber" id="cPill">Kotlin</span>
-              <a class="stage-open" id="cOpen" href="https://github.com/AlPeFe/fuji-ptp-android" target="_blank" rel="noopener">open &nearr;</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="tile-tray">
-          <div class="tile-deck" id="tileDeck">
-            <a class="ds-tile is-selected" href="https://github.com/AlPeFe/fuji-ptp-android" target="_blank" rel="noopener"
-               data-slot="01" data-title="fuji-ptp-android" data-pill="Kotlin" data-color="amber"
-               data-line="OPT &middot; ANDROID / USB PTP" data-ic="fuji" data-icls="tile-icon--fuji"
-               data-desc="Read and write Fujifilm X100VI Custom Recipes over USB PTP.">
-              <span class="ds-icon tile-icon--fuji" aria-hidden="true">
-                <svg viewBox="0 0 32 32" width="22" height="22" fill="none"><rect x="4" y="8" width="24" height="17" rx="3" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="16.5" r="5" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="12" r="1.4" fill="currentColor"/></svg>
-              </span>
-              <span class="ds-label">fuji-ptp</span>
-              <span class="tile-dot" aria-hidden="true"></span>
-            </a>
-
-            <a class="ds-tile" href="https://github.com/AlPeFe/hantho" target="_blank" rel="noopener"
-               data-slot="02" data-title="hantho" data-pill="Rust" data-color="coral"
-               data-line="ARC &middot; TUI / SIXEL" data-ic="hantho" data-icls="tile-icon--hantho"
-               data-desc="Terminal manga reader with Sixel/Kitty graphics and AniList sync.">
-              <span class="ds-icon tile-icon--hantho" aria-hidden="true">
-                <svg viewBox="0 0 32 32" width="22" height="22" fill="none"><rect x="5" y="5" width="22" height="22" rx="2" stroke="currentColor" stroke-width="2"/><path d="M16 5v22M5 16h11M16 12h11" stroke="currentColor" stroke-width="1.8"/></svg>
-              </span>
-              <span class="ds-label">hantho</span>
-              <span class="tile-dot" aria-hidden="true"></span>
-            </a>
-
-            <a class="ds-tile" href="https://github.com/AlPeFe/mascota-esp32" target="_blank" rel="noopener"
-               data-slot="03" data-title="mascota-esp32" data-pill="ESP32" data-color="lime"
-               data-line="DEV &middot; EMBEDDED / C" data-ic="pet" data-icls="tile-icon--pet"
-               data-desc="PS1-style low-poly ESP32 desk pet reacting to live PC load.">
-              <span class="ds-icon tile-icon--pet" aria-hidden="true">
-                <svg viewBox="0 0 32 32" width="22" height="22" fill="none"><path d="M8 12l3-5 3 4h4l3-4 3 5v9l-4 4h-8l-4-4v-9z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="11.5" y="15" width="2.5" height="2.5" fill="currentColor"/><rect x="18" y="15" width="2.5" height="2.5" fill="currentColor"/></svg>
-              </span>
-              <span class="ds-label">esp32</span>
-              <span class="tile-dot" aria-hidden="true"></span>
-            </a>
-
-            <a class="ds-tile" href="projects/#x5h-printer"
-               data-slot="04" data-title="x5h-printer" data-pill="Rust &middot; Private" data-color="sky"
-               data-line="DEV &middot; BLE / THERMAL" data-ic="print" data-icls="tile-icon--print"
-               data-desc="Rust library and web UI driving Bluetooth thermal receipt printers.">
-              <span class="ds-icon tile-icon--print" aria-hidden="true">
-                <svg viewBox="0 0 32 32" width="22" height="22" fill="none"><rect x="6" y="11" width="20" height="10" rx="2" stroke="currentColor" stroke-width="2"/><path d="M10 11V6h12v5M10 18h12v8l-3-2-3 2-3-2-3 2v-8z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
-              </span>
-              <span class="ds-label">x5h-prt</span>
-              <span class="tile-dot" aria-hidden="true"></span>
-            </a>
-
-            <a class="ds-tile" href="https://github.com/AlPeFe/HanniGram" target="_blank" rel="noopener"
-               data-slot="05" data-title="HanniGram" data-pill="C#" data-color="teal"
-               data-line="AGT &middot; .NET / SQLITE" data-ic="gram" data-icls="tile-icon--gram"
-               data-desc="Persistent project memory for AI coding agents via SQLite FTS5.">
-              <span class="ds-icon tile-icon--gram" aria-hidden="true">
-                <svg viewBox="0 0 32 32" width="22" height="22" fill="none"><ellipse cx="16" cy="10" rx="9" ry="3.5" stroke="currentColor" stroke-width="2"/><path d="M7 10v12c0 1.9 4 3.5 9 3.5s9-1.6 9-3.5V10M7 16c0 1.9 4 3.5 9 3.5s9-1.6 9-3.5" stroke="currentColor" stroke-width="2"/></svg>
-              </span>
-              <span class="ds-label">hannigram</span>
-              <span class="tile-dot" aria-hidden="true"></span>
-            </a>
-
-            <a class="ds-tile" href="blog/2026-12-02-sana-06b-maximalist-style.html"
-               data-slot="06" data-title="sana-0.6b LoRA" data-pill="PyTorch" data-color="violet"
-               data-line="OPT &middot; DIFFUSION / GPU" data-ic="sana" data-icls="tile-icon--sana"
-               data-desc="0.35s local diffusion style training, weights and write-up.">
-              <span class="ds-icon tile-icon--sana" aria-hidden="true">
-                <svg viewBox="0 0 32 32" width="22" height="22" fill="none"><circle cx="16" cy="16" r="9" stroke="currentColor" stroke-width="1.8" stroke-dasharray="3 2"/><circle cx="16" cy="16" r="4" fill="currentColor"/></svg>
-              </span>
-              <span class="ds-label">sana-0.6b</span>
-              <span class="tile-dot" aria-hidden="true"></span>
-            </a>
-          </div>
-        </div>
-
-        <div class="modules-grid">
-          <div class="notes-panel">
-            <div class="mod-head">
-              <strong>notes</strong>
-              <a href="blog/">all 2 &nearr;</a>
-            </div>
-            <a class="note-item" href="blog/2026-12-13-handheld-brand-and-agent-discovery.html">
-              <div class="note-top">
-                <span class="note-date">2026-12-13</span>
-                <span class="note-tag">brand</span>
-              </div>
-              <span class="note-title">A 12 KB handheld brand and agent discovery</span>
-              <span class="note-sub">Ark Pixel subset, OpenMono, llms.txt and JSON-LD on static HTML.</span>
-            </a>
-            <a class="note-item" href="blog/2026-12-02-sana-06b-maximalist-style.html">
-              <div class="note-top">
-                <span class="note-date">2026-12-02</span>
-                <span class="note-tag">lora &middot; 0.35s</span>
-              </div>
-              <span class="note-title">Teaching a 0.6B diffusion model one loud style</span>
-              <span class="note-sub">SANA-Sprint 0.6B LoRA on 91 images and a 1.3% weight-norm trap.</span>
-            </a>
-          </div>
-
-          <div class="setup-panel">
-            <div class="mod-head">
-              <strong>setup</strong>
-              <a href="stack/">stack &amp; gear &nearr;</a>
-            </div>
-            <div class="setup-rows">
-              <div class="setup-row">
-                <span class="setup-k">HOST</span>
-                <span class="setup-v">Proxmox &middot; Docker &middot; Linux</span>
-              </div>
-              <div class="setup-row">
-                <span class="setup-k">GPU / AI</span>
-                <span class="setup-v">RTX 5070 Ti &middot; Hermes &middot; HanniPI</span>
-              </div>
-              <div class="setup-row">
-                <span class="setup-k">CERTS</span>
-                <span class="setup-v">SC-900 &middot; Google Cybersecurity</span>
-              </div>
-              <div class="setup-row">
-                <span class="setup-k">OPTICS</span>
-                <span class="setup-v">Fujifilm X100VI &middot; Sony T900</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <nav class="dock-socials" aria-label="Elsewhere">
-          <a class="dock-btn" href="https://github.com/AlPeFe" rel="me noopener" target="_blank">GitHub <span>&nearr;</span></a>
-          <a class="dock-btn" href="https://huggingface.co/polaper" rel="me noopener" target="_blank">Hugging Face <span>&nearr;</span></a>
-          <a class="dock-btn" href="https://www.instagram.com/alpefe.exe" rel="me noopener" target="_blank">Instagram <span>&nearr;</span></a>
-          <a class="dock-btn" href="https://x.com/alpefe_me" rel="me noopener" target="_blank">X <span>&nearr;</span></a>
-          <a class="dock-btn" href="https://www.linkedin.com/in/alex-p%C3%A9rez-ferreira-a790b0236/" rel="me noopener" target="_blank">LinkedIn <span>&nearr;</span></a>
-          <a class="dock-btn" href="mailto:alexpf.me@gmail.com">Email <span>&nearr;</span></a>
-        </nav>
-      </div>
-    </section>
+  <main class="home">
+    <h1>alpefe</h1>
+    <p>Alex Pérez Ferreira. I like computers.</p>
+    <nav class="site-nav" aria-label="Primary">
+      <a class="nav-link" href="projects/">projects</a>
+        <a class="nav-link" href="photos/">photos</a>
+        <a class="nav-link" href="blog/">blog</a>
+        <a class="nav-link" href="stack/">stack</a>
+        <a class="nav-link" href="gear/">gear</a>
+        <a class="nav-link" href="about/">about</a>
+        <a class="nav-link" href="https://www.tiktok.com/@mjhrin/video/7418275017928084742" target="_blank" rel="noopener">hanni</a>
+    </nav>
+    <div class="elsewhere"><a href="https://github.com/AlPeFe" rel="me noopener" target="_blank">GitHub</a><a href="https://huggingface.co/polaper" rel="me noopener" target="_blank">Hugging Face</a><a href="https://www.linkedin.com/in/alex-p%C3%A9rez-ferreira-a790b0236/" rel="me noopener" target="_blank">LinkedIn</a><a href="https://x.com/alpefe_me" rel="me noopener" target="_blank">X</a><a href="https://www.instagram.com/alpefe.exe" rel="me noopener" target="_blank">Instagram</a><a href="mailto:alexpf.me@gmail.com">Email</a><a href="/llms.txt">llms.txt</a></div>
   </main>
 
-  <footer class="site-footer">
-    <div class="col-wide footer-inner footer-inner--centered">
-      <span>plain html &middot; no frameworks &middot; alpefe / polaper &middot; 42.8&deg;N</span>
-    </div>
-  </footer>
-
-  <div class="softkey-dock">
-    <nav class="softkey-nav" aria-label="Primary">
-      <a href="./" class="is-active" aria-current="page"><span class="sk-ic" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.5L8 2.8l5.5 4.7"/><path d="M4 6.8V13h8V6.8"/><rect x="6.6" y="9.4" width="2.8" height="3.6"/></svg></span>index</a>
-      <a href="projects/"><span class="sk-ic" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4.5h4.2l1.4 1.5H14v7H2z"/></svg></span>projects</a>
-      <a href="stack/"><span class="sk-ic" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="11" height="3.4" rx="1"/><rect x="2.5" y="6.3" width="11" height="3.4" rx="1"/><rect x="2.5" y="10.1" width="11" height="3.4" rx="1"/></svg></span>stack</a>
-      <a href="gear/"><span class="sk-ic" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4.2" y="4.2" width="7.6" height="7.6" rx="1.4"/><path d="M6.2 2v2.2M9.8 2v2.2M6.2 11.8V14M9.8 11.8V14M2 6.2h2.2M2 9.8h2.2M11.8 6.2H14M11.8 9.8H14"/></svg></span>gear</a>
-      <a href="photos/"><span class="sk-ic" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.2" width="12" height="8.8" rx="1.8"/><circle cx="8.6" cy="8.6" r="2.4"/><circle cx="4.6" cy="6.6" r="0.6" fill="currentColor" stroke="none"/></svg></span>photos</a>
-      <a href="blog/"><span class="sk-ic" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="2.2" width="10" height="11.6" rx="1.4"/><path d="M5.5 5.6h5M5.5 8.2h5M5.5 10.8h3.2"/></svg></span>blog</a>
-      <a href="about/"><span class="sk-ic" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="5.6" r="2.5"/><path d="M3.2 13.4c.7-2.4 2.6-3.6 4.8-3.6s4.1 1.2 4.8 3.6"/></svg></span>about</a>
-    </nav>
-  </div>
 </div>
 
 </body>
