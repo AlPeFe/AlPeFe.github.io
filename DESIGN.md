@@ -4,7 +4,7 @@ Static HTML, CSS and JS. No build step. `assets/nav.js` swaps pages in place.
 
 Text first. Type and colour come from [AlPeFe/brand](https://github.com/AlPeFe/brand): background `#141513`, ink `#f4f5f0`, pink `#f2b8d8` only for the current or hovered item. Ark Pixel 12px for names and short titles at multiples of 12px, OpenMono for everything else. Dark everywhere except `about/`. No sound.
 
-- `index.html` is the name, one line and the links. Nothing else.
+- `index.html` is the name, one line and the links. Nothing else. Hovering or focusing a link rolls a two-layer pink pixel wave across the column width (SVG tiles in `assets/waves/`), dissolving into 1-bit dither foam on the right while each letter floats in pixel steps.
 - `projects/` is a list of names. Marking one (hover, focus or tap) shows its screenshots, one description, the stack and the source link (`assets/projects.js`). Screenshots are real captures from the public repositories, named `assets/shots/<name in lowercase>-<n>.webp`. A project without one shows only its text.
 - `stack/` is uneven blocks on a 12 column grid, offset in height and width, with space between them and no rules. It is wider than the other pages (1360px) and flows items in two sub-columns so it stays short. Public skills link to GitHub; private ones say "private" and link nowhere. No employer or client names.
 - `gear/`, `blog/` and `404.html` are plain lists ruled with thin lines.
